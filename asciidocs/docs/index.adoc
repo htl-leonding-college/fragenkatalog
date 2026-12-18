@@ -832,7 +832,7 @@ Ein Healthcheck wird zB für die Datenbank durchgeführt, damit andere Container
 ====
 * `docker compose stop` stoppt die laufenden Container, aber *behält die Daten* und Konfigurationen bei. Die Container können später wieder gestartet werden.
 
-* `docker compose down` stoppt die Container und *löscht die Container* zusammen mit den zugehörigen Netzwerken und Volumes. Es ist eine vollständige Bereinigung der Umgebung.
+* `docker compose down` stoppt die Container und *löscht die Container* zusammen mit den zugehörigen Netzwerken. Benannte Volumes und damit die Daten bleiben erhalten; erst `docker compose down -v` löscht auch sie.
 ====
 
 == Kubernetes
