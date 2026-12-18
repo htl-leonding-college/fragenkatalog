@@ -629,7 +629,7 @@ pre.rouge .gs {
 <div class="details">
 <span id="author" class="author">Thomas W. Stütz</span><br>
 <span id="revnumber">version 1.0.0,</span>
-<span id="revdate">2026-03-19</span>
+<span id="revdate">2026-12-18</span>
 <br><span id="revremark">Basiswissen für Programmieren und Projektentwicklung</span>
 </div>
 <div id="toc" class="toc2">
@@ -2172,7 +2172,7 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 <p><code>docker compose stop</code> stoppt die laufenden Container, aber <strong>behält die Daten</strong> und Konfigurationen bei. Die Container können später wieder gestartet werden.</p>
 </li>
 <li>
-<p><code>docker compose down</code> stoppt die Container und <strong>löscht die Container</strong> zusammen mit den zugehörigen Netzwerken und Volumes. Es ist eine vollständige Bereinigung der Umgebung.</p>
+<p><code>docker compose down</code> stoppt die Container und <strong>löscht die Container</strong> zusammen mit den zugehörigen Netzwerken. Benannte Volumes und damit die Daten bleiben erhalten; erst <code>docker compose down -v</code> löscht auch sie.</p>
 </li>
 </ul>
 </div>
@@ -3467,7 +3467,7 @@ Es muss <code>--allow-unrelated-histories</code> angegeben werden, da die Histor
 <div id="footer">
 <div id="footer-text">
 Version 1.0.0<br>
-Last updated 2026-03-19 07:49:20 UTC
+Last updated 2026-12-18 15:25:47 UTC
 </div>
 </div>
 </body>
