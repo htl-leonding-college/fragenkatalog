@@ -2213,7 +2213,7 @@ https://htl-leonding-college.github.io/curriculum-syp3/catalogue.html[Stoffkatal
 [#ausserhalb-von-syp]
 == Außerhalb von SYP
 
-Fragen zum Programmieren und für Lehrende.
+Fragen zum Programmieren.
 
 [#_java]
 === Java
@@ -2239,64 +2239,4 @@ Fragen zum Programmieren und für Lehrende.
 ** A managed entity instance is an instance with a persistent identity that is currently associated with a persistence context.
 ** A detached entity instance is an instance with a persistent identity that is not (or no longer) associated with a persistence context.
 ** A removed entity instance is an instance with a persistent identity, associated with a persistence context, that is scheduled for removal from the database.
-====
-
-[#_github_classroom]
-=== GitHub Classroom
-
-[#_wie_kann_man_ein_github_classroom_assignment_erstellen_foundation]
-==== Wie kann man ein GitHub Classroom Assignment erstellen? [.badge.foundation]#Foundation#
-
-.Lösung
-[%collapsible%open]
-====
-. Erstellen eines Repositories auf GitHub, das als Vorlage für das Assignment dienen soll. In diesem Repo erstellt die Lehrkraft zB die Angabe für eine Leistungsfeststellung. Dabei ist zu beachten:
-.. Dieses Repo muss sich in der GitHub-Organisation befinden, in der die Assignments erstellt werden sollen. z.B. Organisation `2526-4ahitm-itp`, Repository-Name: `01-lab-keycloak`
-.. Das Repository `01-lab-keycloak` muss ein Template-Repository sein.
-
-. Anschließend wird ein neues Assignment in GitHub Classroom erstellt.
-Das Template-Repository `01-lab-keycloak` wird Vorlage ausgewählt.
-
-image::github-classroom-assignment.png[]
-
-
-
-====
-
-[#_wie_kann_man_in_ein_github_classroom_assignment_das_bereits_von_schülern_angenommen_wurde_änderungen_einpflegen_foundation]
-==== Wie kann man in ein GitHub Classroom Assignment, das bereits von Schülern angenommen wurde, Änderungen einpflegen? [.badge.foundation]#Foundation#
-
-.Lösung
-[%collapsible%open]
-====
-. Änderungen im Template-Repository vornehmen, zB `01-lab-keycloak`
-. Anschließend das vom Template-Repository abgeleitete Repository clonen, zB `2526-4ahitm-itp-01-lab-keycloak-01-lab-keycloak`
-. In diesem Repository wird das Template als "upstream" hinzugefügt:
-+
-[source,shell]
-----
-git remote add template git@github.com:2526-4ahitm-itp/01-lab-keycloak.git
-----
-
-. Nun können die Änderungen aus dem Template-Repository in das Original-Repo zB `2526-4ahitm-itp-01-lab-keycloak-01-lab-keycloak` geholt werden, von dem die Schüler das Assignment angenommen (fork) haben:
-+
-[source,shell]
-----
-git fetch template
-git status
-git merge template/main  --allow-unrelated-histories
-git status
-git add .
-git commit -m "fix instructions"
-git push origin main
-----
-+
-IMPORTANT: Es muss `--allow-unrelated-histories` angegeben werden, da die Historie des Template-Repositories und des Original-Repositories nicht zusammengeführt werden kann, da sie unterschiedliche Wurzeln haben. Es handelt sich ja um zwei verschiedene Repositories, die nicht voneinander abgeleitet sind, sondern nur den gleichen Code enthalten.
-
-. Erstellen von Pull-Requests für die Schüler-Repositories, damit die Schüler die Änderungen in ihre Repositories übernehmen können.
-+
-image::github-classroom-sync-repos.png[]
-
-. Jetzt könnnen die Schüler die Pull-Requests in ihren Repositories annehmen, um die Änderungen aus dem Template-Repository in ihre Repositories zu übernehmen.
-
 ====
