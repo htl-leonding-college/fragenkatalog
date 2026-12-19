@@ -8,6 +8,7 @@ Thomas W. Stütz
 :docinfo: shared
 ifndef::imagesdir[:imagesdir: images]
 :toc:
+:toclevels: 3
 ifdef::backend-html5[]
 // https://fontawesome.com/v4.7.0/icons/
 icon:file-text-o[link=https://github.com/2324-4bhif-wmc/2324-4bhif-wmc-lecture-notes/main/asciidocs/{docname}.adoc] ‏ ‏ ‎
@@ -19,16 +20,130 @@ endif::backend-html5[]
 
 [.buttons]
 ++++
-<button onclick="filterByLevel('')">Alle</button>
-<button onclick="filterByLevel('foundation')">Foundation</button>
-<button onclick="filterByLevel('advanced')">Advanced</button>
+<button type="button" data-level="" aria-pressed="true">Alle Stufen</button>
+<button type="button" data-level="foundation" aria-pressed="false">Foundation</button>
+<button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+<button type="button" data-matura aria-pressed="false">Matura</button>
 ++++
 
+
+[#ueberblick]
+== Überblick
+
+Die Fragen sind danach geordnet, wann man die Antwort zum ersten Mal braucht.
+
+[cols="1,2",options="header"]
+|===
+|Gruppe |Inhalt
+
+|<<voraussetzungen>>
+|einfache Shell-Befehle, die SYP ab der ersten Stunde verlangt
+
+|<<jahrgang-3>>
+|Begriffe und Werkzeuge einordnen und nutzen
+
+|<<jahrgang-4>>
+|Details und Betrieb
+
+|<<jahrgang-5>>
+|Wiederholung und Vorbereitung auf die Matura
+|===
+
+* [.badge.foundation]#Foundation# und [.badge.advanced]#Advanced# geben an, wie schwierig eine
+  Frage innerhalb ihrer Gruppe ist.
+* [.badge.matura]#Matura 28# nennt die Nummer der Maturafrage, zu der eine Frage gehört.
+* Zu vielen Themen gibt es weitere Fragen im
+  https://htl-leonding-college.github.io/curriculum-syp3/questions/index.html[Curriculum des 3. Jahrgangs^].
+  Sie sind auf Englisch.
+
+[#voraussetzungen]
+== Voraussetzungen
+
+[#shell]
+=== Shell
+
+[#_umgebungsvariable_für_aufruf_mitgeben_foundation]
+==== Umgebungsvariable für Aufruf mitgeben [.badge.foundation]#Foundation#
+
+* Wie kann ich nur für einen Aufruf eine Umgebungsvariable setzen?
+
+.Lösung
+[%collapsible]
+====
+[source,shell]
+----
+MY_ENV_VAR=1234 ./my_script.sh
+----
+
+.zB
+[source,shell]
+----
+PGPASSWORD=app pg_dump --username=app db
+----
+====
+
+[#_umgebungsvariable_setzen_foundation]
+==== Umgebungsvariable setzen [.badge.foundation]#Foundation#
+
+* Wie kann ich eine Umgebungsvariable für alle Aufrufe setzen?
+
+.Lösung
+[%collapsible]
+====
+* Umgebungsvariablen gibt es sowohl für Linux, MacOS und auch für Windows.
+
+* Environment - Variablen die nicht nur für den aktuellen Aufruf, sondern für alle Aufrufe gesetzt werden, ist bspw. die PATH-Variable, die angibt, wo nach ausführbaren Dateien gesucht wird.
+
+* In Linux uns MacOS werden Umgebungsvariable wie folgt gesetzt:
++
+[source,shell]
+----
+export MY_ENV_VAR=1234
+----
+
+* In Windows ist das unterschiedlich je nach Shell. Falls das wen interessiert, soll er/sie sich das recherchieren.
++
+.In Windows kann man Umgebungsvariablen auch über die Systemsteuerung setzen:
+image::environment-variables-in-windows.png[]
+
+
+
+* In Linux uns MacOS werden Umgebungsvariable wie folgt verwendet:
++
+[source,shell]
+----
+echo $MY_ENV_VAR
+----
+
+* In Windows
++
+[source,powershell]
+----
+echo %MY_ENV_VAR%
+----
+
+
+
+====
+
+[#jahrgang-3]
+== Wissen im 3. Jahrgang
+
+Fragen zu Projektmanagement, Vorgehensmodellen und Spec-Driven Development gibt es nur
+im https://htl-leonding-college.github.io/curriculum-syp3/questions/index.html[Curriculum^]
+(Englisch).
+
 [#_git]
-== Git
+=== Git
+
+Weitere Fragen mit Antworten im Curriculum (Englisch): https://htl-leonding-college.github.io/curriculum-syp3/modules/git-basics/questions.html[Repository, Commit, History^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/git-branching/questions.html[Branching und Merging^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/git-pull-requests/questions.html[Pull Requests und Review^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/git-conflicts-remotes/questions.html[Konflikte und Remotes^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/gh-actions-pages/questions.html[GitHub Actions und Pages^]
 
 [#_git_architektur_und_kommandos_foundation]
-=== git Architektur und Kommandos [.badge.foundation]#Foundation#
+==== git Architektur und Kommandos [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 
 * Skizzieren Sie die Architektur von git und erklären Sie die wichtigsten Kommandos.
 
@@ -39,7 +154,7 @@ image::git-architecture.png[]
 ====
 
 [#_erstellung_eines_repositories_foundation]
-=== Erstellung eines Repositories [.badge.foundation]#Foundation#
+==== Erstellung eines Repositories [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 
 * Wie kann ich ein neues Repository lokal erstellen?
 
@@ -53,7 +168,7 @@ git init
 ====
 
 [#_den_vorletzten_commit_aus_checken_foundation]
-=== Den vorletzten Commit aus-checken [.badge.foundation]#Foundation#
+==== Den vorletzten Commit aus-checken [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 
 * Wie kann man aus einem git-repo einen Commit auschecken, der nicht der letzte ist? Geben Sie die genauen Befehle an.
 
@@ -80,9 +195,8 @@ git checkout HEAD~1
 |===
 ====
 
-
 [#_git_in_teams_foundation]
-=== git in Teams [.badge.foundation]#Foundation#
+==== git in Teams [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 
 * Welcher Befehl ist zu Beginn jeder Arbeit und auch zwischendurch mit git notwendig und warum?
 
@@ -98,7 +212,7 @@ git pull
 ====
 
 [#_gitignore_foundation]
-=== `.gitignore` [.badge.foundation]#Foundation#
+==== `.gitignore` [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 
 * Was bewirkt ein Eintrag in der Datei `.gitignore`? Warum ist es wichtig, `.gitignore` zu verwenden?
 
@@ -114,7 +228,7 @@ IMPORTANT: _Grundsatz_: Dateien, die generiert werden (zB durch kompilieren, dur
 ====
 
 [#_ssh_in_github_foundation]
-=== ssh in github [.badge.foundation]#Foundation#
+==== ssh in github [.badge.foundation]#Foundation#
 
 * Wie kann ich mich mit ssh in github einloggen?
 
@@ -143,10 +257,8 @@ Host github.com
 gh-profile -> Settings -> SSH and GPG keys -> New SSH key
 ====
 
-
-
 [#_git_pull_vs_git_fetch_advanced]
-=== `git pull` vs `git fetch` [.badge.advanced]#Advanced#
+==== `git pull` vs `git fetch` [.badge.advanced]#Advanced# [.badge.matura]#Matura 28#
 
 * Was ist der Unterschied zwischen `git pull` und `git fetch`?
 
@@ -157,7 +269,7 @@ gh-profile -> Settings -> SSH and GPG keys -> New SSH key
 ====
 
 [#_cherry_picking_foundation]
-=== Cherry Picking [.badge.foundation]#Foundation#
+==== Cherry Picking [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 
 * Erläutern Sie Cherry Picking und geben Sie ein konkretes Bsp. mit den git-cli-Kommandos an.
 
@@ -192,7 +304,7 @@ Date:   Sun Feb 15 12:15:30 2026 +0100
 ====
 
 [#_gh_pages_aktivieren_foundation]
-=== gh-pages aktivieren [.badge.foundation]#Foundation#
+==== gh-pages aktivieren [.badge.foundation]#Foundation# [.badge.matura]#Matura 29#
 
 * Wie kann man für ein repo gh-pages aktivieren?
 
@@ -206,9 +318,8 @@ Date:   Sun Feb 15 12:15:30 2026 +0100
 image::gh-pages-aktivieren.png[]
 ====
 
-
 [#_git_konfiguration_1_foundation]
-=== git Konfiguration 1 [.badge.foundation]#Foundation#
+==== git Konfiguration 1 [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 
 * Wie kann man sich die git-Konfiguration des aktuellen Repositories anzeigen lassen? Annahme: Sie befinden sich im Projektverzeichnis.
 
@@ -232,7 +343,7 @@ init.defaultbranch=main
 ====
 
 [#_git_konfiguration_2_foundation]
-=== git Konfiguration 2 [.badge.foundation]#Foundation#
+==== git Konfiguration 2 [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 
 * Welche Scopes gibt es bei der Konfiguration in git? Welchen Vorteil haben Scopes?
 
@@ -247,9 +358,8 @@ Man kann zB grundsätzlich alle Repositories (zB für die Firma) mit public cred
 
 ====
 
-
 [#_git_konfiguration_3_foundation]
-=== git Konfiguration 3 [.badge.foundation]#Foundation#
+==== git Konfiguration 3 [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 
 * Wie kann man den lokalen Git-Benutzernamen und E-Mail-Adresse einsehen?
 
@@ -270,7 +380,7 @@ m.mustermann@private-mail.at
 ====
 
 [#_git_konfiguration_4_foundation]
-=== git Konfiguration 4 [.badge.foundation]#Foundation#
+==== git Konfiguration 4 [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 
 * Wie kann man den globalen Git-Benutzernamen und E-Mail-Adresse einsehen?
 
@@ -291,7 +401,7 @@ m.mustermann@students.htl-leonding.ac.at
 ====
 
 [#_git_konfiguration_5_foundation]
-=== git Konfiguration 5 [.badge.foundation]#Foundation#
+==== git Konfiguration 5 [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 
 * Wie kann man seine git-credentials lokal setzen
 
@@ -306,7 +416,7 @@ git config --local user.email "deine.email@beispiel.com"
 ====
 
 [#_git_konfiguration_6_foundation]
-=== git Konfiguration 6 [.badge.foundation]#Foundation#
+==== git Konfiguration 6 [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 
 * Wie kann man seine git-credentials global setzen
 
@@ -320,11 +430,8 @@ git config --global user.email "deine.email@beispiel.com"
 ----
 ====
 
-
-
-
 [#_git_konfiguration_7_foundation]
-=== git Konfiguration 7 [.badge.foundation]#Foundation#
+==== git Konfiguration 7 [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 
 * Wie kann man seine git-credentials wieder vom System (aus der Keychain) löschen? zB im EDV-Saal
 
@@ -339,7 +446,7 @@ git config --global --unset-all user.email
 ====
 
 [#_unterschied_merge_vs_rebase_foundation]
-=== Unterschied merge vs rebase [.badge.foundation]#Foundation#
+==== Unterschied merge vs rebase [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 
 .Lösung
 [%collapsible]
@@ -350,7 +457,7 @@ git config --global --unset-all user.email
 ====
 
 [#_github_template_repo_foundation]
-=== github Template Repo [.badge.foundation]#Foundation#
+==== github Template Repo [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 
 * Welchen Zweck erfüllt ein github-Template-Repo?
 
@@ -361,9 +468,8 @@ git config --global --unset-all user.email
 um daraus neue Repositories mit derselben Struktur und Startdateien zu erstellen.
 ====
 
-
 [#_github_commit_logs_foundation]
-=== github commit logs [.badge.foundation]#Foundation#
+==== github commit logs [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 
 * Wie kann man auf der Console die Commits eines Repositories einzeilig anzeigen?
 
@@ -377,7 +483,7 @@ git log --oneline
 ====
 
 [#_git_fork_foundation]
-=== git fork [.badge.foundation]#Foundation#
+==== git fork [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 - Was ist ein git fork?
 
 .Lösung
@@ -396,7 +502,7 @@ ohne das Original zu verändern, z.B um Änderungen auszuprobieren, Fehler zu be
 ====
 
 [#_pull_request_foundation]
-=== Pull request [.badge.foundation]#Foundation#
+==== Pull request [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
 - Was ist ein Pull Request?
 
 .Lösung
@@ -418,9 +524,8 @@ ohne das Original zu verändern, z.B um Änderungen auszuprobieren, Fehler zu be
 https://youtu.be/8lGpZkjnkt4?si=YiNkn7HuJjY6L-Rz[GitHub Pull Request in 100 Seconds]
 ====
 
-
 [#_gh_pages_foundation]
-=== gh-pages [.badge.foundation]#Foundation#
+==== gh-pages [.badge.foundation]#Foundation# [.badge.matura]#Matura 29#
 
 - Wie ist GitHub Pages?
 
@@ -430,21 +535,19 @@ https://youtu.be/8lGpZkjnkt4?si=YiNkn7HuJjY6L-Rz[GitHub Pull Request in 100 Seco
 - GitHub Pages ist ein Dienst von GitHub, mit dem man statische Webseiten direkt aus einem Repository kostenlos veröffentlichen und hosten kann.
 ====
 
-
-
-
-
-
-
-
-
-
-
 [#_docker_und_docker_compose]
-== Docker und Docker Compose
+=== Docker und Docker Compose
+
+Weitere Fragen mit Antworten im Curriculum (Englisch): https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-basics/questions.html[Container^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-images/questions.html[Images^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-volumes-config/questions.html[Volumes und Konfiguration^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-multiarch/questions.html[Images für mehrere Architekturen^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/compose-basics/questions.html[Compose^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/compose-multi-service/questions.html[Anwendung und Datenbank^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/compose-networks-dependencies/questions.html[Netzwerke und Abhängigkeiten^]
 
 [#_auflisten_aller_container_foundation]
-=== Auflisten aller Container [.badge.foundation]#Foundation#
+==== Auflisten aller Container [.badge.foundation]#Foundation#
 
 .Lösung
 [%collapsible]
@@ -459,7 +562,7 @@ docker ps -a #<.>
 ====
 
 [#_auflisten_aller_images_foundation]
-=== Auflisten aller Images [.badge.foundation]#Foundation#
+==== Auflisten aller Images [.badge.foundation]#Foundation#
 
 .Lösung
 [%collapsible]
@@ -473,7 +576,7 @@ docker images #<.>
 ====
 
 [#_container_starten_foundation]
-=== Container starten [.badge.foundation]#Foundation#
+==== Container starten [.badge.foundation]#Foundation#
 
 .Lösung
 [%collapsible]
@@ -488,7 +591,7 @@ docker start container-name-or-id #<.>
 ====
 
 [#_container_stoppen_foundation]
-=== Container stoppen [.badge.foundation]#Foundation#
+==== Container stoppen [.badge.foundation]#Foundation#
 .Lösung
 [%collapsible]
 ====
@@ -507,7 +610,7 @@ docker stop a1b2c3d4e5f6
 ====
 
 [#_container_löschen_foundation]
-=== Container löschen [.badge.foundation]#Foundation#
+==== Container löschen [.badge.foundation]#Foundation#
 
 .Lösung
 [%collapsible]
@@ -526,9 +629,8 @@ docker rm -f <container-name-or-id> #<.>
 <.> Mit -f(force) wird der Container auch gelöscht, wenn er läuft - das wirkt wie ein harter Kill + Löschung.
 ====
 
-
 [#_volumes_löschen_foundation]
-=== Volumes löschen [.badge.foundation]#Foundation#
+==== Volumes löschen [.badge.foundation]#Foundation#
 .Lösung
 [%collapsible]
 ====
@@ -548,7 +650,7 @@ IMPORTANT: Man muss zuerst den Container, mit dem das Volume verbunden ist, stop
 ====
 
 [#_alle_docker_elemente_löschen_foundation]
-=== Alle Docker-Elemente löschen [.badge.foundation]#Foundation#
+==== Alle Docker-Elemente löschen [.badge.foundation]#Foundation#
 
 Löschen von Containern, Images, Networks  und Volumes.
 
@@ -585,12 +687,8 @@ docker image ls
 
 ====
 
-
-
-
-
 [#_image_bauen_foundation]
-=== Image bauen [.badge.foundation]#Foundation#
+==== Image bauen [.badge.foundation]#Foundation#
 .Lösung
 [%collapsible]
 ====
@@ -652,13 +750,12 @@ docker build -t mein-node-image . <.>
 ====
 
 [#_copy_im_dockerfile_foundation]
-=== COPY im Dockerfile [.badge.foundation]#Foundation#
+==== COPY im Dockerfile [.badge.foundation]#Foundation#
 
 * In einem Dockerfile kann das Kommando COPY verwendet werden. Schreiben Sie beispielhaft, wie dieses Kommando aussieht und von wo nach wohin kopiert wird.
 
-
 [#_image_nach_ghcr_io_pushen_foundation]
-=== Image nach ghcr.io pushen [.badge.foundation]#Foundation#
+==== Image nach ghcr.io pushen [.badge.foundation]#Foundation#
 
 * Wie kann man ein Image in eine andere Registry als `hub.docker.com` pushen?
 
@@ -682,7 +779,7 @@ Der Name des Images beinhaltet den Namen des Repositories, in dem das Image gesp
 ====
 
 [#_docker_exec_foundation]
-=== docker exec [.badge.foundation]#Foundation#
+==== docker exec [.badge.foundation]#Foundation#
 
 * Wie kann ich in einen laufenden Container ein Programm zB die shell starten?
 
@@ -696,7 +793,7 @@ docker exec -it <container_id> /bin/bash
 ====
 
 [#_starten_von_docker_compose_im_vordergrund_foundation]
-=== Starten von Docker Compose im Vordergrund [.badge.foundation]#Foundation#
+==== Starten von Docker Compose im Vordergrund [.badge.foundation]#Foundation#
 
 .Lösung
 [%collapsible]
@@ -708,7 +805,7 @@ docker compose -f my-docker-compose-file.yaml up
 ====
 
 [#_starten_von_docker_compose_im_hintergrund_foundation]
-=== Starten von Docker Compose im Hintergrund [.badge.foundation]#Foundation#
+==== Starten von Docker Compose im Hintergrund [.badge.foundation]#Foundation#
 
 .Lösung
 [%collapsible]
@@ -723,7 +820,7 @@ docker compose -f my-docker-compose-file.yaml up -d
 ====
 
 [#_stoppen_von_docker_compose_foundation]
-=== Stoppen von Docker Compose [.badge.foundation]#Foundation#
+==== Stoppen von Docker Compose [.badge.foundation]#Foundation#
 
 .Lösung
 [%collapsible]
@@ -738,12 +835,8 @@ docker compose -f my-docker-compose-file.yaml stop
 ** https://medium.com/@laurap_85411/docker-compose-stop-vs-down-e4e8d6515a85[Docker compose stop VS down^]
 ====
 
-
-
-
-
 [#_beenden_von_docker_compose_foundation]
-=== Beenden von Docker Compose [.badge.foundation]#Foundation#
+==== Beenden von Docker Compose [.badge.foundation]#Foundation#
 
 .Lösung
 [%collapsible]
@@ -754,8 +847,9 @@ docker compose -f my-docker-compose-file.yaml stop
 docker compose -f my-docker-compose-file.yaml down
 ----
 ====
+
 [#_anzeigen_der_logs_von_docker_compose_foundation]
-=== Anzeigen der Logs von Docker Compose [.badge.foundation]#Foundation#
+==== Anzeigen der Logs von Docker Compose [.badge.foundation]#Foundation#
 
 .Lösung
 [%collapsible]
@@ -770,9 +864,8 @@ docker compose -f my-docker-compose-file.yaml logs -f
 
 ====
 
-
 [#_postgres_backup_eines_containers_foundation]
-=== postgres-Backup eines Containers [.badge.foundation]#Foundation#
+==== postgres-Backup eines Containers [.badge.foundation]#Foundation#
 
 * Wie kann man ein Backup einer gedockerten postgres DB erstellen?
 
@@ -832,9 +925,8 @@ fi
 * Welche Ergänzung wäre hier sinnvoll?
 ====
 
-
 [#_postgres_backup_in_container_wiederherstellen_foundation]
-=== postgres-Backup in Container wiederherstellen [.badge.foundation]#Foundation#
+==== postgres-Backup in Container wiederherstellen [.badge.foundation]#Foundation#
 
 * Wie kann ein SQL-Backup einer (gedockerten) postgres DB wiederhergestellt werden?
 
@@ -897,7 +989,7 @@ Siehe auch:
 ====
 
 [#_dockerignore_foundation]
-=== `.dockerignore` [.badge.foundation]#Foundation#
+==== `.dockerignore` [.badge.foundation]#Foundation#
 
 * Was bewirkt ein Eintrag in der Datei `.dockerignore`? Warum ist es wichtig, `.dockerignore` zu verwenden?
 
@@ -922,12 +1014,12 @@ Vorteile:
 ====
 
 [#_umgebungsvariable_in_docker_compose_setzen_foundation]
-=== Umgebungsvariable in Docker-Compose setzen [.badge.foundation]#Foundation#
+==== Umgebungsvariable in Docker-Compose setzen [.badge.foundation]#Foundation#
 
 * Warum werden Umgebungsvariablen in docker compose verwendet?
 
 [#_health_check_in_docker_compose_foundation]
-=== Health Check in Docker Compose [.badge.foundation]#Foundation#
+==== Health Check in Docker Compose [.badge.foundation]#Foundation#
 
 * Warum und wie wird in docker compose ein health-check durchgeführt? Zeigen Sie dies am Bsp einer postgres-Datenbank.
 
@@ -938,7 +1030,7 @@ Ein Healthcheck wird zB für die Datenbank durchgeführt, damit andere Container
 ====
 
 [#_docker_compose_stop_vs_down_foundation]
-=== docker compose stop vs. down [.badge.foundation]#Foundation#
+==== docker compose stop vs. down [.badge.foundation]#Foundation#
 
 * Was ist der Unterschied zwischen `docker compose stop` and `docker compose down`?
 
@@ -950,11 +1042,15 @@ Ein Healthcheck wird zB für die Datenbank durchgeführt, damit andere Container
 * `docker compose down` stoppt die Container und *löscht die Container* zusammen mit den zugehörigen Netzwerken. Benannte Volumes und damit die Daten bleiben erhalten; erst `docker compose down -v` löscht auch sie.
 ====
 
-[#_kubernetes]
-== Kubernetes
+[#kubernetes-grundlagen]
+=== Kubernetes: Grundlagen
+
+Weitere Fragen mit Antworten im Curriculum (Englisch): https://htl-leonding-college.github.io/curriculum-syp3/modules/minikube-basics/questions.html[Cluster und Pods^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/minikube-deploy/questions.html[Deployment^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/minikube-services/questions.html[Services^]
 
 [#_imperativ_vs_deklarativ_advanced]
-=== Imperativ vs. deklarativ [.badge.advanced]#Advanced#
+==== Imperativ vs. deklarativ [.badge.advanced]#Advanced#
 
 * Was ist der Unterschied zwischen imperativem und deklarativem Management in Kubernetes?
 
@@ -970,66 +1066,8 @@ Kubernetes sorgt dann dafür, dass der tatsächliche Zustand dem gewünschten Zu
 _Es wird nur der Zielzustand definiert, nicht der Weg dorthin._
 ====
 
-[#_was_bedeutet_der_begriff_ephemeral_advanced]
-=== Was bedeutet der Begriff "ephemeral"? [.badge.advanced]#Advanced#
-
-.Lösung
-[%collapsible]
-====
-https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/[Ephemeral Containers^]
-
-https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/[Ephemeral Volumes^]
-====
-
-[#_was_versteht_man_unter_einem_sidecar_container_advanced]
-=== Was versteht man unter einem "sidecar container"? [.badge.advanced]#Advanced#
-
-.Lösung
-[%collapsible]
-====
-In einem Pod (der kleinsten Einheit in Kubernetes) können mehrere Container gleichzeitig laufen. Während der Hauptcontainer die eigentliche Anwendung beherbergt (z. B. eine Web-App), übernimmt der Sidecar-Container unterstützende Aufgaben.
-
-Beide teilen sich die gleichen Ressourcen, wie zum Beispiel das Netzwerk (localhost) und den Speicherplatz (Volumes).
-
-Typische Aufgaben eines Sidecars
-
-* Logging & Monitoring: Der Sidecar sammelt Log-Dateien der App und schickt sie an einen zentralen Server (z. B. Splunk oder Elasticsearch).
-
-* Proxies & Sicherheit: Ein Sidecar kann den Netzwerkverkehr verschlüsseln (TLS-Terminierung) oder als Botschafter für die Kommunikation mit anderen Diensten fungieren (Service Mesh).
-
-* Konfigurations-Update: Der Sidecar beobachtet, ob sich Konfigurationsdateien ändern, und lädt sie für die Haupt-App neu.
-
-* Daten-Synchronisation: Ein Sidecar könnte regelmäßig Daten aus einem Repository (wie GitHub) ziehen und in ein Verzeichnis legen, auf das die Web-App zugreift.
-
-Warum trennt man das überhaupt? Weil man so die Hauptanwendung "sauber" hält und Funktionen hinzufügen kann, ohne den Code der App zu ändern.
-====
-
-[#_was_ist_ein_init_container_advanced]
-=== Was ist ein "init container"? [.badge.advanced]#Advanced#
-
-.Lösung
-[%collapsible]
-====
-
-
-====
-
-[#_wie_funktioniert_ein_liveness_probe_und_ein_readiness_probe_advanced]
-=== Wie funktioniert ein "liveness probe" und ein "readiness probe"? [.badge.advanced]#Advanced#
-
-.Lösung
-[%collapsible]
-====
-Beide sind Health-Checks, die das Kubelet auf Containern ausführt:
-
-    Liveness Probe: Prüft, ob der Container noch läuft. Schlägt dieser Check fehl, killt Kubernetes den Container und startet ihn (gemäß der Restart-Policy) neu. Er hilft bei Deadlocks oder wenn die Applikation "eingefroren" ist.
-
-    Readiness Probe: Prüft, ob der Container bereit ist, Traffic zu empfangen. Schlägt dieser Check fehl, wird der Pod aus den Endpoints des zugehörigen Services entfernt. Es wird kein Neustart erzwungen. Dies ist wichtig während der Startphase oder wenn eine Applikation temporär überlastet ist.
-
-====
-
 [#_was_versteht_man_unter_einem_kubernetes_manifest_advanced]
-=== Was versteht man unter einem "Kubernetes Manifest"? [.badge.advanced]#Advanced#
+==== Was versteht man unter einem "Kubernetes Manifest"? [.badge.advanced]#Advanced# [.badge.matura]#Matura 15, 29#
 
 
 * ... auch genannt:
@@ -1042,19 +1080,16 @@ Beide sind Health-Checks, die das Kubelet auf Containern ausführt:
 
 ====
 
-
-
-
 [#_shell_netzwerke]
-== Shell / Netzwerke
+=== Netzwerk und Server
+
+Weitere Fragen mit Antworten im Curriculum (Englisch): https://htl-leonding-college.github.io/curriculum-syp3/modules/ssh-keys-and-sessions/questions.html[SSH-Schlüssel und Sitzungen^]
 
 [#_was_ist_ein_domain_name_service_dns_foundation]
-=== Was ist ein Domain Name Service (DNS)? [.badge.foundation]#Foundation#
-
-
+==== Was ist ein Domain Name Service (DNS)? [.badge.foundation]#Foundation#
 
 [#_kopieren_auf_einen_entfernten_server_foundation]
-=== Kopieren auf einen entfernten Server [.badge.foundation]#Foundation#
+==== Kopieren auf einen entfernten Server [.badge.foundation]#Foundation#
 
 * Wie kann ich eine Datei auf einen entfernten Server kopieren?
 
@@ -1070,7 +1105,7 @@ scp -i ~/.ssh/id_ed25519 <file> <user>@<remote-server>:<path>
 ====
 
 [#_port_forwarding_foundation]
-=== Port Forwarding [.badge.foundation]#Foundation#
+==== Port Forwarding [.badge.foundation]#Foundation#
 
 * Wie kann ich einen Port eines entfernten Servers auf einen lokalen Port weiterleiten? zB Port 5432 von einem Server mit laufenden docker-compose - Containern auf Port 5432 auf localhost?
 
@@ -1099,75 +1134,8 @@ Wenn der Port 5432 auf lokalhost nicht verfügbar ist (da zB eine lokale db bere
 IMPORTANT: Port-Forwarding ist grundsätzlich eine sichere Methode, um auf Dienste zuzugreifen, die hinter einer Firewall oder in einem privaten Netzwerk laufen. Trotzdem wird empfohlen zB für den Zugriff auf das (private) Heim-Netzwerk entweder einen *VPN-Tunnel (zB WireGuard)* oder einen *Cloudflare-Tunnel* zu verwenden, da Ports nicht nach außen geöffnet werden müssen, sondern der Zugriff über den Tunnel erfolgt.
 ====
 
-
-[#_umgebungsvariable_für_aufruf_mitgeben_foundation]
-=== Umgebungsvariable für Aufruf mitgeben [.badge.foundation]#Foundation#
-
-* Wie kann ich nur für einen Aufruf eine Umgebungsvariable setzen?
-
-.Lösung
-[%collapsible]
-====
-[source,shell]
-----
-MY_ENV_VAR=1234 ./my_script.sh
-----
-
-.zB
-[source,shell]
-----
-PGPASSWORD=app pg_dump --username=app db
-----
-====
-
-
-[#_umgebungsvariable_setzen_foundation]
-=== Umgebungsvariable setzen [.badge.foundation]#Foundation#
-
-* Wie kann ich eine Umgebungsvariable für alle Aufrufe setzen?
-
-.Lösung
-[%collapsible]
-====
-* Umgebungsvariablen gibt es sowohl für Linux, MacOS und auch für Windows.
-
-* Environment - Variablen die nicht nur für den aktuellen Aufruf, sondern für alle Aufrufe gesetzt werden, ist bspw. die PATH-Variable, die angibt, wo nach ausführbaren Dateien gesucht wird.
-
-* In Linux uns MacOS werden Umgebungsvariable wie folgt gesetzt:
-+
-[source,shell]
-----
-export MY_ENV_VAR=1234
-----
-
-* In Windows ist das unterschiedlich je nach Shell. Falls das wen interessiert, soll er/sie sich das recherchieren.
-+
-.In Windows kann man Umgebungsvariablen auch über die Systemsteuerung setzen:
-image::environment-variables-in-windows.png[]
-
-
-
-* In Linux uns MacOS werden Umgebungsvariable wie folgt verwendet:
-+
-[source,shell]
-----
-echo $MY_ENV_VAR
-----
-
-* In Windows
-+
-[source,powershell]
-----
-echo %MY_ENV_VAR%
-----
-
-
-
-====
-
-
 [#_prozess_mit_port_foundation]
-=== Prozess mit Port [.badge.foundation]#Foundation#
+==== Prozess mit Port [.badge.foundation]#Foundation#
 
 * Wie kann ich eine Prozess-ID mit Port 8080 finden?
 
@@ -1208,7 +1176,7 @@ lsof -i :8080
 ====
 
 [#_troubleshooting_netstat_nicht_gefunden_foundation]
-=== Troubleshooting: `netstat` nicht gefunden [.badge.foundation]#Foundation#
+==== Troubleshooting: `netstat` nicht gefunden [.badge.foundation]#Foundation#
 
 * Wenn der Befehl `netstat` nicht gefunden wird, was kann ich tun?
 
@@ -1221,126 +1189,13 @@ sudo apt install net-tools
 ----
 ====
 
-[#_was_ist_ein_reverse_proxy_foundation]
-=== Was ist ein Reverse Proxy? [.badge.foundation]#Foundation#
-
-.Lösung
-[%collapsible]
-====
-
-image::reverse-proxy.png[]
-
-https://htl-leonding-college.github.io/quarkus-jar-gh-actions-demo/nginx-reverse-proxy.html[Tutorial: nginx as Reverse Proxy^]
-
-
-Ein Reverse Proxy ist ein Server, der Anfragen aus dem Internet entgegennimmt und sie an interne Server weiterleitet. Er fungiert als „Schutzschild“ und „Verteiler“ vor deiner eigentlichen Infrastruktur.
-Die Kernfunktionen
-
-* Sicherheit: Die IP-Adressen deiner eigentlichen Server bleibt verborgen.
-
-* Lastverteilung (Load Balancing): Er verteilt Anfragen auf mehrere Server, um Überlastung zu vermeiden.
-
-* SSL-Terminierung: Er übernimmt die HTTPS-Verschlüsselung. Im internen Netzwerk können die Verbindungen unverschlüsselt sein, was die Leistung verbessert.
-
-* Caching: Er speichert Kopien von Inhalten, um sie schneller auszuliefern.
-
-Kurzunterschied: Ein normaler Proxy schützt den Nutzer, ein Reverse Proxy schützt den Server.
-
-====
-
-[#_den_status_für_nginx_anzeigen_lassen_foundation]
-=== Den Status für nginx anzeigen lassen [.badge.foundation]#Foundation#
-
-.Lösung
-[%collapsible]
-====
-
-* Zeigt den Status des nginx-Dienstes an, einschließlich Informationen über den Dienststatus, die letzten Protokolleinträge und ob der Dienst läuft oder gestoppt ist.
-+
-[source,shell]
-----
-systemctl status nginx
-----
-+
-.result
-----
-● nginx.service - A high performance web server and a reverse proxy server
-     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
-     Active: active (running) since Thu 2025-06-05 12:10:20 UTC; 17h ago
-       Docs: man:nginx(8)
-    Process: 316744 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
-    Process: 316783 ExecStart=/usr/sbin/nginx -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
-   Main PID: 316811 (nginx)
-      Tasks: 3 (limit: 4609)
-     Memory: 10.9M (peak: 21.9M)
-        CPU: 10.494s
-     CGroup: /system.slice/nginx.service
-             ├─316811 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
-             ├─316812 "nginx: worker process"
-             └─316813 "nginx: worker process"
-----
-
-
-* Überprüft die Konfiguration von nginx und zeigt an, ob sie gültig ist.
-+
-[source,shell]
-----
-nginx -t
-----
-+
-.result
-----
-nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
-nginx: configuration file /etc/nginx/nginx.conf test is successful
-----
-
-* https://linuxconfig.org/how-to-check-nginx-status-on-ubuntu[How to check NGINX status on Ubuntu^]
-====
-
-[#_wie_kann_man_tasks_unter_linux_zeitgesteuert_automatisieren_foundation]
-=== Wie kann man Tasks unter Linux zeitgesteuert automatisieren? [.badge.foundation]#Foundation#
-
-.Lösung
-[%collapsible]
-====
-* Cronjobs sind zeitgesteuerte Aufgaben, die unter Linux und Unix-basierten Systemen verwendet werden, um Skripte oder Befehle zu bestimmten Zeiten oder in regelmäßigen Abständen automatisch auszuführen.
-====
-
-
-[#_wie_kann_man_sich_die_derzeitigen_cronjobs_anzeigen_lassen_foundation]
-=== Wie kann man sich die derzeitigen Cronjobs anzeigen lassen? [.badge.foundation]#Foundation#
-
-.Lösung
-[%collapsible]
-====
-* Um die derzeitigen Cronjobs für den aktuellen Benutzer anzuzeigen, kann man den folgenden Befehl verwenden:
-+
-[source,shell]
-----
-crontab -l
-----
-====
-
-[#_wie_kann_man_sich_die_derzeitigen_cronjobs_editieren_foundation]
-=== Wie kann man sich die derzeitigen Cronjobs editieren? [.badge.foundation]#Foundation#
-
-.Lösung
-[%collapsible]
-====
-* Um die derzeitigen Cronjobs für den aktuellen Benutzer zu ändern, kann man den folgenden Befehl verwenden:
-+
-[source,shell]
-----
-crontab -e
-----
-====
-
-
 [#_asciidoctor]
-== Asciidoctor
+=== Asciidoctor
+
+Weitere Fragen mit Antworten im Curriculum (Englisch): https://htl-leonding-college.github.io/curriculum-syp3/modules/asciidoctor-basics/questions.html[AsciiDoc^]
 
 [#_was_ist_asciidoctor_foundation]
-=== Was ist Asciidoctor? [.badge.foundation]#Foundation#
+==== Was ist Asciidoctor? [.badge.foundation]#Foundation#
 
 * Was ist Asciidoctor?
 
@@ -1355,7 +1210,7 @@ crontab -e
 ====
 
 [#_präambel_preamble_foundation]
-=== Präambel / Preamble [.badge.foundation]#Foundation#
+==== Präambel / Preamble [.badge.foundation]#Foundation#
 
 * Was ist eine Präambel?
 
@@ -1392,7 +1247,7 @@ endif::backend-html5[]
 ====
 
 [#_admonitions_foundation]
-=== Admonitions [.badge.foundation]#Foundation#
+==== Admonitions [.badge.foundation]#Foundation#
 
 * Was sind Admonitions?
 
@@ -1420,9 +1275,8 @@ IMPORTANT: Damit die Icons angezeigt werden, muss man in der Präambel setzen:
 
 ====
 
-
 [#_callouts_foundation]
-=== Callouts [.badge.foundation]#Foundation#
+==== Callouts [.badge.foundation]#Foundation#
 
 * Was sind Callouts?
 
@@ -1463,7 +1317,7 @@ IMPORTANT: Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 ====
 
 [#_callouts_und_kommentarzeichen_foundation]
-=== Callouts und Kommentarzeichen [.badge.foundation]#Foundation#
+==== Callouts und Kommentarzeichen [.badge.foundation]#Foundation#
 
 * Wieso sind Callouts im Code mit einem Kommentarzeichen zu verwenden
 
@@ -1493,7 +1347,7 @@ docker compose -f docker-compose.yaml up #<.>
 ====
 
 [#_adoc_in_github_environment_foundation]
-=== adoc in github-Environment [.badge.foundation]#Foundation#
+==== adoc in github-Environment [.badge.foundation]#Foundation#
 
 * Wie kann man die Admonitions in github in einem `README.adoc` anzeigen lassen?
 
@@ -1513,7 +1367,7 @@ docker compose -f docker-compose.yaml up #<.>
 ====
 
 [#_nummerierung_vermeiden_foundation]
-=== Nummerierung vermeiden [.badge.foundation]#Foundation#
+==== Nummerierung vermeiden [.badge.foundation]#Foundation#
 
 * Wie kann man eine Überschrift von der Nummerierung ausnehmen?
 
@@ -1527,9 +1381,8 @@ docker compose -f docker-compose.yaml up #<.>
 ----
 ====
 
-
 [#_nummerierung_der_überschriften_foundation]
-=== Nummerierung der Überschriften [.badge.foundation]#Foundation#
+==== Nummerierung der Überschriften [.badge.foundation]#Foundation#
 
 * wie kann man die Überschriften nummerieren?
 
@@ -1543,7 +1396,7 @@ docker compose -f docker-compose.yaml up #<.>
 ====
 
 [#_links_in_neuen_tabs_öffnen_foundation]
-=== Links in neuen Tabs öffnen [.badge.foundation]#Foundation#
+==== Links in neuen Tabs öffnen [.badge.foundation]#Foundation#
 
 * Wie werden Links in einem Asciidoctor-Dokument in neuen Tabs geöffnet?
 
@@ -1558,7 +1411,7 @@ Link[Text^]
 ====
 
 [#_keyboard_macro_foundation]
-=== Keyboard-Macro [.badge.foundation]#Foundation#
+==== Keyboard-Macro [.badge.foundation]#Foundation#
 
 * Wie kann man ein Keyboard-Macro in Asciidoctor erstellen?
 
@@ -1581,9 +1434,8 @@ Drücken Sie die kbd:[RETURN]-Taste
 Drücken Sie die kbd:[RETURN]-Taste
 ====
 
-
 [#_seitenumbrüche_in_pdf_dokumenten_foundation]
-=== Seitenumbrüche in pdf-Dokumenten [.badge.foundation]#Foundation#
+==== Seitenumbrüche in pdf-Dokumenten [.badge.foundation]#Foundation#
 
 * Wie kann man einen Seitenumbruch in einem pdf-Dokument erzeugen?
 
@@ -1596,9 +1448,8 @@ ifdef::backend-pdf[<<<]
 ----
 ====
 
-
 [#_tabellen_foundation]
-=== Tabellen [.badge.foundation]#Foundation#
+==== Tabellen [.badge.foundation]#Foundation#
 
 * Wie erstellt man eine dreispaltige Tabelle mit Kopfzeilen im asciidoctor-Format?
 
@@ -1660,13 +1511,12 @@ IMPORTANT: Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nich
 ====
 
 [#_aufzählung_in_kleinbuchstaben_badge_foundationfoundation]
-=== Aufzählung in Kleinbuchstaben [.badge.foundation]#Foundation#
+==== Aufzählung in Kleinbuchstaben [.badge.foundation]#Foundation#
 
 * Wie kann man eine Aufzählung in Kleinbuchstaben erstellen?
 
-
 [#_wie_erstellt_man_zusammenklappbaren_text_badge_foundationfoundation]
-=== Wie erstellt man zusammenklappbaren Text? [.badge.foundation]#Foundation#
+==== Wie erstellt man zusammenklappbaren Text? [.badge.foundation]#Foundation#
 
 * wie kann man Absätze erstellen, die man zusammenklappen kann, wie zB für Lösungen in diesem Dokument?
 
@@ -1688,50 +1538,235 @@ IMPORTANT: Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nich
 
 ====
 
-
-
-
-
-
-
-
-
-
 [#_uml]
-== UML
+=== UML
 
-[#_class_diagrams]
-=== Class Diagrams
+Die Fragen zu UML stehen mit Antworten im Curriculum (Englisch):
 
-[#_object_diagrams]
-=== Object Diagrams
+* https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-overview/questions.html[Diagrammarten im Überblick^]
+* [[_class_diagrams]][[_object_diagrams]]https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-class-object/questions.html[Klassen- und Objektdiagramm^]
+* [[_activity_diagrams]][[_state_diagrams]]https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-activity-state/questions.html[Aktivitäts- und Zustandsdiagramm^]
+* [[_deploymant_diagrams]]https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-architecture/questions.html[Komponenten- und Verteilungsdiagramm^]
 
-[#_deploymant_diagrams]
-=== Deploymant Diagrams
+[#_agentisches_programmieren]
+=== Agentisches Programmieren
 
-[#_activity_diagrams]
-=== Activity Diagrams
+xref:agentic-programming.adoc[Zum Kapitel: Agentisches Programmieren]
 
-[#_state_diagrams]
-=== State Diagrams
+Weitere Fragen mit Antworten im Curriculum (Englisch): https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-overview/questions.html[Überblick^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-tutorial-local/questions.html[Agent auf dem eigenen Rechner^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-tutorial-leocloud/questions.html[Agent in der LeoCloud^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-tutorial-ralph-loop/questions.html[Ralph Loop^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-tutorial-graph/questions.html[Graph^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-result-verification/questions.html[Ergebnisse prüfen^]
 
+[#jahrgang-4]
+== Wissen im 4. Jahrgang
+
+[#_kubernetes]
+=== Kubernetes: Details
+
+[#_was_bedeutet_der_begriff_ephemeral_advanced]
+==== Was bedeutet der Begriff "ephemeral"? [.badge.advanced]#Advanced#
+
+.Lösung
+[%collapsible]
+====
+https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/[Ephemeral Containers^]
+
+https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/[Ephemeral Volumes^]
+====
+
+[#_was_versteht_man_unter_einem_sidecar_container_advanced]
+==== Was versteht man unter einem "sidecar container"? [.badge.advanced]#Advanced#
+
+.Lösung
+[%collapsible]
+====
+In einem Pod (der kleinsten Einheit in Kubernetes) können mehrere Container gleichzeitig laufen. Während der Hauptcontainer die eigentliche Anwendung beherbergt (z. B. eine Web-App), übernimmt der Sidecar-Container unterstützende Aufgaben.
+
+Beide teilen sich die gleichen Ressourcen, wie zum Beispiel das Netzwerk (localhost) und den Speicherplatz (Volumes).
+
+Typische Aufgaben eines Sidecars
+
+* Logging & Monitoring: Der Sidecar sammelt Log-Dateien der App und schickt sie an einen zentralen Server (z. B. Splunk oder Elasticsearch).
+
+* Proxies & Sicherheit: Ein Sidecar kann den Netzwerkverkehr verschlüsseln (TLS-Terminierung) oder als Botschafter für die Kommunikation mit anderen Diensten fungieren (Service Mesh).
+
+* Konfigurations-Update: Der Sidecar beobachtet, ob sich Konfigurationsdateien ändern, und lädt sie für die Haupt-App neu.
+
+* Daten-Synchronisation: Ein Sidecar könnte regelmäßig Daten aus einem Repository (wie GitHub) ziehen und in ein Verzeichnis legen, auf das die Web-App zugreift.
+
+Warum trennt man das überhaupt? Weil man so die Hauptanwendung "sauber" hält und Funktionen hinzufügen kann, ohne den Code der App zu ändern.
+====
+
+[#_was_ist_ein_init_container_advanced]
+==== Was ist ein "init container"? [.badge.advanced]#Advanced#
+
+.Lösung
+[%collapsible]
+====
+
+
+====
+
+[#_wie_funktioniert_ein_liveness_probe_und_ein_readiness_probe_advanced]
+==== Wie funktioniert ein "liveness probe" und ein "readiness probe"? [.badge.advanced]#Advanced#
+
+.Lösung
+[%collapsible]
+====
+Beide sind Health-Checks, die das Kubelet auf Containern ausführt:
+
+    Liveness Probe: Prüft, ob der Container noch läuft. Schlägt dieser Check fehl, killt Kubernetes den Container und startet ihn (gemäß der Restart-Policy) neu. Er hilft bei Deadlocks oder wenn die Applikation "eingefroren" ist.
+
+    Readiness Probe: Prüft, ob der Container bereit ist, Traffic zu empfangen. Schlägt dieser Check fehl, wird der Pod aus den Endpoints des zugehörigen Services entfernt. Es wird kein Neustart erzwungen. Dies ist wichtig während der Startphase oder wenn eine Applikation temporär überlastet ist.
+
+====
+
+[#serverbetrieb]
+=== Server betreiben
+
+[#_was_ist_ein_reverse_proxy_foundation]
+==== Was ist ein Reverse Proxy? [.badge.foundation]#Foundation#
+
+.Lösung
+[%collapsible]
+====
+
+image::reverse-proxy.png[]
+
+https://htl-leonding-college.github.io/quarkus-jar-gh-actions-demo/nginx-reverse-proxy.html[Tutorial: nginx as Reverse Proxy^]
+
+
+Ein Reverse Proxy ist ein Server, der Anfragen aus dem Internet entgegennimmt und sie an interne Server weiterleitet. Er fungiert als „Schutzschild“ und „Verteiler“ vor deiner eigentlichen Infrastruktur.
+Die Kernfunktionen
+
+* Sicherheit: Die IP-Adressen deiner eigentlichen Server bleibt verborgen.
+
+* Lastverteilung (Load Balancing): Er verteilt Anfragen auf mehrere Server, um Überlastung zu vermeiden.
+
+* SSL-Terminierung: Er übernimmt die HTTPS-Verschlüsselung. Im internen Netzwerk können die Verbindungen unverschlüsselt sein, was die Leistung verbessert.
+
+* Caching: Er speichert Kopien von Inhalten, um sie schneller auszuliefern.
+
+Kurzunterschied: Ein normaler Proxy schützt den Nutzer, ein Reverse Proxy schützt den Server.
+
+====
+
+[#_den_status_für_nginx_anzeigen_lassen_foundation]
+==== Den Status für nginx anzeigen lassen [.badge.foundation]#Foundation#
+
+.Lösung
+[%collapsible]
+====
+
+* Zeigt den Status des nginx-Dienstes an, einschließlich Informationen über den Dienststatus, die letzten Protokolleinträge und ob der Dienst läuft oder gestoppt ist.
++
+[source,shell]
+----
+systemctl status nginx
+----
++
+.result
+----
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2025-06-05 12:10:20 UTC; 17h ago
+       Docs: man:nginx(8)
+    Process: 316744 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+    Process: 316783 ExecStart=/usr/sbin/nginx -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+   Main PID: 316811 (nginx)
+      Tasks: 3 (limit: 4609)
+     Memory: 10.9M (peak: 21.9M)
+        CPU: 10.494s
+     CGroup: /system.slice/nginx.service
+             ├─316811 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+             ├─316812 "nginx: worker process"
+             └─316813 "nginx: worker process"
+----
+
+
+* Überprüft die Konfiguration von nginx und zeigt an, ob sie gültig ist.
++
+[source,shell]
+----
+nginx -t
+----
++
+.result
+----
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+----
+
+* https://linuxconfig.org/how-to-check-nginx-status-on-ubuntu[How to check NGINX status on Ubuntu^]
+====
+
+[#_wie_kann_man_tasks_unter_linux_zeitgesteuert_automatisieren_foundation]
+==== Wie kann man Tasks unter Linux zeitgesteuert automatisieren? [.badge.foundation]#Foundation#
+
+.Lösung
+[%collapsible]
+====
+* Cronjobs sind zeitgesteuerte Aufgaben, die unter Linux und Unix-basierten Systemen verwendet werden, um Skripte oder Befehle zu bestimmten Zeiten oder in regelmäßigen Abständen automatisch auszuführen.
+====
+
+[#_wie_kann_man_sich_die_derzeitigen_cronjobs_anzeigen_lassen_foundation]
+==== Wie kann man sich die derzeitigen Cronjobs anzeigen lassen? [.badge.foundation]#Foundation#
+
+.Lösung
+[%collapsible]
+====
+* Um die derzeitigen Cronjobs für den aktuellen Benutzer anzuzeigen, kann man den folgenden Befehl verwenden:
++
+[source,shell]
+----
+crontab -l
+----
+====
+
+[#_wie_kann_man_sich_die_derzeitigen_cronjobs_editieren_foundation]
+==== Wie kann man sich die derzeitigen Cronjobs editieren? [.badge.foundation]#Foundation#
+
+.Lösung
+[%collapsible]
+====
+* Um die derzeitigen Cronjobs für den aktuellen Benutzer zu ändern, kann man den folgenden Befehl verwenden:
++
+[source,shell]
+----
+crontab -e
+----
+====
+
+[#jahrgang-5]
+== Wissen im 5. Jahrgang
+
+Eigene Fragen für den 5. Jahrgang gibt es noch nicht. Die Schaltfläche „Matura“ oben zeigt alle
+Fragen aus den anderen Gruppen, die zu einer Maturafrage gehören. Welches Thema zu welcher Nummer
+gehört, steht im
+https://htl-leonding-college.github.io/curriculum-syp3/catalogue.html[Stoffkatalog^].
+
+[#ausserhalb-von-syp]
+== Außerhalb von SYP
+
+Fragen zum Programmieren und für Lehrende.
 
 [#_java]
-== Java
+=== Java
 
 [#_manifest_xml_foundation]
-=== manifest.xml [.badge.foundation]#Foundation#
-
-
+==== manifest.xml [.badge.foundation]#Foundation#
 
 [#_quarkus_jakarta_ee]
-== Quarkus (Jakarta EE)
-[#_was_ist_quarkus_advanced]
-=== Was ist Quarkus? [.badge.advanced]#Advanced#
+=== Quarkus (Jakarta EE)
 
+[#_was_ist_quarkus_advanced]
+==== Was ist Quarkus? [.badge.advanced]#Advanced#
 
 [#_jpa_lifecycle_einer_entity_advanced]
-=== JPA - Lifecycle einer entity [.badge.advanced]#Advanced#
+==== JPA - Lifecycle einer entity [.badge.advanced]#Advanced#
 
 .Lösung
 [%collapsible]
@@ -1744,16 +1779,11 @@ IMPORTANT: Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nich
 ** A removed entity instance is an instance with a persistent identity, associated with a persistence context, that is scheduled for removal from the database.
 ====
 
-[#_agentisches_programmieren]
-== Agentisches Programmieren
-
-xref:agentic-programming.adoc[Zum Kapitel: Agentisches Programmieren]
-
 [#_github_classroom]
-== GitHub Classroom
+=== GitHub Classroom
 
 [#_wie_kann_man_ein_github_classroom_assignment_erstellen_foundation]
-=== Wie kann man ein GitHub Classroom Assignment erstellen? [.badge.foundation]#Foundation#
+==== Wie kann man ein GitHub Classroom Assignment erstellen? [.badge.foundation]#Foundation#
 
 .Lösung
 [%collapsible%open]
@@ -1772,7 +1802,7 @@ image::github-classroom-assignment.png[]
 ====
 
 [#_wie_kann_man_in_ein_github_classroom_assignment_das_bereits_von_schülern_angenommen_wurde_änderungen_einpflegen_foundation]
-=== Wie kann man in ein GitHub Classroom Assignment, das bereits von Schülern angenommen wurde, Änderungen einpflegen? [.badge.foundation]#Foundation#
+==== Wie kann man in ein GitHub Classroom Assignment, das bereits von Schülern angenommen wurde, Änderungen einpflegen? [.badge.foundation]#Foundation#
 
 .Lösung
 [%collapsible%open]
