@@ -6,6 +6,7 @@ on:
       - 'main'
     paths:
       - asciidocs/**
+      - tools/**
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,6 +29,11 @@ jobs:
 
       #- name: Setup tmate session
       #  uses: mxschmitt/action-tmate@v3
+
+      - name: check catalogue
+        run: |
+          python3 -m unittest discover tools
+          python3 tools/check_catalogue.py
 
       - name: run docker
         run: |
