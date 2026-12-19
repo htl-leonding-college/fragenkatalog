@@ -24,8 +24,10 @@ endif::backend-html5[]
 <button onclick="filterByLevel('advanced')">Advanced</button>
 ++++
 
+[#_git]
 == Git
 
+[#_git_architektur_und_kommandos_foundation]
 === git Architektur und Kommandos [.badge.foundation]#Foundation#
 
 * Skizzieren Sie die Architektur von git und erklären Sie die wichtigsten Kommandos.
@@ -36,6 +38,7 @@ endif::backend-html5[]
 image::git-architecture.png[]
 ====
 
+[#_erstellung_eines_repositories_foundation]
 === Erstellung eines Repositories [.badge.foundation]#Foundation#
 
 * Wie kann ich ein neues Repository lokal erstellen?
@@ -49,6 +52,7 @@ git init
 ----
 ====
 
+[#_den_vorletzten_commit_aus_checken_foundation]
 === Den vorletzten Commit aus-checken [.badge.foundation]#Foundation#
 
 * Wie kann man aus einem git-repo einen Commit auschecken, der nicht der letzte ist? Geben Sie die genauen Befehle an.
@@ -77,6 +81,7 @@ git checkout HEAD~1
 ====
 
 
+[#_git_in_teams_foundation]
 === git in Teams [.badge.foundation]#Foundation#
 
 * Welcher Befehl ist zu Beginn jeder Arbeit und auch zwischendurch mit git notwendig und warum?
@@ -92,6 +97,7 @@ git pull
 
 ====
 
+[#_gitignore_foundation]
 === `.gitignore` [.badge.foundation]#Foundation#
 
 * Was bewirkt ein Eintrag in der Datei `.gitignore`? Warum ist es wichtig, `.gitignore` zu verwenden?
@@ -107,6 +113,7 @@ Ein Eintrag in `.gitignore` sorgt dafür, dass bestimmte Dateien nicht mit ins G
 IMPORTANT: _Grundsatz_: Dateien, die generiert werden (zB durch kompilieren, durch npm install), sollten nicht im Repository sein. Dateien, die nicht erstellt werden (zB *Konfigurationsdateien*, *Dokumentation*, *Programmcode*) sind im Repository zu speichern. *Aber keine privaten Daten wie Passwörter, API-Keys, etc.!*
 ====
 
+[#_ssh_in_github_foundation]
 === ssh in github [.badge.foundation]#Foundation#
 
 * Wie kann ich mich mit ssh in github einloggen?
@@ -138,6 +145,7 @@ gh-profile -> Settings -> SSH and GPG keys -> New SSH key
 
 
 
+[#_git_pull_vs_git_fetch_advanced]
 === `git pull` vs `git fetch` [.badge.advanced]#Advanced#
 
 * Was ist der Unterschied zwischen `git pull` und `git fetch`?
@@ -148,6 +156,7 @@ gh-profile -> Settings -> SSH and GPG keys -> New SSH key
 `git pull` ist eine Kombination aus `git fetch` und `git merge`. Es lädt die neuesten Änderungen vom Remote-Repository herunter und integriert sie in den aktuellen Branch. `git fetch` hingegen lädt nur die Änderungen herunter, ohne sie zu integrieren. Dies ermöglicht es Ihnen, die Änderungen zu überprüfen, bevor Sie sie in Ihren Branch übernehmen.
 ====
 
+[#_cherry_picking_foundation]
 === Cherry Picking [.badge.foundation]#Foundation#
 
 * Erläutern Sie Cherry Picking und geben Sie ein konkretes Bsp. mit den git-cli-Kommandos an.
@@ -182,6 +191,7 @@ Date:   Sun Feb 15 12:15:30 2026 +0100
 ----
 ====
 
+[#_gh_pages_aktivieren_foundation]
 === gh-pages aktivieren [.badge.foundation]#Foundation#
 
 * Wie kann man für ein repo gh-pages aktivieren?
@@ -197,6 +207,7 @@ image::gh-pages-aktivieren.png[]
 ====
 
 
+[#_git_konfiguration_1_foundation]
 === git Konfiguration 1 [.badge.foundation]#Foundation#
 
 * Wie kann man sich die git-Konfiguration des aktuellen Repositories anzeigen lassen? Annahme: Sie befinden sich im Projektverzeichnis.
@@ -220,6 +231,7 @@ init.defaultbranch=main
 ----
 ====
 
+[#_git_konfiguration_2_foundation]
 === git Konfiguration 2 [.badge.foundation]#Foundation#
 
 * Welche Scopes gibt es bei der Konfiguration in git? Welchen Vorteil haben Scopes?
@@ -236,6 +248,7 @@ Man kann zB grundsätzlich alle Repositories (zB für die Firma) mit public cred
 ====
 
 
+[#_git_konfiguration_3_foundation]
 === git Konfiguration 3 [.badge.foundation]#Foundation#
 
 * Wie kann man den lokalen Git-Benutzernamen und E-Mail-Adresse einsehen?
@@ -256,6 +269,7 @@ m.mustermann@private-mail.at
 ----
 ====
 
+[#_git_konfiguration_4_foundation]
 === git Konfiguration 4 [.badge.foundation]#Foundation#
 
 * Wie kann man den globalen Git-Benutzernamen und E-Mail-Adresse einsehen?
@@ -276,6 +290,7 @@ m.mustermann@students.htl-leonding.ac.at
 ----
 ====
 
+[#_git_konfiguration_5_foundation]
 === git Konfiguration 5 [.badge.foundation]#Foundation#
 
 * Wie kann man seine git-credentials lokal setzen
@@ -290,6 +305,7 @@ git config --local user.email "deine.email@beispiel.com"
 ----
 ====
 
+[#_git_konfiguration_6_foundation]
 === git Konfiguration 6 [.badge.foundation]#Foundation#
 
 * Wie kann man seine git-credentials global setzen
@@ -307,6 +323,7 @@ git config --global user.email "deine.email@beispiel.com"
 
 
 
+[#_git_konfiguration_7_foundation]
 === git Konfiguration 7 [.badge.foundation]#Foundation#
 
 * Wie kann man seine git-credentials wieder vom System (aus der Keychain) löschen? zB im EDV-Saal
@@ -321,6 +338,7 @@ git config --global --unset-all user.email
 ----
 ====
 
+[#_unterschied_merge_vs_rebase_foundation]
 === Unterschied merge vs rebase [.badge.foundation]#Foundation#
 
 .Lösung
@@ -331,6 +349,7 @@ git config --global --unset-all user.email
 
 ====
 
+[#_github_template_repo_foundation]
 === github Template Repo [.badge.foundation]#Foundation#
 
 * Welchen Zweck erfüllt ein github-Template-Repo?
@@ -343,6 +362,7 @@ um daraus neue Repositories mit derselben Struktur und Startdateien zu erstellen
 ====
 
 
+[#_github_commit_logs_foundation]
 === github commit logs [.badge.foundation]#Foundation#
 
 * Wie kann man auf der Console die Commits eines Repositories einzeilig anzeigen?
@@ -356,6 +376,7 @@ git log --oneline
 ----
 ====
 
+[#_git_fork_foundation]
 === git fork [.badge.foundation]#Foundation#
 - Was ist ein git fork?
 
@@ -374,6 +395,7 @@ git log --oneline
 ohne das Original zu verändern, z.B um Änderungen auszuprobieren, Fehler zu beheben oder Verbesserungen vorzuschalgen(Pull request).
 ====
 
+[#_pull_request_foundation]
 === Pull request [.badge.foundation]#Foundation#
 - Was ist ein Pull Request?
 
@@ -397,6 +419,7 @@ https://youtu.be/8lGpZkjnkt4?si=YiNkn7HuJjY6L-Rz[GitHub Pull Request in 100 Seco
 ====
 
 
+[#_gh_pages_foundation]
 === gh-pages [.badge.foundation]#Foundation#
 
 - Wie ist GitHub Pages?
@@ -417,8 +440,10 @@ https://youtu.be/8lGpZkjnkt4?si=YiNkn7HuJjY6L-Rz[GitHub Pull Request in 100 Seco
 
 
 
+[#_docker_und_docker_compose]
 == Docker und Docker Compose
 
+[#_auflisten_aller_container_foundation]
 === Auflisten aller Container [.badge.foundation]#Foundation#
 
 .Lösung
@@ -433,6 +458,7 @@ docker ps -a #<.>
 <.> deprecated, daher nicht mehr verwenden
 ====
 
+[#_auflisten_aller_images_foundation]
 === Auflisten aller Images [.badge.foundation]#Foundation#
 
 .Lösung
@@ -446,6 +472,7 @@ docker images #<.>
 <.> deprecated, daher nicht mehr verwenden
 ====
 
+[#_container_starten_foundation]
 === Container starten [.badge.foundation]#Foundation#
 
 .Lösung
@@ -460,6 +487,7 @@ docker start container-name-or-id #<.>
 <.> Gestoppten Container erneut starten
 ====
 
+[#_container_stoppen_foundation]
 === Container stoppen [.badge.foundation]#Foundation#
 .Lösung
 [%collapsible]
@@ -478,6 +506,7 @@ docker stop a1b2c3d4e5f6
 
 ====
 
+[#_container_löschen_foundation]
 === Container löschen [.badge.foundation]#Foundation#
 
 .Lösung
@@ -498,6 +527,7 @@ docker rm -f <container-name-or-id> #<.>
 ====
 
 
+[#_volumes_löschen_foundation]
 === Volumes löschen [.badge.foundation]#Foundation#
 .Lösung
 [%collapsible]
@@ -517,6 +547,7 @@ IMPORTANT: Man muss zuerst den Container, mit dem das Volume verbunden ist, stop
 
 ====
 
+[#_alle_docker_elemente_löschen_foundation]
 === Alle Docker-Elemente löschen [.badge.foundation]#Foundation#
 
 Löschen von Containern, Images, Networks  und Volumes.
@@ -558,6 +589,7 @@ docker image ls
 
 
 
+[#_image_bauen_foundation]
 === Image bauen [.badge.foundation]#Foundation#
 .Lösung
 [%collapsible]
@@ -619,11 +651,13 @@ docker build -t mein-node-image . <.>
 
 ====
 
+[#_copy_im_dockerfile_foundation]
 === COPY im Dockerfile [.badge.foundation]#Foundation#
 
 * In einem Dockerfile kann das Kommando COPY verwendet werden. Schreiben Sie beispielhaft, wie dieses Kommando aussieht und von wo nach wohin kopiert wird.
 
 
+[#_image_nach_ghcr_io_pushen_foundation]
 === Image nach ghcr.io pushen [.badge.foundation]#Foundation#
 
 * Wie kann man ein Image in eine andere Registry als `hub.docker.com` pushen?
@@ -647,6 +681,7 @@ docker push ghcr.io/htl-leonding-college/my-image:latest
 Der Name des Images beinhaltet den Namen des Repositories, in dem das Image gespeichert werden soll. Der Tag ist optional, aber es ist eine gute Praxis, ihn zu verwenden, um verschiedene Versionen des Images zu kennzeichnen.
 ====
 
+[#_docker_exec_foundation]
 === docker exec [.badge.foundation]#Foundation#
 
 * Wie kann ich in einen laufenden Container ein Programm zB die shell starten?
@@ -660,6 +695,7 @@ docker exec -it <container_id> /bin/bash
 ----
 ====
 
+[#_starten_von_docker_compose_im_vordergrund_foundation]
 === Starten von Docker Compose im Vordergrund [.badge.foundation]#Foundation#
 
 .Lösung
@@ -671,6 +707,7 @@ docker compose -f my-docker-compose-file.yaml up
 ----
 ====
 
+[#_starten_von_docker_compose_im_hintergrund_foundation]
 === Starten von Docker Compose im Hintergrund [.badge.foundation]#Foundation#
 
 .Lösung
@@ -685,6 +722,7 @@ docker compose -f my-docker-compose-file.yaml up -d
 
 ====
 
+[#_stoppen_von_docker_compose_foundation]
 === Stoppen von Docker Compose [.badge.foundation]#Foundation#
 
 .Lösung
@@ -704,6 +742,7 @@ docker compose -f my-docker-compose-file.yaml stop
 
 
 
+[#_beenden_von_docker_compose_foundation]
 === Beenden von Docker Compose [.badge.foundation]#Foundation#
 
 .Lösung
@@ -715,6 +754,7 @@ docker compose -f my-docker-compose-file.yaml stop
 docker compose -f my-docker-compose-file.yaml down
 ----
 ====
+[#_anzeigen_der_logs_von_docker_compose_foundation]
 === Anzeigen der Logs von Docker Compose [.badge.foundation]#Foundation#
 
 .Lösung
@@ -731,6 +771,7 @@ docker compose -f my-docker-compose-file.yaml logs -f
 ====
 
 
+[#_postgres_backup_eines_containers_foundation]
 === postgres-Backup eines Containers [.badge.foundation]#Foundation#
 
 * Wie kann man ein Backup einer gedockerten postgres DB erstellen?
@@ -792,6 +833,7 @@ fi
 ====
 
 
+[#_postgres_backup_in_container_wiederherstellen_foundation]
 === postgres-Backup in Container wiederherstellen [.badge.foundation]#Foundation#
 
 * Wie kann ein SQL-Backup einer (gedockerten) postgres DB wiederhergestellt werden?
@@ -854,6 +896,7 @@ Siehe auch:
 
 ====
 
+[#_dockerignore_foundation]
 === `.dockerignore` [.badge.foundation]#Foundation#
 
 * Was bewirkt ein Eintrag in der Datei `.dockerignore`? Warum ist es wichtig, `.dockerignore` zu verwenden?
@@ -878,10 +921,12 @@ Vorteile:
 . Weniger Speicherverbrauch - kleinere und effizientere Images
 ====
 
+[#_umgebungsvariable_in_docker_compose_setzen_foundation]
 === Umgebungsvariable in Docker-Compose setzen [.badge.foundation]#Foundation#
 
 * Warum werden Umgebungsvariablen in docker compose verwendet?
 
+[#_health_check_in_docker_compose_foundation]
 === Health Check in Docker Compose [.badge.foundation]#Foundation#
 
 * Warum und wie wird in docker compose ein health-check durchgeführt? Zeigen Sie dies am Bsp einer postgres-Datenbank.
@@ -892,6 +937,7 @@ Vorteile:
 Ein Healthcheck wird zB für die Datenbank durchgeführt, damit andere Container, die von der Datenbank abhängen, erst gestartet werden, wenn die Datenbank bereit ist.
 ====
 
+[#_docker_compose_stop_vs_down_foundation]
 === docker compose stop vs. down [.badge.foundation]#Foundation#
 
 * Was ist der Unterschied zwischen `docker compose stop` and `docker compose down`?
@@ -904,8 +950,10 @@ Ein Healthcheck wird zB für die Datenbank durchgeführt, damit andere Container
 * `docker compose down` stoppt die Container und *löscht die Container* zusammen mit den zugehörigen Netzwerken. Benannte Volumes und damit die Daten bleiben erhalten; erst `docker compose down -v` löscht auch sie.
 ====
 
+[#_kubernetes]
 == Kubernetes
 
+[#_imperativ_vs_deklarativ_advanced]
 === Imperativ vs. deklarativ [.badge.advanced]#Advanced#
 
 * Was ist der Unterschied zwischen imperativem und deklarativem Management in Kubernetes?
@@ -922,6 +970,7 @@ Kubernetes sorgt dann dafür, dass der tatsächliche Zustand dem gewünschten Zu
 _Es wird nur der Zielzustand definiert, nicht der Weg dorthin._
 ====
 
+[#_was_bedeutet_der_begriff_ephemeral_advanced]
 === Was bedeutet der Begriff "ephemeral"? [.badge.advanced]#Advanced#
 
 .Lösung
@@ -932,6 +981,7 @@ https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/[Ephemer
 https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/[Ephemeral Volumes^]
 ====
 
+[#_was_versteht_man_unter_einem_sidecar_container_advanced]
 === Was versteht man unter einem "sidecar container"? [.badge.advanced]#Advanced#
 
 .Lösung
@@ -954,6 +1004,7 @@ Typische Aufgaben eines Sidecars
 Warum trennt man das überhaupt? Weil man so die Hauptanwendung "sauber" hält und Funktionen hinzufügen kann, ohne den Code der App zu ändern.
 ====
 
+[#_was_ist_ein_init_container_advanced]
 === Was ist ein "init container"? [.badge.advanced]#Advanced#
 
 .Lösung
@@ -963,6 +1014,7 @@ Warum trennt man das überhaupt? Weil man so die Hauptanwendung "sauber" hält u
 
 ====
 
+[#_wie_funktioniert_ein_liveness_probe_und_ein_readiness_probe_advanced]
 === Wie funktioniert ein "liveness probe" und ein "readiness probe"? [.badge.advanced]#Advanced#
 
 .Lösung
@@ -976,6 +1028,7 @@ Beide sind Health-Checks, die das Kubelet auf Containern ausführt:
 
 ====
 
+[#_was_versteht_man_unter_einem_kubernetes_manifest_advanced]
 === Was versteht man unter einem "Kubernetes Manifest"? [.badge.advanced]#Advanced#
 
 
@@ -992,12 +1045,15 @@ Beide sind Health-Checks, die das Kubelet auf Containern ausführt:
 
 
 
+[#_shell_netzwerke]
 == Shell / Netzwerke
 
+[#_was_ist_ein_domain_name_service_dns_foundation]
 === Was ist ein Domain Name Service (DNS)? [.badge.foundation]#Foundation#
 
 
 
+[#_kopieren_auf_einen_entfernten_server_foundation]
 === Kopieren auf einen entfernten Server [.badge.foundation]#Foundation#
 
 * Wie kann ich eine Datei auf einen entfernten Server kopieren?
@@ -1013,6 +1069,7 @@ scp -i ~/.ssh/id_ed25519 <file> <user>@<remote-server>:<path>
 ----
 ====
 
+[#_port_forwarding_foundation]
 === Port Forwarding [.badge.foundation]#Foundation#
 
 * Wie kann ich einen Port eines entfernten Servers auf einen lokalen Port weiterleiten? zB Port 5432 von einem Server mit laufenden docker-compose - Containern auf Port 5432 auf localhost?
@@ -1043,6 +1100,7 @@ IMPORTANT: Port-Forwarding ist grundsätzlich eine sichere Methode, um auf Diens
 ====
 
 
+[#_umgebungsvariable_für_aufruf_mitgeben_foundation]
 === Umgebungsvariable für Aufruf mitgeben [.badge.foundation]#Foundation#
 
 * Wie kann ich nur für einen Aufruf eine Umgebungsvariable setzen?
@@ -1063,6 +1121,7 @@ PGPASSWORD=app pg_dump --username=app db
 ====
 
 
+[#_umgebungsvariable_setzen_foundation]
 === Umgebungsvariable setzen [.badge.foundation]#Foundation#
 
 * Wie kann ich eine Umgebungsvariable für alle Aufrufe setzen?
@@ -1107,6 +1166,7 @@ echo %MY_ENV_VAR%
 ====
 
 
+[#_prozess_mit_port_foundation]
 === Prozess mit Port [.badge.foundation]#Foundation#
 
 * Wie kann ich eine Prozess-ID mit Port 8080 finden?
@@ -1147,6 +1207,7 @@ lsof -i :8080
 ----
 ====
 
+[#_troubleshooting_netstat_nicht_gefunden_foundation]
 === Troubleshooting: `netstat` nicht gefunden [.badge.foundation]#Foundation#
 
 * Wenn der Befehl `netstat` nicht gefunden wird, was kann ich tun?
@@ -1160,6 +1221,7 @@ sudo apt install net-tools
 ----
 ====
 
+[#_was_ist_ein_reverse_proxy_foundation]
 === Was ist ein Reverse Proxy? [.badge.foundation]#Foundation#
 
 .Lösung
@@ -1186,6 +1248,7 @@ Kurzunterschied: Ein normaler Proxy schützt den Nutzer, ein Reverse Proxy schü
 
 ====
 
+[#_den_status_für_nginx_anzeigen_lassen_foundation]
 === Den Status für nginx anzeigen lassen [.badge.foundation]#Foundation#
 
 .Lösung
@@ -1234,6 +1297,7 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful
 * https://linuxconfig.org/how-to-check-nginx-status-on-ubuntu[How to check NGINX status on Ubuntu^]
 ====
 
+[#_wie_kann_man_tasks_unter_linux_zeitgesteuert_automatisieren_foundation]
 === Wie kann man Tasks unter Linux zeitgesteuert automatisieren? [.badge.foundation]#Foundation#
 
 .Lösung
@@ -1243,6 +1307,7 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful
 ====
 
 
+[#_wie_kann_man_sich_die_derzeitigen_cronjobs_anzeigen_lassen_foundation]
 === Wie kann man sich die derzeitigen Cronjobs anzeigen lassen? [.badge.foundation]#Foundation#
 
 .Lösung
@@ -1256,6 +1321,7 @@ crontab -l
 ----
 ====
 
+[#_wie_kann_man_sich_die_derzeitigen_cronjobs_editieren_foundation]
 === Wie kann man sich die derzeitigen Cronjobs editieren? [.badge.foundation]#Foundation#
 
 .Lösung
@@ -1270,8 +1336,10 @@ crontab -e
 ====
 
 
+[#_asciidoctor]
 == Asciidoctor
 
+[#_was_ist_asciidoctor_foundation]
 === Was ist Asciidoctor? [.badge.foundation]#Foundation#
 
 * Was ist Asciidoctor?
@@ -1286,6 +1354,7 @@ crontab -e
 
 ====
 
+[#_präambel_preamble_foundation]
 === Präambel / Preamble [.badge.foundation]#Foundation#
 
 * Was ist eine Präambel?
@@ -1322,6 +1391,7 @@ endif::backend-html5[]
 ----
 ====
 
+[#_admonitions_foundation]
 === Admonitions [.badge.foundation]#Foundation#
 
 * Was sind Admonitions?
@@ -1351,6 +1421,7 @@ IMPORTANT: Damit die Icons angezeigt werden, muss man in der Präambel setzen:
 ====
 
 
+[#_callouts_foundation]
 === Callouts [.badge.foundation]#Foundation#
 
 * Was sind Callouts?
@@ -1391,6 +1462,7 @@ Manuelle Callouts sind an verschiedenen Stellen *wiederverwendbar*.
 IMPORTANT: Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 ====
 
+[#_callouts_und_kommentarzeichen_foundation]
 === Callouts und Kommentarzeichen [.badge.foundation]#Foundation#
 
 * Wieso sind Callouts im Code mit einem Kommentarzeichen zu verwenden
@@ -1420,6 +1492,7 @@ docker compose -f docker-compose.yaml up #<.>
 <.> Callout-Text
 ====
 
+[#_adoc_in_github_environment_foundation]
 === adoc in github-Environment [.badge.foundation]#Foundation#
 
 * Wie kann man die Admonitions in github in einem `README.adoc` anzeigen lassen?
@@ -1439,6 +1512,7 @@ docker compose -f docker-compose.yaml up #<.>
 ----
 ====
 
+[#_nummerierung_vermeiden_foundation]
 === Nummerierung vermeiden [.badge.foundation]#Foundation#
 
 * Wie kann man eine Überschrift von der Nummerierung ausnehmen?
@@ -1454,6 +1528,7 @@ docker compose -f docker-compose.yaml up #<.>
 ====
 
 
+[#_nummerierung_der_überschriften_foundation]
 === Nummerierung der Überschriften [.badge.foundation]#Foundation#
 
 * wie kann man die Überschriften nummerieren?
@@ -1467,6 +1542,7 @@ docker compose -f docker-compose.yaml up #<.>
 ----
 ====
 
+[#_links_in_neuen_tabs_öffnen_foundation]
 === Links in neuen Tabs öffnen [.badge.foundation]#Foundation#
 
 * Wie werden Links in einem Asciidoctor-Dokument in neuen Tabs geöffnet?
@@ -1481,6 +1557,7 @@ Link[Text^]
 ----
 ====
 
+[#_keyboard_macro_foundation]
 === Keyboard-Macro [.badge.foundation]#Foundation#
 
 * Wie kann man ein Keyboard-Macro in Asciidoctor erstellen?
@@ -1505,6 +1582,7 @@ Drücken Sie die kbd:[RETURN]-Taste
 ====
 
 
+[#_seitenumbrüche_in_pdf_dokumenten_foundation]
 === Seitenumbrüche in pdf-Dokumenten [.badge.foundation]#Foundation#
 
 * Wie kann man einen Seitenumbruch in einem pdf-Dokument erzeugen?
@@ -1519,6 +1597,7 @@ ifdef::backend-pdf[<<<]
 ====
 
 
+[#_tabellen_foundation]
 === Tabellen [.badge.foundation]#Foundation#
 
 * Wie erstellt man eine dreispaltige Tabelle mit Kopfzeilen im asciidoctor-Format?
@@ -1580,12 +1659,14 @@ IMPORTANT: Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nich
 |===
 ====
 
-=== Aufzählung in Kleinbuchstaben [.badge.foundation]#Foundation
+[#_aufzählung_in_kleinbuchstaben_badge_foundationfoundation]
+=== Aufzählung in Kleinbuchstaben [.badge.foundation]#Foundation#
 
 * Wie kann man eine Aufzählung in Kleinbuchstaben erstellen?
 
 
-=== Wie erstellt man zusammenklappbaren Text? [.badge.foundation]#Foundation
+[#_wie_erstellt_man_zusammenklappbaren_text_badge_foundationfoundation]
+=== Wie erstellt man zusammenklappbaren Text? [.badge.foundation]#Foundation#
 
 * wie kann man Absätze erstellen, die man zusammenklappen kann, wie zB für Lösungen in diesem Dokument?
 
@@ -1616,29 +1697,40 @@ IMPORTANT: Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nich
 
 
 
+[#_uml]
 == UML
 
+[#_class_diagrams]
 === Class Diagrams
 
+[#_object_diagrams]
 === Object Diagrams
 
+[#_deploymant_diagrams]
 === Deploymant Diagrams
 
+[#_activity_diagrams]
 === Activity Diagrams
 
+[#_state_diagrams]
 === State Diagrams
 
 
+[#_java]
 == Java
 
+[#_manifest_xml_foundation]
 === manifest.xml [.badge.foundation]#Foundation#
 
 
 
+[#_quarkus_jakarta_ee]
 == Quarkus (Jakarta EE)
+[#_was_ist_quarkus_advanced]
 === Was ist Quarkus? [.badge.advanced]#Advanced#
 
 
+[#_jpa_lifecycle_einer_entity_advanced]
 === JPA - Lifecycle einer entity [.badge.advanced]#Advanced#
 
 .Lösung
@@ -1652,12 +1744,15 @@ IMPORTANT: Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nich
 ** A removed entity instance is an instance with a persistent identity, associated with a persistence context, that is scheduled for removal from the database.
 ====
 
+[#_agentisches_programmieren]
 == Agentisches Programmieren
 
 xref:agentic-programming.adoc[Zum Kapitel: Agentisches Programmieren]
 
+[#_github_classroom]
 == GitHub Classroom
 
+[#_wie_kann_man_ein_github_classroom_assignment_erstellen_foundation]
 === Wie kann man ein GitHub Classroom Assignment erstellen? [.badge.foundation]#Foundation#
 
 .Lösung
@@ -1676,6 +1771,7 @@ image::github-classroom-assignment.png[]
 
 ====
 
+[#_wie_kann_man_in_ein_github_classroom_assignment_das_bereits_von_schülern_angenommen_wurde_änderungen_einpflegen_foundation]
 === Wie kann man in ein GitHub Classroom Assignment, das bereits von Schülern angenommen wurde, Änderungen einpflegen? [.badge.foundation]#Foundation#
 
 .Lösung
