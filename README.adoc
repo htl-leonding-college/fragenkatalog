@@ -18,6 +18,65 @@ endif::[]
 
 image::https://img.shields.io/badge/version-1.0.0-blue[]
 
+== Fragenkatalog
+
+Übungsfragen mit Lösungen für SYP/ITP: https://htl-leonding-college.github.io/fragenkatalog[zur Seite^].
+Alle Fragen stehen in `asciidocs/docs/index.adoc`.
+
+=== Aufbau
+
+[cols="1,1,3",options="header"]
+|===
+|Ebene |Überschrift |Inhalt
+
+|Gruppe
+|`==`
+|Voraussetzungen, Wissen im 3., 4. und 5. Jahrgang, Außerhalb von SYP. Eine Frage steht dort, wo man die Antwort zum ersten Mal braucht.
+
+|Thema
+|`===`
+|zB Git oder Shell
+
+|Frage
+|`====`
+|mit Kennung und Kennzeichen
+|===
+
+=== Eine Frage anlegen
+
+Die Frage kommt in der passenden Gruppe unter das passende Thema:
+
+[source,asciidoc]
+-----
+[#shell-pipe]
+==== Befehle mit einer Pipe verbinden [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
+
+* Was bewirkt das Zeichen `|` zwischen zwei Befehlen?
+
+.Lösung
+[%collapsible]
+====
+Die Ausgabe des linken Befehls wird zur Eingabe des rechten.
+====
+-----
+
+* *Kennung* `[#...]`: kurz, eindeutig, in Kleinbuchstaben. Sie ist die Adresse der Frage und ändert sich *nie*, auch wenn die Frage umbenannt oder verschoben wird. Das HTL-Quiz erkennt die Frage daran.
+* *Stufe*: genau eine, Foundation oder Advanced.
+* *Matura*: nur wenn die Frage zu einer Maturafrage gehört, und nur die Nummer. Titel und Text der Maturafragen gehören nicht hierher.
+* *Lösung*: bei den Voraussetzungen Pflicht.
+
+=== Prüfen
+
+[source,bash]
+----
+python3 tools/check_catalogue.py          # Aufbau und Kennzeichen
+python3 -m unittest discover tools        # Tests des Prüfskripts
+./local-convert.sh                        # Seite lokal erzeugen
+----
+
+Dieselbe Prüfung läuft vor jeder Veröffentlichung. In `tools/anchors.txt` stehen Adressen, die es
+weiterhin geben muss, weil andere Seiten darauf verweisen.
+
 == doc-as-code
 
 === Overview

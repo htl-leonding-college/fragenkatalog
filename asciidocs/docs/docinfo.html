@@ -92,8 +92,11 @@
         const apply = () => {
             const active = filter.level !== '' || filter.matura;
             document.querySelectorAll('.sect2').forEach(topic => {
-                let visible = !active;
-                topic.querySelectorAll('.sect3').forEach(question => {
+                const questions = topic.querySelectorAll('.sect3');
+                // Themen, die nur aus Links bestehen, können trotzdem zur Matura gehören.
+                let visible = !active || (questions.length === 0 && filter.level === ''
+                    && topic.querySelector('.badge.matura') !== null);
+                questions.forEach(question => {
                     const match = matches(question);
                     show(question, match);
                     visible = visible || match;

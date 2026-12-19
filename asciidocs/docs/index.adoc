@@ -18,12 +18,13 @@ endif::backend-html5[]
 
 :toc:
 
-[.buttons]
 ++++
+<div class="buttons">
 <button type="button" data-level="" aria-pressed="true">Alle Stufen</button>
 <button type="button" data-level="foundation" aria-pressed="false">Foundation</button>
 <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
 <button type="button" data-matura aria-pressed="false">Matura</button>
+</div>
 ++++
 
 
@@ -62,6 +63,298 @@ Die Fragen sind danach geordnet, wann man die Antwort zum ersten Mal braucht.
 [#shell]
 === Shell
 
+Die Befehle gelten für Linux und macOS. Wo sich die beiden unterscheiden, steht es dabei.
+
+[#shell-wo-bin-ich]
+==== Wo bin ich, und was liegt hier? [.badge.foundation]#Foundation#
+
+* Wie kann man sich das aktuelle Verzeichnis anzeigen lassen, und wie dessen Inhalt samt versteckten Dateien?
+
+.Lösung
+[%collapsible]
+====
+[source,shell]
+----
+pwd     #<.>
+ls      #<.>
+ls -la  #<.>
+----
+<.> _print working directory_: zeigt den vollständigen Pfad des aktuellen Verzeichnisses
+<.> listet Dateien und Verzeichnisse auf
+<.> `-l` zeigt Rechte, Besitzer, Größe und Datum, `-a` auch versteckte Dateien. Versteckt ist, was mit einem Punkt beginnt, zB `.gitignore`.
+====
+
+[#shell-verzeichnis-wechseln]
+==== Verzeichnis wechseln [.badge.foundation]#Foundation#
+
+* Wie wechselt man in ein Unterverzeichnis, eine Ebene höher, ins Home-Verzeichnis und zurück ins vorige Verzeichnis?
+
+.Lösung
+[%collapsible]
+====
+[source,shell]
+----
+cd projekt/src  #<.>
+cd ..           #<.>
+cd              #<.>
+cd -            #<.>
+----
+<.> in ein Unterverzeichnis
+<.> eine Ebene höher
+<.> ins Home-Verzeichnis, gleichbedeutend mit `cd ~`
+<.> zurück ins vorige Verzeichnis
+====
+
+[#shell-absoluter-relativer-pfad]
+==== Absoluter und relativer Pfad [.badge.foundation]#Foundation#
+
+* Was ist der Unterschied zwischen einem absoluten und einem relativen Pfad? Geben Sie je ein Beispiel an.
+
+.Lösung
+[%collapsible]
+====
+* Ein *absoluter* Pfad beginnt bei der Wurzel `/` und gilt überall gleich, zB `/home/max/projekt/README.adoc`.
+* Ein *relativer* Pfad beginnt beim aktuellen Verzeichnis, zB `src/main` oder `../README.adoc`.
+* `.` steht für das aktuelle Verzeichnis, `..` für das übergeordnete, `~` für das Home-Verzeichnis.
+
+In Skripten und in der Konfiguration eines Projekts verwendet man relative Pfade, weil das Projekt auf jedem Rechner woanders liegt.
+====
+
+[#shell-verzeichnis-anlegen]
+==== Verzeichnisse anlegen [.badge.foundation]#Foundation#
+
+* Wie legt man das Verzeichnis `src/main/java` an, wenn es `src` noch nicht gibt?
+
+.Lösung
+[%collapsible]
+====
+[source,shell]
+----
+mkdir -p src/main/java
+----
+
+`-p` legt die fehlenden übergeordneten Verzeichnisse mit an. Ohne `-p` meldet `mkdir` einen Fehler. Gibt es das Verzeichnis schon, passiert mit `-p` nichts.
+====
+
+[#shell-kopieren-verschieben]
+==== Dateien kopieren, verschieben und umbenennen [.badge.foundation]#Foundation#
+
+* Wie kopiert man eine Datei, wie ein ganzes Verzeichnis, und wie benennt man eine Datei um?
+
+.Lösung
+[%collapsible]
+====
+[source,shell]
+----
+cp notizen.txt kopie.txt    #<.>
+cp -r src sicherung         #<.>
+mv kopie.txt src/           #<.>
+mv notizen.txt readme.txt   #<.>
+----
+<.> Datei kopieren
+<.> Verzeichnis samt Inhalt kopieren. Ohne `-r` (_recursive_) verweigert `cp` den Befehl.
+<.> Datei in ein Verzeichnis verschieben
+<.> Datei umbenennen. Einen eigenen Befehl dafür braucht man nicht.
+
+IMPORTANT: Gibt es die Zieldatei schon, überschreiben `cp` und `mv` sie ohne Rückfrage. Mit `-i` fragen sie nach.
+====
+
+[#shell-loeschen]
+==== Dateien und Verzeichnisse löschen [.badge.foundation]#Foundation#
+
+* Wie löscht man eine Datei und wie ein Verzeichnis? Warum ist `rm -rf` gefährlich?
+
+.Lösung
+[%collapsible]
+====
+[source,shell]
+----
+rm kopie.txt     #<.>
+rmdir leer       #<.>
+rm -r sicherung  #<.>
+----
+<.> Datei löschen
+<.> leeres Verzeichnis löschen
+<.> Verzeichnis samt Inhalt löschen
+
+`rm -rf` löscht alles unterhalb des angegebenen Pfades, ohne nachzufragen und ohne Fehlermeldung bei fehlenden Dateien. Einen Papierkorb gibt es in der Shell nicht. Ein Tippfehler im Pfad genügt, zB ein Leerzeichen in `rm -rf ./build /lib`. Deshalb vorher mit `pwd` und `ls` prüfen, was man löscht.
+====
+
+[#shell-datei-ansehen]
+==== Den Inhalt einer Datei ansehen [.badge.foundation]#Foundation#
+
+* Wie zeigt man den Inhalt einer Datei an? Was verwendet man bei einer langen Datei und was bei einem Log, das laufend wächst?
+
+.Lösung
+[%collapsible]
+====
+[source,shell]
+----
+cat readme.txt         #<.>
+less app.log           #<.>
+tail -n 20 app.log     #<.>
+tail -f app.log        #<.>
+----
+<.> gibt die ganze Datei aus
+<.> blättert durch die Datei; kbd:[/] sucht, kbd:[q] beendet
+<.> zeigt die letzten 20 Zeilen
+<.> zeigt neue Zeilen, sobald sie geschrieben werden; kbd:[Ctrl+C] beendet
+====
+
+[#shell-text-suchen]
+==== Text in Dateien suchen [.badge.foundation]#Foundation#
+
+* Wie findet man alle Zeilen einer Datei, die `ERROR` enthalten? Wie durchsucht man ein ganzes Projekt?
+
+.Lösung
+[%collapsible]
+====
+[source,shell]
+----
+grep ERROR app.log     #<.>
+grep -i error app.log  #<.>
+grep -rn ERROR .       #<.>
+----
+<.> alle Zeilen mit `ERROR`
+<.> ohne Unterscheidung von Groß- und Kleinschreibung
+<.> alle Dateien ab dem aktuellen Verzeichnis (`-r`), mit Zeilennummer (`-n`)
+====
+
+[#shell-ausgabe-umleiten]
+==== Ausgabe in eine Datei umleiten [.badge.foundation]#Foundation#
+
+* Wie schreibt man die Ausgabe eines Befehls in eine Datei? Was ist der Unterschied zwischen `>` und `>>`?
+
+.Lösung
+[%collapsible]
+====
+[source,shell]
+----
+ls -la > inhalt.txt         #<.>
+date >> protokoll.txt       #<.>
+./build.sh > build.log 2>&1 #<.>
+----
+<.> `>` legt die Datei an oder *überschreibt* sie
+<.> `>>` *hängt* die Ausgabe an
+<.> `2>&1` leitet auch die Fehlermeldungen in die Datei um. Ohne diesen Zusatz erscheinen sie weiterhin am Bildschirm.
+====
+
+[#shell-pipe]
+==== Befehle mit einer Pipe verbinden [.badge.foundation]#Foundation#
+
+* Was bewirkt das Zeichen `|` zwischen zwei Befehlen? Geben Sie ein Beispiel an.
+
+.Lösung
+[%collapsible]
+====
+Die Ausgabe des linken Befehls wird zur Eingabe des rechten.
+
+[source,shell]
+----
+ls /etc | wc -l               #<.>
+docker container ls | grep db #<.>
+----
+<.> zählt die Einträge in `/etc`
+<.> zeigt nur die Zeilen, in denen `db` vorkommt
+====
+
+[#shell-skript-ausfuehren]
+==== Ein Skript ausführbar machen und starten [.badge.foundation]#Foundation#
+
+* `./build.sh` endet mit `Permission denied`. Was ist zu tun? Und warum genügt es nicht, `build.sh` einzugeben?
+
+.Lösung
+[%collapsible]
+====
+Der Datei fehlt das Recht, ausgeführt zu werden:
+
+[source,shell]
+----
+ls -l build.sh     #<.>
+chmod +x build.sh  #<.>
+./build.sh
+----
+<.> `-rw-r--r--`: Ein `x` (_execute_) fehlt.
+<.> setzt das Recht; danach zeigt `ls -l` zB `-rwxr-xr-x`
+
+Gibt man nur einen Namen ein, sucht die Shell in den Verzeichnissen der Variable `PATH`. Das aktuelle Verzeichnis gehört nicht dazu, daher `command not found`. Mit `./` sagt man ausdrücklich: die Datei in diesem Verzeichnis.
+====
+
+[#shell-hilfe]
+==== Hilfe zu einem Befehl finden [.badge.foundation]#Foundation#
+
+* Wie findet man heraus, welche Optionen ein Befehl hat, ohne im Internet zu suchen?
+
+.Lösung
+[%collapsible]
+====
+[source,shell]
+----
+man ls         #<.>
+docker --help  #<.>
+----
+<.> öffnet das Handbuch; kbd:[/] sucht, kbd:[q] beendet
+<.> kurze Übersicht, die fast jedes Programm kennt
+
+Unter macOS kennen manche Befehle wie `ls` die Option `--help` nicht. Dort hilft `man`.
+====
+
+[#shell-abbrechen]
+==== Einen laufenden Befehl abbrechen [.badge.foundation]#Foundation#
+
+* Ein Programm läuft im Terminal und gibt die Eingabe nicht mehr frei. Wie beendet man es?
+
+.Lösung
+[%collapsible]
+====
+* kbd:[Ctrl+C] bricht das Programm ab, auch unter macOS.
+* kbd:[q] beendet Anzeigen wie `less`, `man` oder `git log`.
+* kbd:[Ctrl+D] beendet die Eingabe und damit zB eine Shell in einem Container.
+
+IMPORTANT: kbd:[Ctrl+Z] beendet ein Programm nicht, sondern hält es nur an. Es belegt weiterhin zB seinen Port. Mit `fg` holt man es zurück.
+====
+
+[#shell-sudo]
+==== Was bewirkt sudo? [.badge.foundation]#Foundation#
+
+* Was bewirkt `sudo` vor einem Befehl? Wann verwendet man es, und wann nicht?
+
+.Lösung
+[%collapsible]
+====
+`sudo` führt einen einzelnen Befehl mit den Rechten des Administrators (`root`) aus.
+
+* *Richtig:* wenn man das System selbst verändert, zB `sudo apt install git`.
+* *Falsch:* im eigenen Projekt. Mit `sudo git ...` oder `sudo npm install` gehören die neuen Dateien danach `root`, und der nächste Befehl ohne `sudo` scheitert.
+
+Bei `Permission denied` klärt man zuerst die Ursache, statt `sudo` davorzuschreiben. Befehle mit `sudo` aus dem Internet führt man nur aus, wenn man sie versteht.
+====
+
+[#shell-befehl-nicht-gefunden]
+==== command not found [.badge.foundation]#Foundation#
+
+* Die Shell meldet `command not found`. Was prüft man der Reihe nach?
+
+.Lösung
+[%collapsible]
+====
+. Ist der Name richtig geschrieben? Groß- und Kleinschreibung zählt.
+. Ist das Programm installiert, und wo liegt es?
++
+[source,shell]
+----
+which git   #<.>
+----
+<.> zeigt den Pfad des Programms, zB `/usr/bin/git`. Findet `which` nichts, ist es nicht installiert oder liegt in keinem Verzeichnis aus `PATH`.
+. Steht das Verzeichnis des Programms in der Variable `PATH`?
++
+[source,shell]
+----
+echo $PATH
+----
+. Wurde das Programm gerade erst installiert? Dann ein neues Terminal öffnen, damit die Shell ihre Konfiguration neu liest.
+====
+
 [#_umgebungsvariable_für_aufruf_mitgeben_foundation]
 ==== Umgebungsvariable für Aufruf mitgeben [.badge.foundation]#Foundation#
 
@@ -90,16 +383,18 @@ PGPASSWORD=app pg_dump --username=app db
 .Lösung
 [%collapsible]
 ====
-* Umgebungsvariablen gibt es sowohl für Linux, MacOS und auch für Windows.
+* Umgebungsvariablen gibt es für Linux, macOS und Windows.
 
 * Environment - Variablen die nicht nur für den aktuellen Aufruf, sondern für alle Aufrufe gesetzt werden, ist bspw. die PATH-Variable, die angibt, wo nach ausführbaren Dateien gesucht wird.
 
-* In Linux uns MacOS werden Umgebungsvariable wie folgt gesetzt:
+* In Linux und macOS werden Umgebungsvariable wie folgt gesetzt:
 +
 [source,shell]
 ----
 export MY_ENV_VAR=1234
 ----
++
+Das gilt für das aktuelle Terminal und alle Programme, die daraus gestartet werden. Für jedes neue Terminal gilt es, wenn die Zeile in `~/.bashrc` (Linux) oder `~/.zshrc` (macOS) steht.
 
 * In Windows ist das unterschiedlich je nach Shell. Falls das wen interessiert, soll er/sie sich das recherchieren.
 +
@@ -108,7 +403,7 @@ image::environment-variables-in-windows.png[]
 
 
 
-* In Linux uns MacOS werden Umgebungsvariable wie folgt verwendet:
+* In Linux und macOS werden Umgebungsvariable wie folgt verwendet:
 +
 [source,shell]
 ----
@@ -117,10 +412,13 @@ echo $MY_ENV_VAR
 
 * In Windows
 +
-[source,powershell]
+[source]
 ----
-echo %MY_ENV_VAR%
+echo %MY_ENV_VAR%     #<.>
+echo $env:MY_ENV_VAR  #<.>
 ----
+<.> Eingabeaufforderung (`cmd`)
+<.> PowerShell
 
 
 
@@ -291,7 +589,7 @@ git cherry-pick -x <Commit-Hash>
 
 [source,shell,highlight=9]
 ----
-❯ git switch log
+❯ git log
 
 commit cb6a74f7c7b49499c9b5087a6d43ae2b67ab60b1 (HEAD -> main)
 Author: htl-leonding <t.stuetz@htl-leonding.ac.at>
@@ -440,9 +738,16 @@ git config --global user.email "deine.email@beispiel.com"
 ====
 [source,shell]
 ----
-git config --global --unset-all user.name
+printf 'protocol=https\nhost=github.com\n' | git credential reject #<.>
+gh auth logout                                                     #<.>
+git config --global --unset-all user.name                          #<.>
 git config --global --unset-all user.email
 ----
+<.> löscht die gespeicherten Zugangsdaten für github.com, unter macOS aus der Keychain
+<.> nur nötig, wenn man sich mit der GitHub CLI angemeldet hat
+<.> entfernt Name und E-Mail-Adresse. Das sind keine Zugangsdaten, die nächste Person würde aber unter fremdem Namen committen.
+
+Wer im EDV-Saal einen SSH-Key angelegt hat, löscht ihn in `~/.ssh` und in den Einstellungen von GitHub.
 ====
 
 [#_unterschied_merge_vs_rebase_foundation]
@@ -451,6 +756,13 @@ git config --global --unset-all user.email
 .Lösung
 [%collapsible]
 ====
+Beide übernehmen die Änderungen eines Branches in einen anderen.
+
+* `git merge` verbindet die beiden Branches durch einen *Merge-Commit*. Die bisherigen Commits bleiben unverändert, und man sieht, dass parallel gearbeitet wurde.
+* `git rebase` setzt die eigenen Commits *neu* auf das Ende des anderen Branches. Der Verlauf wird geradlinig, die Commits bekommen aber neue Hashes.
+
+IMPORTANT: Commits, die andere schon haben, nicht rebasen. Deren Verlauf passt sonst nicht mehr zum eigenen.
+
 * Links:
 ** https://www.atlassian.com/git/tutorials/merging-vs-rebasing[Atlassian - Merging vs. rebasing^]
 
@@ -498,7 +810,7 @@ git log --oneline
 [%collapsible]
 ====
 - Man macht einen Fork, damit man an einem fremden Repository arbeiten kann,
-ohne das Original zu verändern, z.B um Änderungen auszuprobieren, Fehler zu beheben oder Verbesserungen vorzuschalgen(Pull request).
+ohne das Original zu verändern, zB um Änderungen auszuprobieren, Fehler zu beheben oder Verbesserungen vorzuschlagen (Pull Request).
 ====
 
 [#_pull_request_foundation]
@@ -527,7 +839,7 @@ https://youtu.be/8lGpZkjnkt4?si=YiNkn7HuJjY6L-Rz[GitHub Pull Request in 100 Seco
 [#_gh_pages_foundation]
 ==== gh-pages [.badge.foundation]#Foundation# [.badge.matura]#Matura 29#
 
-- Wie ist GitHub Pages?
+- Was ist GitHub Pages?
 
 .Lösung
 [%collapsible]
@@ -557,8 +869,8 @@ https://htl-leonding-college.github.io/curriculum-syp3/modules/compose-networks-
 docker container ls -a #<.>
 docker ps -a #<.>
 ----
-<.> -a zeigt alle Container (laufend + gestoppt)
-<.> deprecated, daher nicht mehr verwenden
+<.> `-a` zeigt alle Container, auch die gestoppten
+<.> ältere Kurzform, bewirkt dasselbe
 ====
 
 [#_auflisten_aller_images_foundation]
@@ -572,7 +884,7 @@ docker ps -a #<.>
 docker image ls
 docker images #<.>
 ----
-<.> deprecated, daher nicht mehr verwenden
+<.> ältere Kurzform, bewirkt dasselbe
 ====
 
 [#_container_starten_foundation]
@@ -753,6 +1065,21 @@ docker build -t mein-node-image . <.>
 ==== COPY im Dockerfile [.badge.foundation]#Foundation#
 
 * In einem Dockerfile kann das Kommando COPY verwendet werden. Schreiben Sie beispielhaft, wie dieses Kommando aussieht und von wo nach wohin kopiert wird.
+
+.Lösung
+[%collapsible]
+====
+[source,dockerfile]
+----
+WORKDIR /app
+COPY package.json ./      #<.>
+COPY src/ ./src/          #<.>
+----
+<.> kopiert `package.json` nach `/app/package.json`
+<.> kopiert den Inhalt von `src` nach `/app/src`
+
+Kopiert wird *vom Build-Kontext in das Image*. Der Build-Kontext ist das Verzeichnis, das man bei `docker build` angibt, meist der Punkt am Ende von `docker build -t my-image .`. Dateien außerhalb davon erreicht `COPY` nicht. Ein relatives Ziel bezieht sich auf `WORKDIR`.
+====
 
 [#_image_nach_ghcr_io_pushen_foundation]
 ==== Image nach ghcr.io pushen [.badge.foundation]#Foundation#
@@ -1018,6 +1345,33 @@ Vorteile:
 
 * Warum werden Umgebungsvariablen in docker compose verwendet?
 
+.Lösung
+[%collapsible]
+====
+Damit dasselbe Image in verschiedenen Umgebungen läuft. Was sich unterscheidet, zB Datenbankname oder Passwort, kommt erst beim Start dazu.
+
+.compose.yaml
+[source,yaml]
+----
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${DB_PASSWORD} #<.>
+----
+<.> Der Wert kommt aus der Datei `.env` im selben Verzeichnis.
+
+..env
+[source]
+----
+DB_PASSWORD=geheim
+----
+
+IMPORTANT: Die Datei `.env` gehört in `.gitignore`, damit keine Passwörter im Repository landen.
+====
+
 [#_health_check_in_docker_compose_foundation]
 ==== Health Check in Docker Compose [.badge.foundation]#Foundation#
 
@@ -1026,7 +1380,30 @@ Vorteile:
 .Lösung
 [%collapsible]
 ====
-Ein Healthcheck wird zB für die Datenbank durchgeführt, damit andere Container, die von der Datenbank abhängen, erst gestartet werden, wenn die Datenbank bereit ist.
+Ein Healthcheck wird zB für die Datenbank durchgeführt, damit andere Container, die von der Datenbank abhängen, erst gestartet werden, wenn die Datenbank bereit ist. Ohne Healthcheck wartet Compose nur, bis der Container läuft; die Datenbank nimmt dann oft noch keine Verbindungen an.
+
+[source,yaml]
+----
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"] #<.>
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  backend:
+    image: my-backend
+    depends_on:
+      db:
+        condition: service_healthy #<.>
+----
+<.> wird im Container ausgeführt; Exit-Code 0 bedeutet bereit
+<.> `backend` startet erst, wenn die Datenbank _healthy_ ist
 ====
 
 [#_docker_compose_stop_vs_down_foundation]
@@ -1069,15 +1446,37 @@ _Es wird nur der Zielzustand definiert, nicht der Weg dorthin._
 [#_was_versteht_man_unter_einem_kubernetes_manifest_advanced]
 ==== Was versteht man unter einem "Kubernetes Manifest"? [.badge.advanced]#Advanced# [.badge.matura]#Matura 15, 29#
 
-
-* ... auch genannt:
-**
-
 .Lösung
 [%collapsible]
 ====
+Eine Datei, meist in YAML, die ein Kubernetes-Objekt beschreibt, und zwar den *Zielzustand*. Man übergibt sie mit `kubectl apply -f deployment.yaml`, und Kubernetes stellt diesen Zustand her.
 
+[source,yaml]
+----
+apiVersion: apps/v1    #<.>
+kind: Deployment       #<.>
+metadata:
+  name: web            #<.>
+spec:                  #<.>
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.29
+----
+<.> Version der Schnittstelle
+<.> Art des Objekts
+<.> Name des Objekts
+<.> der gewünschte Zustand, hier zwei Pods
 
+Manifeste liegen im Repository. Damit ist nachvollziehbar, wer wann was geändert hat.
 ====
 
 [#_shell_netzwerke]
@@ -1086,22 +1485,38 @@ _Es wird nur der Zielzustand definiert, nicht der Weg dorthin._
 Weitere Fragen mit Antworten im Curriculum (Englisch): https://htl-leonding-college.github.io/curriculum-syp3/modules/ssh-keys-and-sessions/questions.html[SSH-Schlüssel und Sitzungen^]
 
 [#_was_ist_ein_domain_name_service_dns_foundation]
-==== Was ist ein Domain Name Service (DNS)? [.badge.foundation]#Foundation#
+==== Was ist das Domain Name System (DNS)? [.badge.foundation]#Foundation#
+
+.Lösung
+[%collapsible]
+====
+DNS übersetzt Namen in IP-Adressen. Menschen merken sich `www.example.com`, Rechner brauchen eine Adresse. Bevor ein Programm eine Verbindung aufbaut, fragt es deshalb einen DNS-Server.
+
+[source,shell]
+----
+nslookup www.example.com
+----
+
+Auch Docker Compose und Kubernetes haben ein eigenes DNS: Ein Container erreicht die Datenbank unter dem Namen des Service, zB `db:5432`, weil sich IP-Adressen bei jedem Start ändern können.
+====
 
 [#_kopieren_auf_einen_entfernten_server_foundation]
 ==== Kopieren auf einen entfernten Server [.badge.foundation]#Foundation#
 
 * Wie kann ich eine Datei auf einen entfernten Server kopieren?
 
-* [TODO]: Bei dieser Frage sollte noch unterschieden werden, ob bereits ssh-key-Paare existieren oder nicht.
-
 .Lösung
 [%collapsible]
 ====
 [source,shell]
 ----
-scp -i ~/.ssh/id_ed25519 <file> <user>@<remote-server>:<path>
+scp <file> <user>@<remote-server>:<path>                       #<.>
+scp -i ~/.ssh/id_ed25519 <file> <user>@<remote-server>:<path>  #<.>
+scp -r <directory> <user>@<remote-server>:<path>               #<.>
 ----
+<.> Ohne SSH-Key fragt der Server nach dem Passwort. Liegt der eigene Public Key auf dem Server, verwendet `scp` den passenden Private Key von selbst.
+<.> Mit `-i` gibt man den Private Key ausdrücklich an, zB wenn er einen anderen Namen hat.
+<.> ganzes Verzeichnis
 ====
 
 [#_port_forwarding_foundation]
@@ -1202,6 +1617,10 @@ Weitere Fragen mit Antworten im Curriculum (Englisch): https://htl-leonding-coll
 .Lösung
 [%collapsible]
 ====
+
+*AsciiDoc* ist eine Auszeichnungssprache: Text mit einfachen Zeichen für Überschriften, Listen und Code. *Asciidoctor* ist das Programm, das daraus HTML, PDF oder Folien erzeugt.
+
+Weil der Quelltext reiner Text ist, liegt die Dokumentation im selben git-Repository wie der Code, und Änderungen sind zeilenweise nachvollziehbar.
 
 * Links:
 ** https://www.informatik.htw-dresden.de/~zirkelba/praktika/se/arbeiten-mit-git-und-asciidoc/praktikumsaufgaben-teil-02.html[]
@@ -1515,6 +1934,24 @@ IMPORTANT: Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nich
 
 * Wie kann man eine Aufzählung in Kleinbuchstaben erstellen?
 
+.Lösung
+[%collapsible]
+====
+[source,asciidoc]
+----
+[loweralpha]
+. erster Punkt
+. zweiter Punkt
+----
+
+.result
+[loweralpha]
+. erster Punkt
+. zweiter Punkt
+
+In einer verschachtelten nummerierten Liste verwendet Asciidoctor auf der zweiten Ebene (`..`) von selbst Kleinbuchstaben.
+====
+
 [#_wie_erstellt_man_zusammenklappbaren_text_badge_foundationfoundation]
 ==== Wie erstellt man zusammenklappbaren Text? [.badge.foundation]#Foundation#
 
@@ -1544,9 +1981,9 @@ IMPORTANT: Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nich
 Die Fragen zu UML stehen mit Antworten im Curriculum (Englisch):
 
 * https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-overview/questions.html[Diagrammarten im Überblick^]
-* [[_class_diagrams]][[_object_diagrams]]https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-class-object/questions.html[Klassen- und Objektdiagramm^]
-* [[_activity_diagrams]][[_state_diagrams]]https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-activity-state/questions.html[Aktivitäts- und Zustandsdiagramm^]
-* [[_deploymant_diagrams]]https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-architecture/questions.html[Komponenten- und Verteilungsdiagramm^]
+* [[_class_diagrams]][[_object_diagrams]]https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-class-object/questions.html[Klassen- und Objektdiagramm^] [.badge.matura]#Matura 11#
+* [[_activity_diagrams]][[_state_diagrams]]https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-activity-state/questions.html[Aktivitäts- und Zustandsdiagramm^] [.badge.matura]#Matura 13, 17#
+* [[_deploymant_diagrams]]https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-architecture/questions.html[Komponenten- und Verteilungsdiagramm^] [.badge.matura]#Matura 15#
 
 [#_agentisches_programmieren]
 === Agentisches Programmieren
@@ -1572,6 +2009,12 @@ https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-result-verific
 .Lösung
 [%collapsible]
 ====
+_Ephemeral_ heißt kurzlebig: Etwas besteht nur, solange sein Pod besteht.
+
+* *Pods* selbst sind kurzlebig. Kubernetes ersetzt sie jederzeit, und der neue Pod hat einen anderen Namen und eine andere IP-Adresse.
+* *Ephemeral Volumes*, zB `emptyDir`, verschwinden mit dem Pod. Daten, die bleiben sollen, brauchen einen PersistentVolumeClaim.
+* *Ephemeral Containers* fügt man mit `kubectl debug` vorübergehend zu einem laufenden Pod hinzu, um einen Fehler zu suchen.
+
 https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/[Ephemeral Containers^]
 
 https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/[Ephemeral Volumes^]
@@ -1606,8 +2049,27 @@ Warum trennt man das überhaupt? Weil man so die Hauptanwendung "sauber" hält u
 .Lösung
 [%collapsible]
 ====
+Ein Container, der in einem Pod *vor* den eigentlichen Containern läuft und fertig werden muss, bevor diese starten. Gibt es mehrere, laufen sie nacheinander. Schlägt einer fehl, startet Kubernetes ihn neu, und die Anwendung startet noch nicht.
 
+Typische Aufgaben: auf eine Datenbank warten, Dateien in ein Volume laden, das Datenbankschema anlegen.
 
+[source,yaml]
+----
+apiVersion: v1
+kind: Pod
+metadata:
+  name: backend
+spec:
+  initContainers:
+    - name: wait-for-db
+      image: busybox:1.37
+      command: ["sh", "-c", "until nc -z db 5432; do sleep 2; done"]
+  containers:
+    - name: backend
+      image: my-backend:1.0
+----
+
+Unterschied zum Sidecar: Der Init-Container ist fertig, bevor die Anwendung beginnt. Der Sidecar läuft neben ihr.
 ====
 
 [#_wie_funktioniert_ein_liveness_probe_und_ein_readiness_probe_advanced]
@@ -1618,9 +2080,9 @@ Warum trennt man das überhaupt? Weil man so die Hauptanwendung "sauber" hält u
 ====
 Beide sind Health-Checks, die das Kubelet auf Containern ausführt:
 
-    Liveness Probe: Prüft, ob der Container noch läuft. Schlägt dieser Check fehl, killt Kubernetes den Container und startet ihn (gemäß der Restart-Policy) neu. Er hilft bei Deadlocks oder wenn die Applikation "eingefroren" ist.
+* *Liveness Probe:* Prüft, ob der Container noch läuft. Schlägt dieser Check fehl, killt Kubernetes den Container und startet ihn (gemäß der Restart-Policy) neu. Er hilft bei Deadlocks oder wenn die Applikation "eingefroren" ist.
 
-    Readiness Probe: Prüft, ob der Container bereit ist, Traffic zu empfangen. Schlägt dieser Check fehl, wird der Pod aus den Endpoints des zugehörigen Services entfernt. Es wird kein Neustart erzwungen. Dies ist wichtig während der Startphase oder wenn eine Applikation temporär überlastet ist.
+* *Readiness Probe:* Prüft, ob der Container bereit ist, Traffic zu empfangen. Schlägt dieser Check fehl, wird der Pod aus den Endpoints des zugehörigen Services entfernt. Es wird kein Neustart erzwungen. Dies ist wichtig während der Startphase oder wenn eine Applikation temporär überlastet ist.
 
 ====
 
