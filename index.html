@@ -578,6 +578,11 @@ pre.rouge .gs {
         color: #fff;
     }
 
+    .matura {
+        background-color: #6f42c1;
+        color: #fff;
+    }
+
     /*.buttons button {*/
     /*    margin: 0.5em;*/
     /*    padding: 0.3em 0.8em;*/
@@ -604,23 +609,79 @@ pre.rouge .gs {
         opacity: 0.8;
     }
 
+    .buttons button[aria-pressed="true"] {
+        background-color: #24292e;
+        color: #fff;
+    }
+
+    .filtered-out {
+        display: none;
+    }
+
 </style>
 <script>
-    function filterByLevel(level) {
-        //console.log('Filtering by level:', level);
-        const sections = document.querySelectorAll('.sect2, .sect3, .sect4');
+    // Aufbau der Seite: .sect1 = Gruppe, .sect2 = Thema, .sect3 = Frage.
+    // Eine Frage erkennt man am Kennzeichen in ihrer Überschrift (h4).
+    document.addEventListener('DOMContentLoaded', () => {
+        const buttons = [...document.querySelectorAll('.buttons button')];
+        if (buttons.length === 0) return;
+        const filter = {level: '', matura: false};
 
-        sections.forEach(section => {
-            const badge = section.querySelector('.foundation, .advanced');
-            if (level === '') {
-                section.style.display = 'block';
-            } else if (badge && badge.classList.contains(level)) {
-                section.style.display = 'block';
+        const show = (section, visible) => {
+            section.classList.toggle('filtered-out', !visible);
+            const heading = section.querySelector('h2, h3, h4');
+            const entry = heading && document.querySelector(`#toc a[href="#${CSS.escape(heading.id)}"]`);
+            if (entry) entry.parentElement.classList.toggle('filtered-out', !visible);
+        };
+
+        const matches = question => {
+            const heading = question.querySelector('h4');
+            return (filter.level === '' || heading.querySelector('.badge.' + filter.level) !== null)
+                && (!filter.matura || heading.querySelector('.badge.matura') !== null);
+        };
+
+        const apply = () => {
+            const active = filter.level !== '' || filter.matura;
+            document.querySelectorAll('.sect2').forEach(topic => {
+                const questions = topic.querySelectorAll('.sect3');
+                // Themen, die nur aus Links bestehen, können trotzdem zur Matura gehören.
+                let visible = !active || (questions.length === 0 && filter.level === ''
+                    && topic.querySelector('.badge.matura') !== null);
+                questions.forEach(question => {
+                    const match = matches(question);
+                    show(question, match);
+                    visible = visible || match;
+                });
+                show(topic, visible);
+            });
+            buttons.forEach(button => {
+                const pressed = 'matura' in button.dataset
+                    ? filter.matura
+                    : button.dataset.level === filter.level;
+                button.setAttribute('aria-pressed', String(pressed));
+            });
+        };
+
+        buttons.forEach(button => button.addEventListener('click', () => {
+            if ('matura' in button.dataset) {
+                filter.matura = !filter.matura;
             } else {
-                section.style.display = 'none';
+                filter.level = button.dataset.level;
+            }
+            apply();
+        }));
+
+        // Ein Link auf eine ausgeblendete Frage hebt den Filter auf.
+        window.addEventListener('hashchange', () => {
+            const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (target && target.closest('.filtered-out')) {
+                filter.level = '';
+                filter.matura = false;
+                apply();
+                target.scrollIntoView();
             }
         });
-    }
+    });
 </script>
 </head>
 <body class="article toc2 toc-left">
@@ -629,130 +690,164 @@ pre.rouge .gs {
 <div class="details">
 <span id="author" class="author">Thomas W. Stütz</span><br>
 <span id="revnumber">version 1.0.0,</span>
-<span id="revdate">2026-12-18</span>
+<span id="revdate">2026-12-19</span>
 <br><span id="revremark">Basiswissen für Programmieren und Projektentwicklung</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
-<li><a href="#_git">1. Git</a>
+<li><a href="#ueberblick">1. Überblick</a></li>
+<li><a href="#voraussetzungen">2. Voraussetzungen</a>
 <ul class="sectlevel2">
-<li><a href="#_git_architektur_und_kommandos_foundation">1.1. git Architektur und Kommandos <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_erstellung_eines_repositories_foundation">1.2. Erstellung eines Repositories <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_den_vorletzten_commit_aus_checken_foundation">1.3. Den vorletzten Commit aus-checken <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_git_in_teams_foundation">1.4. git in Teams <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_gitignore_foundation">1.5. <code>.gitignore</code> <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_ssh_in_github_foundation">1.6. ssh in github <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_git_pull_vs_git_fetch_advanced">1.7. <code>git pull</code> vs <code>git fetch</code> <span class="badge advanced">Advanced</span></a></li>
-<li><a href="#_cherry_picking_foundation">1.8. Cherry Picking <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_gh_pages_aktivieren_foundation">1.9. gh-pages aktivieren <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_git_konfiguration_1_foundation">1.10. git Konfiguration 1 <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_git_konfiguration_2_foundation">1.11. git Konfiguration 2 <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_git_konfiguration_3_foundation">1.12. git Konfiguration 3 <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_git_konfiguration_4_foundation">1.13. git Konfiguration 4 <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_git_konfiguration_5_foundation">1.14. git Konfiguration 5 <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_git_konfiguration_6_foundation">1.15. git Konfiguration 6 <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_git_konfiguration_7_foundation">1.16. git Konfiguration 7 <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_unterschied_merge_vs_rebase_foundation">1.17. Unterschied merge vs rebase <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_github_template_repo_foundation">1.18. github Template Repo <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_github_commit_logs_foundation">1.19. github commit logs <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#shell">2.1. Shell</a>
+<ul class="sectlevel3">
+<li><a href="#shell-wo-bin-ich">2.1.1. Wo bin ich, und was liegt hier? <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#shell-verzeichnis-wechseln">2.1.2. Verzeichnis wechseln <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#shell-absoluter-relativer-pfad">2.1.3. Absoluter und relativer Pfad <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#shell-verzeichnis-anlegen">2.1.4. Verzeichnisse anlegen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#shell-kopieren-verschieben">2.1.5. Dateien kopieren, verschieben und umbenennen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#shell-loeschen">2.1.6. Dateien und Verzeichnisse löschen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#shell-datei-ansehen">2.1.7. Den Inhalt einer Datei ansehen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#shell-text-suchen">2.1.8. Text in Dateien suchen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#shell-ausgabe-umleiten">2.1.9. Ausgabe in eine Datei umleiten <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#shell-pipe">2.1.10. Befehle mit einer Pipe verbinden <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#shell-skript-ausfuehren">2.1.11. Ein Skript ausführbar machen und starten <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#shell-hilfe">2.1.12. Hilfe zu einem Befehl finden <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#shell-abbrechen">2.1.13. Einen laufenden Befehl abbrechen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#shell-sudo">2.1.14. Was bewirkt sudo? <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#shell-befehl-nicht-gefunden">2.1.15. command not found <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_umgebungsvariable_für_aufruf_mitgeben_foundation">2.1.16. Umgebungsvariable für Aufruf mitgeben <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_umgebungsvariable_setzen_foundation">2.1.17. Umgebungsvariable setzen <span class="badge foundation">Foundation</span></a></li>
 </ul>
 </li>
-<li><a href="#_docker_und_docker_compose">2. Docker und Docker Compose</a>
-<ul class="sectlevel2">
-<li><a href="#_auflisten_aller_container_foundation">2.1. Auflisten aller Container <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_auflisten_aller_images_foundation">2.2. Auflisten aller Images <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_container_starten_foundation">2.3. Container starten <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_container_stoppen_foundation">2.4. Container stoppen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_container_löschen_foundation">2.5. Container löschen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_volumes_löschen_foundation">2.6. Volumes löschen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_alle_docker_elemente_löschen_foundation">2.7. Alle Docker-Elemente löschen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_image_bauen_foundation">2.8. Image bauen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_copy_im_dockerfile_foundation">2.9. COPY im Dockerfile <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_image_nach_ghcr_io_pushen_foundation">2.10. Image nach ghcr.io pushen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_docker_exec_foundation">2.11. docker exec <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_starten_von_docker_compose_im_vordergrund_foundation">2.12. Starten von Docker Compose im Vordergrund <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_starten_von_docker_compose_im_hintergrund_foundation">2.13. Starten von Docker Compose im Hintergrund <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_stoppen_von_docker_compose_foundation">2.14. Stoppen von Docker Compose <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_beenden_von_docker_compose_foundation">2.15. Beenden von Docker Compose <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_anzeigen_der_logs_von_docker_compose_foundation">2.16. Anzeigen der Logs von Docker Compose <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_postgres_backup_eines_containers_foundation">2.17. postgres-Backup eines Containers <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_postgres_backup_in_container_wiederherstellen_foundation">2.18. postgres-Backup in Container wiederherstellen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_dockerignore_foundation">2.19. <code>.dockerignore</code> <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_umgebungsvariable_in_docker_compose_setzen_foundation">2.20. Umgebungsvariable in Docker-Compose setzen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_health_check_in_docker_compose_foundation">2.21. Health Check in Docker Compose <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_docker_compose_stop_vs_down_foundation">2.22. docker compose stop vs. down <span class="badge foundation">Foundation</span></a></li>
 </ul>
 </li>
-<li><a href="#_kubernetes">3. Kubernetes</a>
+<li><a href="#jahrgang-3">3. Wissen im 3. Jahrgang</a>
 <ul class="sectlevel2">
-<li><a href="#_imperativ_vs_deklarativ_advanced">3.1. Imperativ vs. deklarativ <span class="badge advanced">Advanced</span></a></li>
-<li><a href="#_was_bedeutet_der_begriff_ephemeral_advanced">3.2. Was bedeutet der Begriff "ephemeral"? <span class="badge advanced">Advanced</span></a></li>
-<li><a href="#_was_versteht_man_unter_einem_sidecar_container_advanced">3.3. Was versteht man unter einem "sidecar container"? <span class="badge advanced">Advanced</span></a></li>
-<li><a href="#_was_ist_ein_init_container_advanced">3.4. Was ist ein "init container"? <span class="badge advanced">Advanced</span></a></li>
-<li><a href="#_wie_funktioniert_ein_liveness_probe_und_ein_readiness_probe_advanced">3.5. Wie funktioniert ein "liveness probe" und ein "readiness probe"? <span class="badge advanced">Advanced</span></a></li>
-<li><a href="#_was_versteht_man_unter_einem_kubernetes_manifest_advanced">3.6. Was versteht man unter einem "Kubernetes Manifest"? <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#_git">3.1. Git</a>
+<ul class="sectlevel3">
+<li><a href="#_git_architektur_und_kommandos_foundation">3.1.1. git Architektur und Kommandos <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_erstellung_eines_repositories_foundation">3.1.2. Erstellung eines Repositories <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_den_vorletzten_commit_aus_checken_foundation">3.1.3. Den vorletzten Commit aus-checken <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_git_in_teams_foundation">3.1.4. git in Teams <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_gitignore_foundation">3.1.5. <code>.gitignore</code> <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_ssh_in_github_foundation">3.1.6. ssh in github <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_git_pull_vs_git_fetch_advanced">3.1.7. <code>git pull</code> vs <code>git fetch</code> <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_cherry_picking_foundation">3.1.8. Cherry Picking <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_gh_pages_aktivieren_foundation">3.1.9. gh-pages aktivieren <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 29</span></a></li>
+<li><a href="#_git_konfiguration_1_foundation">3.1.10. git Konfiguration 1 <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_git_konfiguration_2_foundation">3.1.11. git Konfiguration 2 <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_git_konfiguration_3_foundation">3.1.12. git Konfiguration 3 <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_git_konfiguration_4_foundation">3.1.13. git Konfiguration 4 <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_git_konfiguration_5_foundation">3.1.14. git Konfiguration 5 <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_git_konfiguration_6_foundation">3.1.15. git Konfiguration 6 <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_git_konfiguration_7_foundation">3.1.16. git Konfiguration 7 <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_unterschied_merge_vs_rebase_foundation">3.1.17. Unterschied merge vs rebase <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_github_template_repo_foundation">3.1.18. github Template Repo <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_github_commit_logs_foundation">3.1.19. github commit logs <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_git_fork_foundation">3.1.20. git fork <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_pull_request_foundation">3.1.21. Pull request <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#_gh_pages_foundation">3.1.22. gh-pages <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 29</span></a></li>
 </ul>
 </li>
-<li><a href="#_shell_netzwerke">4. Shell / Netzwerke</a>
-<ul class="sectlevel2">
-<li><a href="#_was_ist_ein_domain_name_service_dns_foundation">4.1. Was ist ein Domain Name Service (DNS)? <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_kopieren_auf_einen_entfernten_server_foundation">4.2. Kopieren auf einen entfernten Server <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_port_forwarding_foundation">4.3. Port Forwarding <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_umgebungsvariable_für_aufruf_mitgeben_foundation">4.4. Umgebungsvariable für Aufruf mitgeben <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_umgebungsvariable_setzen_foundation">4.5. Umgebungsvariable setzen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_prozess_mit_port_foundation">4.6. Prozess mit Port <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_troubleshooting_netstat_nicht_gefunden_foundation">4.7. Troubleshooting: <code>netstat</code> nicht gefunden <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_was_ist_ein_reverse_proxy_foundation">4.8. Was ist ein Reverse Proxy? <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_den_status_für_nginx_anzeigen_lassen_foundation">4.9. Den Status für nginx anzeigen lassen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_wie_kann_man_tasks_unter_linux_zeitgesteuert_automatisieren_foundation">4.10. Wie kann man Tasks unter Linux zeitgesteuert automatisieren? <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_wie_kann_man_sich_die_derzeitigen_cronjobs_anzeigen_lassen_foundation">4.11. Wie kann man sich die derzeitigen Cronjobs anzeigen lassen? <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_wie_kann_man_sich_die_derzeitigen_cronjobs_editieren_foundation">4.12. Wie kann man sich die derzeitigen Cronjobs editieren? <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_docker_und_docker_compose">3.2. Docker und Docker Compose</a>
+<ul class="sectlevel3">
+<li><a href="#_auflisten_aller_container_foundation">3.2.1. Auflisten aller Container <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_auflisten_aller_images_foundation">3.2.2. Auflisten aller Images <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_container_starten_foundation">3.2.3. Container starten <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_container_stoppen_foundation">3.2.4. Container stoppen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_container_löschen_foundation">3.2.5. Container löschen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_volumes_löschen_foundation">3.2.6. Volumes löschen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_alle_docker_elemente_löschen_foundation">3.2.7. Alle Docker-Elemente löschen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_image_bauen_foundation">3.2.8. Image bauen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_copy_im_dockerfile_foundation">3.2.9. COPY im Dockerfile <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_image_nach_ghcr_io_pushen_foundation">3.2.10. Image nach ghcr.io pushen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_docker_exec_foundation">3.2.11. docker exec <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_starten_von_docker_compose_im_vordergrund_foundation">3.2.12. Starten von Docker Compose im Vordergrund <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_starten_von_docker_compose_im_hintergrund_foundation">3.2.13. Starten von Docker Compose im Hintergrund <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_stoppen_von_docker_compose_foundation">3.2.14. Stoppen von Docker Compose <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_beenden_von_docker_compose_foundation">3.2.15. Beenden von Docker Compose <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_anzeigen_der_logs_von_docker_compose_foundation">3.2.16. Anzeigen der Logs von Docker Compose <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_postgres_backup_eines_containers_foundation">3.2.17. postgres-Backup eines Containers <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_postgres_backup_in_container_wiederherstellen_foundation">3.2.18. postgres-Backup in Container wiederherstellen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_dockerignore_foundation">3.2.19. <code>.dockerignore</code> <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_umgebungsvariable_in_docker_compose_setzen_foundation">3.2.20. Umgebungsvariable in Docker-Compose setzen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_health_check_in_docker_compose_foundation">3.2.21. Health Check in Docker Compose <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_docker_compose_stop_vs_down_foundation">3.2.22. docker compose stop vs. down <span class="badge foundation">Foundation</span></a></li>
 </ul>
 </li>
-<li><a href="#_asciidoctor">5. Asciidoctor</a>
-<ul class="sectlevel2">
-<li><a href="#_was_ist_asciidoctor_foundation">5.1. Was ist Asciidoctor? <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_präambel_preamble_foundation">5.2. Präambel / Preamble <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_admonitions_foundation">5.3. Admonitions <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_callouts_foundation">5.4. Callouts <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_callouts_und_kommentarzeichen_foundation">5.5. Callouts und Kommentarzeichen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_adoc_in_github_environment_foundation">5.6. adoc in github-Environment <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_nummerierung_vermeiden_foundation">5.7. Nummerierung vermeiden <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_nummerierung_der_überschriften_foundation">5.8. Nummerierung der Überschriften <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_links_in_neuen_tabs_öffnen_foundation">5.9. Links in neuen Tabs öffnen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_keyboard_macro_foundation">5.10. Keyboard-Macro <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_seitenumbrüche_in_pdf_dokumenten_foundation">5.11. Seitenumbrüche in pdf-Dokumenten <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_tabellen_foundation">5.12. Tabellen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_aufzählung_in_kleinbuchstaben_badge_foundationfoundation">5.13. Aufzählung in Kleinbuchstaben [.badge.foundation]#Foundation</a></li>
-<li><a href="#_wie_erstellt_man_zusammenklappbaren_text_badge_foundationfoundation">5.14. Wie erstellt man zusammenklappbaren Text? [.badge.foundation]#Foundation</a></li>
+<li><a href="#kubernetes-grundlagen">3.3. Kubernetes: Grundlagen</a>
+<ul class="sectlevel3">
+<li><a href="#_imperativ_vs_deklarativ_advanced">3.3.1. Imperativ vs. deklarativ <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#_was_versteht_man_unter_einem_kubernetes_manifest_advanced">3.3.2. Was versteht man unter einem "Kubernetes Manifest"? <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 15, 29</span></a></li>
 </ul>
 </li>
-<li><a href="#_uml">6. UML</a>
-<ul class="sectlevel2">
-<li><a href="#_class_diagrams">6.1. Class Diagrams</a></li>
-<li><a href="#_object_diagrams">6.2. Object Diagrams</a></li>
-<li><a href="#_deploymant_diagrams">6.3. Deploymant Diagrams</a></li>
-<li><a href="#_activity_diagrams">6.4. Activity Diagrams</a></li>
-<li><a href="#_state_diagrams">6.5. State Diagrams</a></li>
+<li><a href="#_shell_netzwerke">3.4. Netzwerk und Server</a>
+<ul class="sectlevel3">
+<li><a href="#_was_ist_ein_domain_name_service_dns_foundation">3.4.1. Was ist das Domain Name System (DNS)? <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_kopieren_auf_einen_entfernten_server_foundation">3.4.2. Kopieren auf einen entfernten Server <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_port_forwarding_foundation">3.4.3. Port Forwarding <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_prozess_mit_port_foundation">3.4.4. Prozess mit Port <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_troubleshooting_netstat_nicht_gefunden_foundation">3.4.5. Troubleshooting: <code>netstat</code> nicht gefunden <span class="badge foundation">Foundation</span></a></li>
 </ul>
 </li>
-<li><a href="#_java">7. Java</a>
-<ul class="sectlevel2">
-<li><a href="#_manifest_xml_foundation">7.1. manifest.xml <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_asciidoctor">3.5. Asciidoctor</a>
+<ul class="sectlevel3">
+<li><a href="#_was_ist_asciidoctor_foundation">3.5.1. Was ist Asciidoctor? <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_präambel_preamble_foundation">3.5.2. Präambel / Preamble <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_admonitions_foundation">3.5.3. Admonitions <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_callouts_foundation">3.5.4. Callouts <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_callouts_und_kommentarzeichen_foundation">3.5.5. Callouts und Kommentarzeichen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_adoc_in_github_environment_foundation">3.5.6. adoc in github-Environment <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_nummerierung_vermeiden_foundation">3.5.7. Nummerierung vermeiden <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_nummerierung_der_überschriften_foundation">3.5.8. Nummerierung der Überschriften <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_links_in_neuen_tabs_öffnen_foundation">3.5.9. Links in neuen Tabs öffnen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_keyboard_macro_foundation">3.5.10. Keyboard-Macro <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_seitenumbrüche_in_pdf_dokumenten_foundation">3.5.11. Seitenumbrüche in pdf-Dokumenten <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_tabellen_foundation">3.5.12. Tabellen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_aufzählung_in_kleinbuchstaben_badge_foundationfoundation">3.5.13. Aufzählung in Kleinbuchstaben <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_wie_erstellt_man_zusammenklappbaren_text_badge_foundationfoundation">3.5.14. Wie erstellt man zusammenklappbaren Text? <span class="badge foundation">Foundation</span></a></li>
 </ul>
 </li>
-<li><a href="#_quarkus_jakarta_ee">8. Quarkus (Jakarta EE)</a>
-<ul class="sectlevel2">
-<li><a href="#_was_ist_quarkus_advanced">8.1. Was ist Quarkus? <span class="badge advanced">Advanced</span></a></li>
-<li><a href="#_jpa_lifecycle_einer_entity_advanced">8.2. JPA - Lifecycle einer entity <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#_uml">3.6. UML</a></li>
+<li><a href="#_agentisches_programmieren">3.7. Agentisches Programmieren</a></li>
 </ul>
 </li>
-<li><a href="#_agentisches_programmieren">9. Agentisches Programmieren</a></li>
-<li><a href="#_github_classroom">10. GitHub Classroom</a>
+<li><a href="#jahrgang-4">4. Wissen im 4. Jahrgang</a>
 <ul class="sectlevel2">
-<li><a href="#_wie_kann_man_ein_github_classroom_assignment_erstellen_foundation">10.1. Wie kann man ein GitHub Classroom Assignment erstellen? <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_wie_kann_man_in_ein_github_classroom_assignment_das_bereits_von_schülern_angenommen_wurde_änderungen_einpflegen_foundation">10.2. Wie kann man in ein GitHub Classroom Assignment, das bereits von Schülern angenommen wurde, Änderungen einpflegen? <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_kubernetes">4.1. Kubernetes: Details</a>
+<ul class="sectlevel3">
+<li><a href="#_was_bedeutet_der_begriff_ephemeral_advanced">4.1.1. Was bedeutet der Begriff "ephemeral"? <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#_was_versteht_man_unter_einem_sidecar_container_advanced">4.1.2. Was versteht man unter einem "sidecar container"? <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#_was_ist_ein_init_container_advanced">4.1.3. Was ist ein "init container"? <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#_wie_funktioniert_ein_liveness_probe_und_ein_readiness_probe_advanced">4.1.4. Wie funktioniert ein "liveness probe" und ein "readiness probe"? <span class="badge advanced">Advanced</span></a></li>
+</ul>
+</li>
+<li><a href="#serverbetrieb">4.2. Server betreiben</a>
+<ul class="sectlevel3">
+<li><a href="#_was_ist_ein_reverse_proxy_foundation">4.2.1. Was ist ein Reverse Proxy? <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_den_status_für_nginx_anzeigen_lassen_foundation">4.2.2. Den Status für nginx anzeigen lassen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_wie_kann_man_tasks_unter_linux_zeitgesteuert_automatisieren_foundation">4.2.3. Wie kann man Tasks unter Linux zeitgesteuert automatisieren? <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_wie_kann_man_sich_die_derzeitigen_cronjobs_anzeigen_lassen_foundation">4.2.4. Wie kann man sich die derzeitigen Cronjobs anzeigen lassen? <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_wie_kann_man_sich_die_derzeitigen_cronjobs_editieren_foundation">4.2.5. Wie kann man sich die derzeitigen Cronjobs editieren? <span class="badge foundation">Foundation</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#jahrgang-5">5. Wissen im 5. Jahrgang</a></li>
+<li><a href="#ausserhalb-von-syp">6. Außerhalb von SYP</a>
+<ul class="sectlevel2">
+<li><a href="#_java">6.1. Java</a>
+<ul class="sectlevel3">
+<li><a href="#_manifest_xml_foundation">6.1.1. manifest.xml <span class="badge foundation">Foundation</span></a></li>
+</ul>
+</li>
+<li><a href="#_quarkus_jakarta_ee">6.2. Quarkus (Jakarta EE)</a>
+<ul class="sectlevel3">
+<li><a href="#_was_ist_quarkus_advanced">6.2.1. Was ist Quarkus? <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#_jpa_lifecycle_einer_entity_advanced">6.2.2. JPA - Lifecycle einer entity <span class="badge advanced">Advanced</span></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -762,20 +857,784 @@ pre.rouge .gs {
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p><span class="icon"><a class="image" href="https://github.com/2324-4bhif-wmc/2324-4bhif-wmc-lecture-notes/main/asciidocs/index.adoc"><i class="fa fa-file-text-o"></i></a></span> ‏ ‏ ‎
+<p><span class="icon"><a class="image" href="https://github.com/htl-leonding-college/fragenkatalog/blob/main/asciidocs/docs/index.adoc"><i class="fa fa-file-text-o"></i></a></span> ‏ ‏ ‎
 <span class="icon"><a class="image" href="https://github.com/htl-leonding-college/fragenkatalog"><i class="fa fa-github-square"></i></a></span> ‏ ‏ ‎
 <span class="icon"><a class="image" href="http://edufs.edu.htl-leonding.ac.at/~t.stuetz/hugo/2021/01/lecture-notes/"><i class="fa fa-home"></i></a></span></p>
 </div>
-<button onclick="filterByLevel('')">Alle</button>
-<button onclick="filterByLevel('foundation')">Foundation</button>
-<button onclick="filterByLevel('advanced')">Advanced</button>
+<div class="buttons">
+<button type="button" data-level="" aria-pressed="true">Alle Stufen</button>
+<button type="button" data-level="foundation" aria-pressed="false">Foundation</button>
+<button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+<button type="button" data-matura aria-pressed="false">Matura</button>
+</div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_git"><a class="anchor" href="#_git"></a>1. Git</h2>
+<h2 id="ueberblick"><a class="anchor" href="#ueberblick"></a>1. Überblick</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Die Fragen sind danach geordnet, wann man die Antwort zum ersten Mal braucht.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Gruppe</th>
+<th class="tableblock halign-left valign-top">Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#voraussetzungen">Voraussetzungen</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">einfache Shell-Befehle, die SYP ab der ersten Stunde verlangt</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#jahrgang-3">Wissen im 3. Jahrgang</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Begriffe und Werkzeuge einordnen und nutzen</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#jahrgang-4">Wissen im 4. Jahrgang</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Details und Betrieb</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#jahrgang-5">Wissen im 5. Jahrgang</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wiederholung und Vorbereitung auf die Matura</p></td>
+</tr>
+</tbody>
+</table>
+<div class="ulist">
+<ul>
+<li>
+<p><span class="badge foundation">Foundation</span> und <span class="badge advanced">Advanced</span> geben an, wie schwierig eine
+Frage innerhalb ihrer Gruppe ist.</p>
+</li>
+<li>
+<p><span class="badge matura">Matura 28</span> nennt die Nummer der Maturafrage, zu der eine Frage gehört.</p>
+</li>
+<li>
+<p>Zu vielen Themen gibt es weitere Fragen im
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/questions/index.html" target="_blank" rel="noopener">Curriculum des 3. Jahrgangs</a>.
+Sie sind auf Englisch.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="voraussetzungen"><a class="anchor" href="#voraussetzungen"></a>2. Voraussetzungen</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_git_architektur_und_kommandos_foundation"><a class="anchor" href="#_git_architektur_und_kommandos_foundation"></a>1.1. git Architektur und Kommandos <span class="badge foundation">Foundation</span></h3>
+<h3 id="shell"><a class="anchor" href="#shell"></a>2.1. Shell</h3>
+<div class="paragraph">
+<p>Die Befehle gelten für Linux und macOS. Wo sich die beiden unterscheiden, steht es dabei.</p>
+</div>
+<div class="sect3">
+<h4 id="shell-wo-bin-ich"><a class="anchor" href="#shell-wo-bin-ich"></a>2.1.1. Wo bin ich, und was liegt hier? <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Wie kann man sich das aktuelle Verzeichnis anzeigen lassen, und wie dessen Inhalt samt versteckten Dateien?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell"><span class="nb">pwd     <i class="conum" data-value="1"></i><b>(1)</b>
+ls      <i class="conum" data-value="2"></i><b>(2)</b>
+ls</span> <span class="nt">-la</span>  <i class="conum" data-value="3"></i><b>(3)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td><em>print working directory</em>: zeigt den vollständigen Pfad des aktuellen Verzeichnisses</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>listet Dateien und Verzeichnisse auf</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td><code>-l</code> zeigt Rechte, Besitzer, Größe und Datum, <code>-a</code> auch versteckte Dateien. Versteckt ist, was mit einem Punkt beginnt, zB <code>.gitignore</code>.</td>
+</tr>
+</table>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="shell-verzeichnis-wechseln"><a class="anchor" href="#shell-verzeichnis-wechseln"></a>2.1.2. Verzeichnis wechseln <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Wie wechselt man in ein Unterverzeichnis, eine Ebene höher, ins Home-Verzeichnis und zurück ins vorige Verzeichnis?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell"><span class="nb">cd </span>projekt/src  <i class="conum" data-value="1"></i><b>(1)</b>
+<span class="nb">cd</span> ..           <i class="conum" data-value="2"></i><b>(2)</b>
+<span class="nb">cd              <i class="conum" data-value="3"></i><b>(3)</b>
+cd</span> -            <i class="conum" data-value="4"></i><b>(4)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>in ein Unterverzeichnis</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>eine Ebene höher</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>ins Home-Verzeichnis, gleichbedeutend mit <code>cd ~</code></td>
+</tr>
+<tr>
+<td><i class="conum" data-value="4"></i><b>4</b></td>
+<td>zurück ins vorige Verzeichnis</td>
+</tr>
+</table>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="shell-absoluter-relativer-pfad"><a class="anchor" href="#shell-absoluter-relativer-pfad"></a>2.1.3. Absoluter und relativer Pfad <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Was ist der Unterschied zwischen einem absoluten und einem relativen Pfad? Geben Sie je ein Beispiel an.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Ein <strong>absoluter</strong> Pfad beginnt bei der Wurzel <code>/</code> und gilt überall gleich, zB <code>/home/max/projekt/README.adoc</code>.</p>
+</li>
+<li>
+<p>Ein <strong>relativer</strong> Pfad beginnt beim aktuellen Verzeichnis, zB <code>src/main</code> oder <code>../README.adoc</code>.</p>
+</li>
+<li>
+<p><code>.</code> steht für das aktuelle Verzeichnis, <code>..</code> für das übergeordnete, <code>~</code> für das Home-Verzeichnis.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In Skripten und in der Konfiguration eines Projekts verwendet man relative Pfade, weil das Projekt auf jedem Rechner woanders liegt.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="shell-verzeichnis-anlegen"><a class="anchor" href="#shell-verzeichnis-anlegen"></a>2.1.4. Verzeichnisse anlegen <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Wie legt man das Verzeichnis <code>src/main/java</code> an, wenn es <code>src</code> noch nicht gibt?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell"><span class="nb">mkdir</span> <span class="nt">-p</span> src/main/java</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>-p</code> legt die fehlenden übergeordneten Verzeichnisse mit an. Ohne <code>-p</code> meldet <code>mkdir</code> einen Fehler. Gibt es das Verzeichnis schon, passiert mit <code>-p</code> nichts.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="shell-kopieren-verschieben"><a class="anchor" href="#shell-kopieren-verschieben"></a>2.1.5. Dateien kopieren, verschieben und umbenennen <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Wie kopiert man eine Datei, wie ein ganzes Verzeichnis, und wie benennt man eine Datei um?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell"><span class="nb">cp </span>notizen.txt kopie.txt    <i class="conum" data-value="1"></i><b>(1)</b>
+<span class="nb">cp</span> <span class="nt">-r</span> src sicherung         <i class="conum" data-value="2"></i><b>(2)</b>
+<span class="nb">mv </span>kopie.txt src/           <i class="conum" data-value="3"></i><b>(3)</b>
+<span class="nb">mv </span>notizen.txt readme.txt   <i class="conum" data-value="4"></i><b>(4)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Datei kopieren</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>Verzeichnis samt Inhalt kopieren. Ohne <code>-r</code> (<em>recursive</em>) verweigert <code>cp</code> den Befehl.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>Datei in ein Verzeichnis verschieben</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="4"></i><b>4</b></td>
+<td>Datei umbenennen. Einen eigenen Befehl dafür braucht man nicht.</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Gibt es die Zieldatei schon, überschreiben <code>cp</code> und <code>mv</code> sie ohne Rückfrage. Mit <code>-i</code> fragen sie nach.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="shell-loeschen"><a class="anchor" href="#shell-loeschen"></a>2.1.6. Dateien und Verzeichnisse löschen <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Wie löscht man eine Datei und wie ein Verzeichnis? Warum ist <code>rm -rf</code> gefährlich?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell"><span class="nb">rm </span>kopie.txt     <i class="conum" data-value="1"></i><b>(1)</b>
+<span class="nb">rmdir </span>leer       <i class="conum" data-value="2"></i><b>(2)</b>
+<span class="nb">rm</span> <span class="nt">-r</span> sicherung  <i class="conum" data-value="3"></i><b>(3)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Datei löschen</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>leeres Verzeichnis löschen</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>Verzeichnis samt Inhalt löschen</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><code>rm -rf</code> löscht alles unterhalb des angegebenen Pfades, ohne nachzufragen und ohne Fehlermeldung bei fehlenden Dateien. Einen Papierkorb gibt es in der Shell nicht. Ein Tippfehler im Pfad genügt, zB ein Leerzeichen in <code>rm -rf ./build /lib</code>. Deshalb vorher mit <code>pwd</code> und <code>ls</code> prüfen, was man löscht.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="shell-datei-ansehen"><a class="anchor" href="#shell-datei-ansehen"></a>2.1.7. Den Inhalt einer Datei ansehen <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Wie zeigt man den Inhalt einer Datei an? Was verwendet man bei einer langen Datei und was bei einem Log, das laufend wächst?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell"><span class="nb">cat </span>readme.txt         <i class="conum" data-value="1"></i><b>(1)</b>
+less app.log           <i class="conum" data-value="2"></i><b>(2)</b>
+<span class="nb">tail</span> <span class="nt">-n</span> 20 app.log     <i class="conum" data-value="3"></i><b>(3)</b>
+<span class="nb">tail</span> <span class="nt">-f</span> app.log        <i class="conum" data-value="4"></i><b>(4)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>gibt die ganze Datei aus</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>blättert durch die Datei; <kbd>/</kbd> sucht, <kbd>q</kbd> beendet</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>zeigt die letzten 20 Zeilen</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="4"></i><b>4</b></td>
+<td>zeigt neue Zeilen, sobald sie geschrieben werden; <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>C</kbd></span> beendet</td>
+</tr>
+</table>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="shell-text-suchen"><a class="anchor" href="#shell-text-suchen"></a>2.1.8. Text in Dateien suchen <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Wie findet man alle Zeilen einer Datei, die <code>ERROR</code> enthalten? Wie durchsucht man ein ganzes Projekt?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell"><span class="nb">grep </span>ERROR app.log     <i class="conum" data-value="1"></i><b>(1)</b>
+<span class="nb">grep</span> <span class="nt">-i</span> error app.log  <i class="conum" data-value="2"></i><b>(2)</b>
+<span class="nb">grep</span> <span class="nt">-rn</span> ERROR <span class="nb">.</span>       <i class="conum" data-value="3"></i><b>(3)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>alle Zeilen mit <code>ERROR</code></td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>ohne Unterscheidung von Groß- und Kleinschreibung</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>alle Dateien ab dem aktuellen Verzeichnis (<code>-r</code>), mit Zeilennummer (<code>-n</code>)</td>
+</tr>
+</table>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="shell-ausgabe-umleiten"><a class="anchor" href="#shell-ausgabe-umleiten"></a>2.1.9. Ausgabe in eine Datei umleiten <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Wie schreibt man die Ausgabe eines Befehls in eine Datei? Was ist der Unterschied zwischen <code>&gt;</code> und <code>&gt;&gt;</code>?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell"><span class="nb">ls</span> <span class="nt">-la</span> <span class="o">&gt;</span> inhalt.txt         <i class="conum" data-value="1"></i><b>(1)</b>
+<span class="nb">date</span> <span class="o">&gt;&gt;</span> protokoll.txt       <i class="conum" data-value="2"></i><b>(2)</b>
+./build.sh <span class="o">&gt;</span> build.log 2&gt;&amp;1 <i class="conum" data-value="3"></i><b>(3)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td><code>&gt;</code> legt die Datei an oder <strong>überschreibt</strong> sie</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td><code>&gt;&gt;</code> <strong>hängt</strong> die Ausgabe an</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td><code>2&gt;&amp;1</code> leitet auch die Fehlermeldungen in die Datei um. Ohne diesen Zusatz erscheinen sie weiterhin am Bildschirm.</td>
+</tr>
+</table>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="shell-pipe"><a class="anchor" href="#shell-pipe"></a>2.1.10. Befehle mit einer Pipe verbinden <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Was bewirkt das Zeichen <code>|</code> zwischen zwei Befehlen? Geben Sie ein Beispiel an.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Die Ausgabe des linken Befehls wird zur Eingabe des rechten.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell"><span class="nb">ls</span> /etc | <span class="nb">wc</span> <span class="nt">-l</span>               <i class="conum" data-value="1"></i><b>(1)</b>
+docker container <span class="nb">ls</span> | <span class="nb">grep </span>db <i class="conum" data-value="2"></i><b>(2)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>zählt die Einträge in <code>/etc</code></td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>zeigt nur die Zeilen, in denen <code>db</code> vorkommt</td>
+</tr>
+</table>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="shell-skript-ausfuehren"><a class="anchor" href="#shell-skript-ausfuehren"></a>2.1.11. Ein Skript ausführbar machen und starten <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p><code>./build.sh</code> endet mit <code>Permission denied</code>. Was ist zu tun? Und warum genügt es nicht, <code>build.sh</code> einzugeben?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Der Datei fehlt das Recht, ausgeführt zu werden:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell"><span class="nb">ls</span> <span class="nt">-l</span> build.sh     <i class="conum" data-value="1"></i><b>(1)</b>
+<span class="nb">chmod</span> +x build.sh  <i class="conum" data-value="2"></i><b>(2)</b>
+./build.sh</code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td><code>-rw-r&#8212;&#8203;r--</code>: Ein <code>x</code> (<em>execute</em>) fehlt.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>setzt das Recht; danach zeigt <code>ls -l</code> zB <code>-rwxr-xr-x</code></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Gibt man nur einen Namen ein, sucht die Shell in den Verzeichnissen der Variable <code>PATH</code>. Das aktuelle Verzeichnis gehört nicht dazu, daher <code>command not found</code>. Mit <code>./</code> sagt man ausdrücklich: die Datei in diesem Verzeichnis.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="shell-hilfe"><a class="anchor" href="#shell-hilfe"></a>2.1.12. Hilfe zu einem Befehl finden <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Wie findet man heraus, welche Optionen ein Befehl hat, ohne im Internet zu suchen?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell">man <span class="nb">ls         <i class="conum" data-value="1"></i><b>(1)</b>
+</span>docker <span class="nt">--help</span>  <i class="conum" data-value="2"></i><b>(2)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>öffnet das Handbuch; <kbd>/</kbd> sucht, <kbd>q</kbd> beendet</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>kurze Übersicht, die fast jedes Programm kennt</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Unter macOS kennen manche Befehle wie <code>ls</code> die Option <code>--help</code> nicht. Dort hilft <code>man</code>.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="shell-abbrechen"><a class="anchor" href="#shell-abbrechen"></a>2.1.13. Einen laufenden Befehl abbrechen <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Ein Programm läuft im Terminal und gibt die Eingabe nicht mehr frei. Wie beendet man es?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p><span class="keyseq"><kbd>Ctrl</kbd>+<kbd>C</kbd></span> bricht das Programm ab, auch unter macOS.</p>
+</li>
+<li>
+<p><kbd>q</kbd> beendet Anzeigen wie <code>less</code>, <code>man</code> oder <code>git log</code>.</p>
+</li>
+<li>
+<p><span class="keyseq"><kbd>Ctrl</kbd>+<kbd>D</kbd></span> beendet die Eingabe und damit zB eine Shell in einem Container.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> beendet ein Programm nicht, sondern hält es nur an. Es belegt weiterhin zB seinen Port. Mit <code>fg</code> holt man es zurück.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="shell-sudo"><a class="anchor" href="#shell-sudo"></a>2.1.14. Was bewirkt sudo? <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Was bewirkt <code>sudo</code> vor einem Befehl? Wann verwendet man es, und wann nicht?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p><code>sudo</code> führt einen einzelnen Befehl mit den Rechten des Administrators (<code>root</code>) aus.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Richtig:</strong> wenn man das System selbst verändert, zB <code>sudo apt install git</code>.</p>
+</li>
+<li>
+<p><strong>Falsch:</strong> im eigenen Projekt. Mit <code>sudo git &#8230;&#8203;</code> oder <code>sudo npm install</code> gehören die neuen Dateien danach <code>root</code>, und der nächste Befehl ohne <code>sudo</code> scheitert.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Bei <code>Permission denied</code> klärt man zuerst die Ursache, statt <code>sudo</code> davorzuschreiben. Befehle mit <code>sudo</code> aus dem Internet führt man nur aus, wenn man sie versteht.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="shell-befehl-nicht-gefunden"><a class="anchor" href="#shell-befehl-nicht-gefunden"></a>2.1.15. command not found <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Die Shell meldet <code>command not found</code>. Was prüft man der Reihe nach?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ist der Name richtig geschrieben? Groß- und Kleinschreibung zählt.</p>
+</li>
+<li>
+<p>Ist das Programm installiert, und wo liegt es?</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell">which git   <i class="conum" data-value="1"></i><b>(1)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>zeigt den Pfad des Programms, zB <code>/usr/bin/git</code>. Findet <code>which</code> nichts, ist es nicht installiert oder liegt in keinem Verzeichnis aus <code>PATH</code>.</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>Steht das Verzeichnis des Programms in der Variable <code>PATH</code>?</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell"><span class="nb">echo</span> <span class="nv">$PATH</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Wurde das Programm gerade erst installiert? Dann ein neues Terminal öffnen, damit die Shell ihre Konfiguration neu liest.</p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="_umgebungsvariable_für_aufruf_mitgeben_foundation"><a class="anchor" href="#_umgebungsvariable_für_aufruf_mitgeben_foundation"></a>2.1.16. Umgebungsvariable für Aufruf mitgeben <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Wie kann ich nur für einen Aufruf eine Umgebungsvariable setzen?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell"><span class="nv">MY_ENV_VAR</span><span class="o">=</span>1234 ./my_script.sh</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">zB</div>
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell"><span class="nv">PGPASSWORD</span><span class="o">=</span>app pg_dump <span class="nt">--username</span><span class="o">=</span>app db</code></pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="_umgebungsvariable_setzen_foundation"><a class="anchor" href="#_umgebungsvariable_setzen_foundation"></a>2.1.17. Umgebungsvariable setzen <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Wie kann ich eine Umgebungsvariable für alle Aufrufe setzen?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Umgebungsvariablen gibt es für Linux, macOS und Windows.</p>
+</li>
+<li>
+<p>Environment - Variablen die nicht nur für den aktuellen Aufruf, sondern für alle Aufrufe gesetzt werden, ist bspw. die PATH-Variable, die angibt, wo nach ausführbaren Dateien gesucht wird.</p>
+</li>
+<li>
+<p>In Linux und macOS werden Umgebungsvariable wie folgt gesetzt:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell"><span class="nb">export </span><span class="nv">MY_ENV_VAR</span><span class="o">=</span>1234</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Das gilt für das aktuelle Terminal und alle Programme, die daraus gestartet werden. Für jedes neue Terminal gilt es, wenn die Zeile in <code>~/.bashrc</code> (Linux) oder <code>~/.zshrc</code> (macOS) steht.</p>
+</div>
+</li>
+<li>
+<p>In Windows ist das unterschiedlich je nach Shell. Falls das wen interessiert, soll er/sie sich das recherchieren.</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/environment-variables-in-windows.png" alt="environment variables in windows">
+</div>
+<div class="title">Figure 1. In Windows kann man Umgebungsvariablen auch über die Systemsteuerung setzen:</div>
+</div>
+</li>
+<li>
+<p>In Linux und macOS werden Umgebungsvariable wie folgt verwendet:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell"><span class="nb">echo</span> <span class="nv">$MY_ENV_VAR</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>In Windows</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code>echo %MY_ENV_VAR%     <i class="conum" data-value="1"></i><b>(1)</b>
+echo $env:MY_ENV_VAR  <i class="conum" data-value="2"></i><b>(2)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Eingabeaufforderung (<code>cmd</code>)</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>PowerShell</td>
+</tr>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="jahrgang-3"><a class="anchor" href="#jahrgang-3"></a>3. Wissen im 3. Jahrgang</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Fragen zu Projektmanagement, Vorgehensmodellen und Spec-Driven Development gibt es nur
+im <a href="https://htl-leonding-college.github.io/curriculum-syp3/questions/index.html" target="_blank" rel="noopener">Curriculum</a>
+(Englisch).</p>
+</div>
+<div class="sect2">
+<h3 id="_git"><a class="anchor" href="#_git"></a>3.1. Git</h3>
+<div class="paragraph">
+<p>Weitere Fragen mit Antworten im Curriculum (Englisch): <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/git-basics/questions.html" target="_blank" rel="noopener">Repository, Commit, History</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/git-branching/questions.html" target="_blank" rel="noopener">Branching und Merging</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/git-pull-requests/questions.html" target="_blank" rel="noopener">Pull Requests und Review</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/git-conflicts-remotes/questions.html" target="_blank" rel="noopener">Konflikte und Remotes</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/gh-actions-pages/questions.html" target="_blank" rel="noopener">GitHub Actions und Pages</a></p>
+</div>
+<div class="sect3">
+<h4 id="_git_architektur_und_kommandos_foundation"><a class="anchor" href="#_git_architektur_und_kommandos_foundation"></a>3.1.1. git Architektur und Kommandos <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -794,8 +1653,8 @@ pre.rouge .gs {
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_erstellung_eines_repositories_foundation"><a class="anchor" href="#_erstellung_eines_repositories_foundation"></a>1.2. Erstellung eines Repositories <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_erstellung_eines_repositories_foundation"><a class="anchor" href="#_erstellung_eines_repositories_foundation"></a>3.1.2. Erstellung eines Repositories <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -814,8 +1673,8 @@ pre.rouge .gs {
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_den_vorletzten_commit_aus_checken_foundation"><a class="anchor" href="#_den_vorletzten_commit_aus_checken_foundation"></a>1.3. Den vorletzten Commit aus-checken <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_den_vorletzten_commit_aus_checken_foundation"><a class="anchor" href="#_den_vorletzten_commit_aus_checken_foundation"></a>3.1.3. Den vorletzten Commit aus-checken <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -861,8 +1720,8 @@ pre.rouge .gs {
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_git_in_teams_foundation"><a class="anchor" href="#_git_in_teams_foundation"></a>1.4. git in Teams <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_git_in_teams_foundation"><a class="anchor" href="#_git_in_teams_foundation"></a>3.1.4. git in Teams <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -888,8 +1747,8 @@ pre.rouge .gs {
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_gitignore_foundation"><a class="anchor" href="#_gitignore_foundation"></a>1.5. <code>.gitignore</code> <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_gitignore_foundation"><a class="anchor" href="#_gitignore_foundation"></a>3.1.5. <code>.gitignore</code> <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -928,8 +1787,8 @@ pre.rouge .gs {
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_ssh_in_github_foundation"><a class="anchor" href="#_ssh_in_github_foundation"></a>1.6. ssh in github <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_ssh_in_github_foundation"><a class="anchor" href="#_ssh_in_github_foundation"></a>3.1.6. ssh in github <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -972,8 +1831,8 @@ pre.rouge .gs {
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_git_pull_vs_git_fetch_advanced"><a class="anchor" href="#_git_pull_vs_git_fetch_advanced"></a>1.7. <code>git pull</code> vs <code>git fetch</code> <span class="badge advanced">Advanced</span></h3>
+<div class="sect3">
+<h4 id="_git_pull_vs_git_fetch_advanced"><a class="anchor" href="#_git_pull_vs_git_fetch_advanced"></a>3.1.7. <code>git pull</code> vs <code>git fetch</code> <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 28</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -990,8 +1849,8 @@ pre.rouge .gs {
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_cherry_picking_foundation"><a class="anchor" href="#_cherry_picking_foundation"></a>1.8. Cherry Picking <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_cherry_picking_foundation"><a class="anchor" href="#_cherry_picking_foundation"></a>3.1.8. Cherry Picking <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1020,7 +1879,7 @@ git cherry-pick <span class="nt">-x</span> &lt;Commit-Hash&gt;</code></pre>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="shell">❯ git switch log
+<pre class="rouge highlight"><code data-lang="shell">❯ git log
 
 commit cb6a74f7c7b49499c9b5087a6d43ae2b67ab60b1 <span class="o">(</span>HEAD -&gt; main<span class="o">)</span>
 Author: htl-leonding &lt;t.stuetz@htl-leonding.ac.at&gt;
@@ -1035,8 +1894,8 @@ Date:   Sun Feb 15 12:15:30 2026 +0100
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_gh_pages_aktivieren_foundation"><a class="anchor" href="#_gh_pages_aktivieren_foundation"></a>1.9. gh-pages aktivieren <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_gh_pages_aktivieren_foundation"><a class="anchor" href="#_gh_pages_aktivieren_foundation"></a>3.1.9. gh-pages aktivieren <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 29</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1068,8 +1927,8 @@ Date:   Sun Feb 15 12:15:30 2026 +0100
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_git_konfiguration_1_foundation"><a class="anchor" href="#_git_konfiguration_1_foundation"></a>1.10. git Konfiguration 1 <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_git_konfiguration_1_foundation"><a class="anchor" href="#_git_konfiguration_1_foundation"></a>3.1.10. git Konfiguration 1 <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1099,8 +1958,8 @@ init.defaultbranch=main
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_git_konfiguration_2_foundation"><a class="anchor" href="#_git_konfiguration_2_foundation"></a>1.11. git Konfiguration 2 <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_git_konfiguration_2_foundation"><a class="anchor" href="#_git_konfiguration_2_foundation"></a>3.1.11. git Konfiguration 2 <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1127,8 +1986,8 @@ init.defaultbranch=main
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_git_konfiguration_3_foundation"><a class="anchor" href="#_git_konfiguration_3_foundation"></a>1.12. git Konfiguration 3 <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_git_konfiguration_3_foundation"><a class="anchor" href="#_git_konfiguration_3_foundation"></a>3.1.12. git Konfiguration 3 <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1155,8 +2014,8 @@ m.mustermann@private-mail.at</pre>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_git_konfiguration_4_foundation"><a class="anchor" href="#_git_konfiguration_4_foundation"></a>1.13. git Konfiguration 4 <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_git_konfiguration_4_foundation"><a class="anchor" href="#_git_konfiguration_4_foundation"></a>3.1.13. git Konfiguration 4 <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1183,8 +2042,8 @@ m.mustermann@students.htl-leonding.ac.at</pre>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_git_konfiguration_5_foundation"><a class="anchor" href="#_git_konfiguration_5_foundation"></a>1.14. git Konfiguration 5 <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_git_konfiguration_5_foundation"><a class="anchor" href="#_git_konfiguration_5_foundation"></a>3.1.14. git Konfiguration 5 <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1204,8 +2063,8 @@ git config <span class="nt">--local</span> user.email <span class="s2">"deine.em
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_git_konfiguration_6_foundation"><a class="anchor" href="#_git_konfiguration_6_foundation"></a>1.15. git Konfiguration 6 <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_git_konfiguration_6_foundation"><a class="anchor" href="#_git_konfiguration_6_foundation"></a>3.1.15. git Konfiguration 6 <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1225,8 +2084,8 @@ git config <span class="nt">--global</span> user.email <span class="s2">"deine.e
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_git_konfiguration_7_foundation"><a class="anchor" href="#_git_konfiguration_7_foundation"></a>1.16. git Konfiguration 7 <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_git_konfiguration_7_foundation"><a class="anchor" href="#_git_konfiguration_7_foundation"></a>3.1.16. git Konfiguration 7 <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1239,18 +2098,64 @@ git config <span class="nt">--global</span> user.email <span class="s2">"deine.e
 <div class="content">
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="shell">git config <span class="nt">--global</span> <span class="nt">--unset-all</span> user.name
+<pre class="rouge highlight"><code data-lang="shell"><span class="nb">printf</span> <span class="s1">'protocol=https\nhost=github.com\n'</span> | git credential reject <i class="conum" data-value="1"></i><b>(1)</b>
+gh auth <span class="nb">logout                                                     <i class="conum" data-value="2"></i><b>(2)</b>
+</span>git config <span class="nt">--global</span> <span class="nt">--unset-all</span> user.name                          <i class="conum" data-value="3"></i><b>(3)</b>
 git config <span class="nt">--global</span> <span class="nt">--unset-all</span> user.email</code></pre>
 </div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>löscht die gespeicherten Zugangsdaten für github.com, unter macOS aus der Keychain</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>nur nötig, wenn man sich mit der GitHub CLI angemeldet hat</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>entfernt Name und E-Mail-Adresse. Das sind keine Zugangsdaten, die nächste Person würde aber unter fremdem Namen committen.</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Wer im EDV-Saal einen SSH-Key angelegt hat, löscht ihn in <code>~/.ssh</code> und in den Einstellungen von GitHub.</p>
 </div>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_unterschied_merge_vs_rebase_foundation"><a class="anchor" href="#_unterschied_merge_vs_rebase_foundation"></a>1.17. Unterschied merge vs rebase <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_unterschied_merge_vs_rebase_foundation"><a class="anchor" href="#_unterschied_merge_vs_rebase_foundation"></a>3.1.17. Unterschied merge vs rebase <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
+<div class="paragraph">
+<p>Beide übernehmen die Änderungen eines Branches in einen anderen.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>git merge</code> verbindet die beiden Branches durch einen <strong>Merge-Commit</strong>. Die bisherigen Commits bleiben unverändert, und man sieht, dass parallel gearbeitet wurde.</p>
+</li>
+<li>
+<p><code>git rebase</code> setzt die eigenen Commits <strong>neu</strong> auf das Ende des anderen Branches. Der Verlauf wird geradlinig, die Commits bekommen aber neue Hashes.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Commits, die andere schon haben, nicht rebasen. Deren Verlauf passt sonst nicht mehr zum eigenen.
+</td>
+</tr>
+</table>
+</div>
 <div class="ulist">
 <ul>
 <li>
@@ -1268,8 +2173,8 @@ git config <span class="nt">--global</span> <span class="nt">--unset-all</span> 
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_github_template_repo_foundation"><a class="anchor" href="#_github_template_repo_foundation"></a>1.18. github Template Repo <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_github_template_repo_foundation"><a class="anchor" href="#_github_template_repo_foundation"></a>3.1.18. github Template Repo <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1277,9 +2182,22 @@ git config <span class="nt">--global</span> <span class="nt">--unset-all</span> 
 </li>
 </ul>
 </div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Ein github Template Repo dient als Vorlage,
+um daraus neue Repositories mit derselben Struktur und Startdateien zu erstellen.</p>
+</li>
+</ul>
 </div>
-<div class="sect2">
-<h3 id="_github_commit_logs_foundation"><a class="anchor" href="#_github_commit_logs_foundation"></a>1.19. github commit logs <span class="badge foundation">Foundation</span></h3>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="_github_commit_logs_foundation"><a class="anchor" href="#_github_commit_logs_foundation"></a>3.1.19. github commit logs <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1287,14 +2205,148 @@ git config <span class="nt">--global</span> <span class="nt">--unset-all</span> 
 </li>
 </ul>
 </div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="bash">git log <span class="nt">--oneline</span></code></pre>
 </div>
 </div>
 </div>
-<div class="sect1">
-<h2 id="_docker_und_docker_compose"><a class="anchor" href="#_docker_und_docker_compose"></a>2. Docker und Docker Compose</h2>
-<div class="sectionbody">
+</details>
+</div>
+<div class="sect3">
+<h4 id="_git_fork_foundation"><a class="anchor" href="#_git_fork_foundation"></a>3.1.20. git fork <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Was ist ein git fork?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Eine Kopie eines bestehenden Git-Repositories, die unter dem eigenen Account liegt.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<div class="ulist">
+<ul>
+<li>
+<p>Welchen Zweck erfüllt ein fork?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Man macht einen Fork, damit man an einem fremden Repository arbeiten kann,
+ohne das Original zu verändern, zB um Änderungen auszuprobieren, Fehler zu beheben oder Verbesserungen vorzuschlagen (Pull Request).</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="_pull_request_foundation"><a class="anchor" href="#_pull_request_foundation"></a>3.1.21. Pull request <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Was ist ein Pull Request?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Ein Pull Request ist eine Anfrage, mit der man eigene Änderungen in ein anderes Repository übernehmen lassen möchte.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<div class="ulist">
+<ul>
+<li>
+<p>Wie macht man einen Pull Request?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Fork des Original-Repositories erstellen.</p>
+</li>
+<li>
+<p>Einen Branch im Fork erstellen und dort Änderungen durchführen.</p>
+</li>
+<li>
+<p>Änderungen committen und pushen.</p>
+</li>
+<li>
+<p>Pull Request auf GitHub erstellen.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><a href="https://youtu.be/8lGpZkjnkt4?si=YiNkn7HuJjY6L-Rz">GitHub Pull Request in 100 Seconds</a></p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="_gh_pages_foundation"><a class="anchor" href="#_gh_pages_foundation"></a>3.1.22. gh-pages <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 29</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Was ist GitHub Pages?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>GitHub Pages ist ein Dienst von GitHub, mit dem man statische Webseiten direkt aus einem Repository kostenlos veröffentlichen und hosten kann.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+</div>
 <div class="sect2">
-<h3 id="_auflisten_aller_container_foundation"><a class="anchor" href="#_auflisten_aller_container_foundation"></a>2.1. Auflisten aller Container <span class="badge foundation">Foundation</span></h3>
+<h3 id="_docker_und_docker_compose"><a class="anchor" href="#_docker_und_docker_compose"></a>3.2. Docker und Docker Compose</h3>
+<div class="paragraph">
+<p>Weitere Fragen mit Antworten im Curriculum (Englisch): <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-basics/questions.html" target="_blank" rel="noopener">Container</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-images/questions.html" target="_blank" rel="noopener">Images</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-volumes-config/questions.html" target="_blank" rel="noopener">Volumes und Konfiguration</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-multiarch/questions.html" target="_blank" rel="noopener">Images für mehrere Architekturen</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/compose-basics/questions.html" target="_blank" rel="noopener">Compose</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/compose-multi-service/questions.html" target="_blank" rel="noopener">Anwendung und Datenbank</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/compose-networks-dependencies/questions.html" target="_blank" rel="noopener">Netzwerke und Abhängigkeiten</a></p>
+</div>
+<div class="sect3">
+<h4 id="_auflisten_aller_container_foundation"><a class="anchor" href="#_auflisten_aller_container_foundation"></a>3.2.1. Auflisten aller Container <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -1308,19 +2360,19 @@ docker ps <span class="nt">-a</span> <i class="conum" data-value="2"></i><b>(2)<
 <table>
 <tr>
 <td><i class="conum" data-value="1"></i><b>1</b></td>
-<td>-a zeigt alle Container (laufend + gestoppt)</td>
+<td><code>-a</code> zeigt alle Container, auch die gestoppten</td>
 </tr>
 <tr>
 <td><i class="conum" data-value="2"></i><b>2</b></td>
-<td>deprecated, daher nicht mehr verwenden</td>
+<td>ältere Kurzform, bewirkt dasselbe</td>
 </tr>
 </table>
 </div>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_auflisten_aller_images_foundation"><a class="anchor" href="#_auflisten_aller_images_foundation"></a>2.2. Auflisten aller Images <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_auflisten_aller_images_foundation"><a class="anchor" href="#_auflisten_aller_images_foundation"></a>3.2.2. Auflisten aller Images <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -1334,15 +2386,15 @@ docker ps <span class="nt">-a</span> <i class="conum" data-value="2"></i><b>(2)<
 <table>
 <tr>
 <td><i class="conum" data-value="1"></i><b>1</b></td>
-<td>deprecated, daher nicht mehr verwenden</td>
+<td>ältere Kurzform, bewirkt dasselbe</td>
 </tr>
 </table>
 </div>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_container_starten_foundation"><a class="anchor" href="#_container_starten_foundation"></a>2.3. Container starten <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_container_starten_foundation"><a class="anchor" href="#_container_starten_foundation"></a>3.2.3. Container starten <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -1367,8 +2419,8 @@ docker start container-name-or-id <i class="conum" data-value="2"></i><b>(2)</b>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_container_stoppen_foundation"><a class="anchor" href="#_container_stoppen_foundation"></a>2.4. Container stoppen <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_container_stoppen_foundation"><a class="anchor" href="#_container_stoppen_foundation"></a>3.2.4. Container stoppen <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -1392,8 +2444,8 @@ docker start container-name-or-id <i class="conum" data-value="2"></i><b>(2)</b>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_container_löschen_foundation"><a class="anchor" href="#_container_löschen_foundation"></a>2.5. Container löschen <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_container_löschen_foundation"><a class="anchor" href="#_container_löschen_foundation"></a>3.2.5. Container löschen <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -1437,8 +2489,8 @@ Man kann nur gestoppte Container löschen. Falls er noch läuft, bekommt man ein
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_volumes_löschen_foundation"><a class="anchor" href="#_volumes_löschen_foundation"></a>2.6. Volumes löschen <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_volumes_löschen_foundation"><a class="anchor" href="#_volumes_löschen_foundation"></a>3.2.6. Volumes löschen <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -1468,8 +2520,8 @@ Man muss zuerst den Container, mit dem das Volume verbunden ist, stoppen und lö
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_alle_docker_elemente_löschen_foundation"><a class="anchor" href="#_alle_docker_elemente_löschen_foundation"></a>2.7. Alle Docker-Elemente löschen <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_alle_docker_elemente_löschen_foundation"><a class="anchor" href="#_alle_docker_elemente_löschen_foundation"></a>3.2.7. Alle Docker-Elemente löschen <span class="badge foundation">Foundation</span></h4>
 <div class="paragraph">
 <p>Löschen von Containern, Images, Networks  und Volumes.</p>
 </div>
@@ -1505,8 +2557,8 @@ docker builder prune <span class="nt">--all</span> <span class="nt">--force</spa
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_image_bauen_foundation"><a class="anchor" href="#_image_bauen_foundation"></a>2.8. Image bauen <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_image_bauen_foundation"><a class="anchor" href="#_image_bauen_foundation"></a>3.2.8. Image bauen <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -1669,8 +2721,8 @@ RUN npm <span class="nb">install <i class="conum" data-value="4"></i><b>(4)</b>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_copy_im_dockerfile_foundation"><a class="anchor" href="#_copy_im_dockerfile_foundation"></a>2.9. COPY im Dockerfile <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_copy_im_dockerfile_foundation"><a class="anchor" href="#_copy_im_dockerfile_foundation"></a>3.2.9. COPY im Dockerfile <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1678,9 +2730,36 @@ RUN npm <span class="nb">install <i class="conum" data-value="4"></i><b>(4)</b>
 </li>
 </ul>
 </div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="dockerfile"><span class="k">WORKDIR</span><span class="s"> /app</span>
+<span class="k">COPY</span><span class="s"> package.json ./      </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="k">COPY</span><span class="s"> src/ ./src/          </span><i class="conum" data-value="2"></i><b>(2)</b></code></pre>
 </div>
-<div class="sect2">
-<h3 id="_image_nach_ghcr_io_pushen_foundation"><a class="anchor" href="#_image_nach_ghcr_io_pushen_foundation"></a>2.10. Image nach ghcr.io pushen <span class="badge foundation">Foundation</span></h3>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>kopiert <code>package.json</code> nach <code>/app/package.json</code></td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>kopiert den Inhalt von <code>src</code> nach <code>/app/src</code></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Kopiert wird <strong>vom Build-Kontext in das Image</strong>. Der Build-Kontext ist das Verzeichnis, das man bei <code>docker build</code> angibt, meist der Punkt am Ende von <code>docker build -t my-image .</code>. Dateien außerhalb davon erreicht <code>COPY</code> nicht. Ein relatives Ziel bezieht sich auf <code>WORKDIR</code>.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="_image_nach_ghcr_io_pushen_foundation"><a class="anchor" href="#_image_nach_ghcr_io_pushen_foundation"></a>3.2.10. Image nach ghcr.io pushen <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1716,8 +2795,8 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_docker_exec_foundation"><a class="anchor" href="#_docker_exec_foundation"></a>2.11. docker exec <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_docker_exec_foundation"><a class="anchor" href="#_docker_exec_foundation"></a>3.2.11. docker exec <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1736,8 +2815,8 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_starten_von_docker_compose_im_vordergrund_foundation"><a class="anchor" href="#_starten_von_docker_compose_im_vordergrund_foundation"></a>2.12. Starten von Docker Compose im Vordergrund <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_starten_von_docker_compose_im_vordergrund_foundation"><a class="anchor" href="#_starten_von_docker_compose_im_vordergrund_foundation"></a>3.2.12. Starten von Docker Compose im Vordergrund <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -1749,8 +2828,8 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_starten_von_docker_compose_im_hintergrund_foundation"><a class="anchor" href="#_starten_von_docker_compose_im_hintergrund_foundation"></a>2.13. Starten von Docker Compose im Hintergrund <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_starten_von_docker_compose_im_hintergrund_foundation"><a class="anchor" href="#_starten_von_docker_compose_im_hintergrund_foundation"></a>3.2.13. Starten von Docker Compose im Hintergrund <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -1765,8 +2844,8 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_stoppen_von_docker_compose_foundation"><a class="anchor" href="#_stoppen_von_docker_compose_foundation"></a>2.14. Stoppen von Docker Compose <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_stoppen_von_docker_compose_foundation"><a class="anchor" href="#_stoppen_von_docker_compose_foundation"></a>3.2.14. Stoppen von Docker Compose <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -1792,8 +2871,8 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_beenden_von_docker_compose_foundation"><a class="anchor" href="#_beenden_von_docker_compose_foundation"></a>2.15. Beenden von Docker Compose <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_beenden_von_docker_compose_foundation"><a class="anchor" href="#_beenden_von_docker_compose_foundation"></a>3.2.15. Beenden von Docker Compose <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -1805,8 +2884,8 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_anzeigen_der_logs_von_docker_compose_foundation"><a class="anchor" href="#_anzeigen_der_logs_von_docker_compose_foundation"></a>2.16. Anzeigen der Logs von Docker Compose <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_anzeigen_der_logs_von_docker_compose_foundation"><a class="anchor" href="#_anzeigen_der_logs_von_docker_compose_foundation"></a>3.2.16. Anzeigen der Logs von Docker Compose <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -1832,8 +2911,8 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_postgres_backup_eines_containers_foundation"><a class="anchor" href="#_postgres_backup_eines_containers_foundation"></a>2.17. postgres-Backup eines Containers <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_postgres_backup_eines_containers_foundation"><a class="anchor" href="#_postgres_backup_eines_containers_foundation"></a>3.2.17. postgres-Backup eines Containers <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1942,8 +3021,8 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_postgres_backup_in_container_wiederherstellen_foundation"><a class="anchor" href="#_postgres_backup_in_container_wiederherstellen_foundation"></a>2.18. postgres-Backup in Container wiederherstellen <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_postgres_backup_in_container_wiederherstellen_foundation"><a class="anchor" href="#_postgres_backup_in_container_wiederherstellen_foundation"></a>3.2.18. postgres-Backup in Container wiederherstellen <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2069,8 +3148,8 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_dockerignore_foundation"><a class="anchor" href="#_dockerignore_foundation"></a>2.19. <code>.dockerignore</code> <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_dockerignore_foundation"><a class="anchor" href="#_dockerignore_foundation"></a>3.2.19. <code>.dockerignore</code> <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2126,8 +3205,8 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_umgebungsvariable_in_docker_compose_setzen_foundation"><a class="anchor" href="#_umgebungsvariable_in_docker_compose_setzen_foundation"></a>2.20. Umgebungsvariable in Docker-Compose setzen <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_umgebungsvariable_in_docker_compose_setzen_foundation"><a class="anchor" href="#_umgebungsvariable_in_docker_compose_setzen_foundation"></a>3.2.20. Umgebungsvariable in Docker-Compose setzen <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2135,9 +3214,55 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </li>
 </ul>
 </div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Damit dasselbe Image in verschiedenen Umgebungen läuft. Was sich unterscheidet, zB Datenbankname oder Passwort, kommt erst beim Start dazu.</p>
 </div>
-<div class="sect2">
-<h3 id="_health_check_in_docker_compose_foundation"><a class="anchor" href="#_health_check_in_docker_compose_foundation"></a>2.21. Health Check in Docker Compose <span class="badge foundation">Foundation</span></h3>
+<div class="listingblock">
+<div class="title">compose.yaml</div>
+<div class="content">
+<pre class="rouge highlight"><code data-lang="yaml"><span class="na">services</span><span class="pi">:</span>
+  <span class="na">db</span><span class="pi">:</span>
+    <span class="na">image</span><span class="pi">:</span> <span class="s">postgres:18</span>
+    <span class="na">environment</span><span class="pi">:</span>
+      <span class="na">POSTGRES_DB</span><span class="pi">:</span> <span class="s">app</span>
+      <span class="na">POSTGRES_USER</span><span class="pi">:</span> <span class="s">app</span>
+      <span class="na">POSTGRES_PASSWORD</span><span class="pi">:</span> <span class="s">${DB_PASSWORD}</span> <i class="conum" data-value="1"></i><b>(1)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Der Wert kommt aus der Datei <code>.env</code> im selben Verzeichnis.</td>
+</tr>
+</table>
+</div>
+<div class="listingblock">
+<div class="title">.env</div>
+<div class="content">
+<pre class="rouge highlight"><code>DB_PASSWORD=geheim</code></pre>
+</div>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Die Datei <code>.env</code> gehört in <code>.gitignore</code>, damit keine Passwörter im Repository landen.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="_health_check_in_docker_compose_foundation"><a class="anchor" href="#_health_check_in_docker_compose_foundation"></a>3.2.21. Health Check in Docker Compose <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2149,13 +3274,46 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 <summary class="title">Lösung</summary>
 <div class="content">
 <div class="paragraph">
-<p>Ein Healthcheck wird zB für die Datenbank durchgeführt, damit andere Container, die von der Datenbank abhängen, erst gestartet werden, wenn die Datenbank bereit ist.</p>
+<p>Ein Healthcheck wird zB für die Datenbank durchgeführt, damit andere Container, die von der Datenbank abhängen, erst gestartet werden, wenn die Datenbank bereit ist. Ohne Healthcheck wartet Compose nur, bis der Container läuft; die Datenbank nimmt dann oft noch keine Verbindungen an.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="yaml"><span class="na">services</span><span class="pi">:</span>
+  <span class="na">db</span><span class="pi">:</span>
+    <span class="na">image</span><span class="pi">:</span> <span class="s">postgres:18</span>
+    <span class="na">environment</span><span class="pi">:</span>
+      <span class="na">POSTGRES_DB</span><span class="pi">:</span> <span class="s">app</span>
+      <span class="na">POSTGRES_USER</span><span class="pi">:</span> <span class="s">app</span>
+      <span class="na">POSTGRES_PASSWORD</span><span class="pi">:</span> <span class="s">app</span>
+    <span class="na">healthcheck</span><span class="pi">:</span>
+      <span class="na">test</span><span class="pi">:</span> <span class="pi">[</span><span class="s2">"</span><span class="s">CMD-SHELL"</span><span class="pi">,</span> <span class="s2">"</span><span class="s">pg_isready</span><span class="nv"> </span><span class="s">-U</span><span class="nv"> </span><span class="s">app</span><span class="nv"> </span><span class="s">-d</span><span class="nv"> </span><span class="s">app"</span><span class="pi">]</span> <i class="conum" data-value="1"></i><b>(1)</b>
+      <span class="na">interval</span><span class="pi">:</span> <span class="s">5s</span>
+      <span class="na">timeout</span><span class="pi">:</span> <span class="s">3s</span>
+      <span class="na">retries</span><span class="pi">:</span> <span class="m">10</span>
+  <span class="na">backend</span><span class="pi">:</span>
+    <span class="na">image</span><span class="pi">:</span> <span class="s">my-backend</span>
+    <span class="na">depends_on</span><span class="pi">:</span>
+      <span class="na">db</span><span class="pi">:</span>
+        <span class="na">condition</span><span class="pi">:</span> <span class="s">service_healthy</span> <i class="conum" data-value="2"></i><b>(2)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>wird im Container ausgeführt; Exit-Code 0 bedeutet bereit</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td><code>backend</code> startet erst, wenn die Datenbank <em>healthy</em> ist</td>
+</tr>
+</table>
 </div>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_docker_compose_stop_vs_down_foundation"><a class="anchor" href="#_docker_compose_stop_vs_down_foundation"></a>2.22. docker compose stop vs. down <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_docker_compose_stop_vs_down_foundation"><a class="anchor" href="#_docker_compose_stop_vs_down_foundation"></a>3.2.22. docker compose stop vs. down <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2180,12 +3338,15 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </details>
 </div>
 </div>
-</div>
-<div class="sect1">
-<h2 id="_kubernetes"><a class="anchor" href="#_kubernetes"></a>3. Kubernetes</h2>
-<div class="sectionbody">
 <div class="sect2">
-<h3 id="_imperativ_vs_deklarativ_advanced"><a class="anchor" href="#_imperativ_vs_deklarativ_advanced"></a>3.1. Imperativ vs. deklarativ <span class="badge advanced">Advanced</span></h3>
+<h3 id="kubernetes-grundlagen"><a class="anchor" href="#kubernetes-grundlagen"></a>3.3. Kubernetes: Grundlagen</h3>
+<div class="paragraph">
+<p>Weitere Fragen mit Antworten im Curriculum (Englisch): <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/minikube-basics/questions.html" target="_blank" rel="noopener">Cluster und Pods</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/minikube-deploy/questions.html" target="_blank" rel="noopener">Deployment</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/minikube-services/questions.html" target="_blank" rel="noopener">Services</a></p>
+</div>
+<div class="sect3">
+<h4 id="_imperativ_vs_deklarativ_advanced"><a class="anchor" href="#_imperativ_vs_deklarativ_advanced"></a>3.3.1. Imperativ vs. deklarativ <span class="badge advanced">Advanced</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2213,121 +3374,92 @@ Kubernetes sorgt dann dafür, dass der tatsächliche Zustand dem gewünschten Zu
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_was_bedeutet_der_begriff_ephemeral_advanced"><a class="anchor" href="#_was_bedeutet_der_begriff_ephemeral_advanced"></a>3.2. Was bedeutet der Begriff "ephemeral"? <span class="badge advanced">Advanced</span></h3>
+<div class="sect3">
+<h4 id="_was_versteht_man_unter_einem_kubernetes_manifest_advanced"><a class="anchor" href="#_was_versteht_man_unter_einem_kubernetes_manifest_advanced"></a>3.3.2. Was versteht man unter einem "Kubernetes Manifest"? <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 15, 29</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
 <div class="paragraph">
-<p><a href="https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/" target="_blank" rel="noopener">Ephemeral Containers</a></p>
+<p>Eine Datei, meist in YAML, die ein Kubernetes-Objekt beschreibt, und zwar den <strong>Zielzustand</strong>. Man übergibt sie mit <code>kubectl apply -f deployment.yaml</code>, und Kubernetes stellt diesen Zustand her.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="yaml"><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">apps/v1</span>    <i class="conum" data-value="1"></i><b>(1)</b>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">Deployment</span>       <i class="conum" data-value="2"></i><b>(2)</b>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">web</span>            <i class="conum" data-value="3"></i><b>(3)</b>
+<span class="na">spec</span><span class="pi">:</span>                  <i class="conum" data-value="4"></i><b>(4)</b>
+  <span class="na">replicas</span><span class="pi">:</span> <span class="m">2</span>
+  <span class="na">selector</span><span class="pi">:</span>
+    <span class="na">matchLabels</span><span class="pi">:</span>
+      <span class="na">app</span><span class="pi">:</span> <span class="s">web</span>
+  <span class="na">template</span><span class="pi">:</span>
+    <span class="na">metadata</span><span class="pi">:</span>
+      <span class="na">labels</span><span class="pi">:</span>
+        <span class="na">app</span><span class="pi">:</span> <span class="s">web</span>
+    <span class="na">spec</span><span class="pi">:</span>
+      <span class="na">containers</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">web</span>
+          <span class="na">image</span><span class="pi">:</span> <span class="s">nginx:1.29</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Version der Schnittstelle</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>Art des Objekts</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>Name des Objekts</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="4"></i><b>4</b></td>
+<td>der gewünschte Zustand, hier zwei Pods</td>
+</tr>
+</table>
 </div>
 <div class="paragraph">
-<p><a href="https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/" target="_blank" rel="noopener">Ephemeral Volumes</a></p>
+<p>Manifeste liegen im Repository. Damit ist nachvollziehbar, wer wann was geändert hat.</p>
 </div>
 </div>
 </details>
 </div>
+</div>
 <div class="sect2">
-<h3 id="_was_versteht_man_unter_einem_sidecar_container_advanced"><a class="anchor" href="#_was_versteht_man_unter_einem_sidecar_container_advanced"></a>3.3. Was versteht man unter einem "sidecar container"? <span class="badge advanced">Advanced</span></h3>
+<h3 id="_shell_netzwerke"><a class="anchor" href="#_shell_netzwerke"></a>3.4. Netzwerk und Server</h3>
+<div class="paragraph">
+<p>Weitere Fragen mit Antworten im Curriculum (Englisch): <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/ssh-keys-and-sessions/questions.html" target="_blank" rel="noopener">SSH-Schlüssel und Sitzungen</a></p>
+</div>
+<div class="sect3">
+<h4 id="_was_ist_ein_domain_name_service_dns_foundation"><a class="anchor" href="#_was_ist_ein_domain_name_service_dns_foundation"></a>3.4.1. Was ist das Domain Name System (DNS)? <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
 <div class="paragraph">
-<p>In einem Pod (der kleinsten Einheit in Kubernetes) können mehrere Container gleichzeitig laufen. Während der Hauptcontainer die eigentliche Anwendung beherbergt (z. B. eine Web-App), übernimmt der Sidecar-Container unterstützende Aufgaben.</p>
+<p>DNS übersetzt Namen in IP-Adressen. Menschen merken sich <code>www.example.com</code>, Rechner brauchen eine Adresse. Bevor ein Programm eine Verbindung aufbaut, fragt es deshalb einen DNS-Server.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell">nslookup www.example.com</code></pre>
+</div>
 </div>
 <div class="paragraph">
-<p>Beide teilen sich die gleichen Ressourcen, wie zum Beispiel das Netzwerk (localhost) und den Speicherplatz (Volumes).</p>
-</div>
-<div class="paragraph">
-<p>Typische Aufgaben eines Sidecars</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>Logging &amp; Monitoring: Der Sidecar sammelt Log-Dateien der App und schickt sie an einen zentralen Server (z. B. Splunk oder Elasticsearch).</p>
-</li>
-<li>
-<p>Proxies &amp; Sicherheit: Ein Sidecar kann den Netzwerkverkehr verschlüsseln (TLS-Terminierung) oder als Botschafter für die Kommunikation mit anderen Diensten fungieren (Service Mesh).</p>
-</li>
-<li>
-<p>Konfigurations-Update: Der Sidecar beobachtet, ob sich Konfigurationsdateien ändern, und lädt sie für die Haupt-App neu.</p>
-</li>
-<li>
-<p>Daten-Synchronisation: Ein Sidecar könnte regelmäßig Daten aus einem Repository (wie GitHub) ziehen und in ein Verzeichnis legen, auf das die Web-App zugreift.</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>Warum trennt man das überhaupt? Weil man so die Hauptanwendung "sauber" hält und Funktionen hinzufügen kann, ohne den Code der App zu ändern.</p>
+<p>Auch Docker Compose und Kubernetes haben ein eigenes DNS: Ein Container erreicht die Datenbank unter dem Namen des Service, zB <code>db:5432</code>, weil sich IP-Adressen bei jedem Start ändern können.</p>
 </div>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_was_ist_ein_init_container_advanced"><a class="anchor" href="#_was_ist_ein_init_container_advanced"></a>3.4. Was ist ein "init container"? <span class="badge advanced">Advanced</span></h3>
-<details>
-<summary class="title">Lösung</summary>
-<div class="content">
-
-</div>
-</details>
-</div>
-<div class="sect2">
-<h3 id="_wie_funktioniert_ein_liveness_probe_und_ein_readiness_probe_advanced"><a class="anchor" href="#_wie_funktioniert_ein_liveness_probe_und_ein_readiness_probe_advanced"></a>3.5. Wie funktioniert ein "liveness probe" und ein "readiness probe"? <span class="badge advanced">Advanced</span></h3>
-<details>
-<summary class="title">Lösung</summary>
-<div class="content">
-<div class="paragraph">
-<p>Beide sind Health-Checks, die das Kubelet auf Containern ausführt:</p>
-</div>
-<div class="literalblock">
-<div class="content">
-<pre>Liveness Probe: Prüft, ob der Container noch läuft. Schlägt dieser Check fehl, killt Kubernetes den Container und startet ihn (gemäß der Restart-Policy) neu. Er hilft bei Deadlocks oder wenn die Applikation "eingefroren" ist.</pre>
-</div>
-</div>
-<div class="literalblock">
-<div class="content">
-<pre>Readiness Probe: Prüft, ob der Container bereit ist, Traffic zu empfangen. Schlägt dieser Check fehl, wird der Pod aus den Endpoints des zugehörigen Services entfernt. Es wird kein Neustart erzwungen. Dies ist wichtig während der Startphase oder wenn eine Applikation temporär überlastet ist.</pre>
-</div>
-</div>
-</div>
-</details>
-</div>
-<div class="sect2">
-<h3 id="_was_versteht_man_unter_einem_kubernetes_manifest_advanced"><a class="anchor" href="#_was_versteht_man_unter_einem_kubernetes_manifest_advanced"></a>3.6. Was versteht man unter einem "Kubernetes Manifest"? <span class="badge advanced">Advanced</span></h3>
-<div class="ulist">
-<ul>
-<li>
-<p>&#8230;&#8203; auch genannt:
-**</p>
-</li>
-</ul>
-</div>
-<details>
-<summary class="title">Lösung</summary>
-<div class="content">
-
-</div>
-</details>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_shell_netzwerke"><a class="anchor" href="#_shell_netzwerke"></a>4. Shell / Netzwerke</h2>
-<div class="sectionbody">
-<div class="sect2">
-<h3 id="_was_ist_ein_domain_name_service_dns_foundation"><a class="anchor" href="#_was_ist_ein_domain_name_service_dns_foundation"></a>4.1. Was ist ein Domain Name Service (DNS)? <span class="badge foundation">Foundation</span></h3>
-
-</div>
-<div class="sect2">
-<h3 id="_kopieren_auf_einen_entfernten_server_foundation"><a class="anchor" href="#_kopieren_auf_einen_entfernten_server_foundation"></a>4.2. Kopieren auf einen entfernten Server <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_kopieren_auf_einen_entfernten_server_foundation"><a class="anchor" href="#_kopieren_auf_einen_entfernten_server_foundation"></a>3.4.2. Kopieren auf einen entfernten Server <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
 <p>Wie kann ich eine Datei auf einen entfernten Server kopieren?</p>
-</li>
-<li>
-<p>[TODO]: Bei dieser Frage sollte noch unterschieden werden, ob bereits ssh-key-Paare existieren oder nicht.</p>
 </li>
 </ul>
 </div>
@@ -2336,14 +3468,32 @@ Kubernetes sorgt dann dafür, dass der tatsächliche Zustand dem gewünschten Zu
 <div class="content">
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="shell">scp <span class="nt">-i</span> ~/.ssh/id_ed25519 &lt;file&gt; &lt;user&gt;@&lt;remote-server&gt;:&lt;path&gt;</code></pre>
+<pre class="rouge highlight"><code data-lang="shell">scp &lt;file&gt; &lt;user&gt;@&lt;remote-server&gt;:&lt;path&gt;                       <i class="conum" data-value="1"></i><b>(1)</b>
+scp <span class="nt">-i</span> ~/.ssh/id_ed25519 &lt;file&gt; &lt;user&gt;@&lt;remote-server&gt;:&lt;path&gt;  <i class="conum" data-value="2"></i><b>(2)</b>
+scp <span class="nt">-r</span> &lt;directory&gt; &lt;user&gt;@&lt;remote-server&gt;:&lt;path&gt;               <i class="conum" data-value="3"></i><b>(3)</b></code></pre>
 </div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Ohne SSH-Key fragt der Server nach dem Passwort. Liegt der eigene Public Key auf dem Server, verwendet <code>scp</code> den passenden Private Key von selbst.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>Mit <code>-i</code> gibt man den Private Key ausdrücklich an, zB wenn er einen anderen Namen hat.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>ganzes Verzeichnis</td>
+</tr>
+</table>
 </div>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_port_forwarding_foundation"><a class="anchor" href="#_port_forwarding_foundation"></a>4.3. Port Forwarding <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_port_forwarding_foundation"><a class="anchor" href="#_port_forwarding_foundation"></a>3.4.3. Port Forwarding <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2409,92 +3559,8 @@ Port-Forwarding ist grundsätzlich eine sichere Methode, um auf Dienste zuzugrei
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_umgebungsvariable_für_aufruf_mitgeben_foundation"><a class="anchor" href="#_umgebungsvariable_für_aufruf_mitgeben_foundation"></a>4.4. Umgebungsvariable für Aufruf mitgeben <span class="badge foundation">Foundation</span></h3>
-<div class="ulist">
-<ul>
-<li>
-<p>Wie kann ich nur für einen Aufruf eine Umgebungsvariable setzen?</p>
-</li>
-</ul>
-</div>
-<details>
-<summary class="title">Lösung</summary>
-<div class="content">
-<div class="listingblock">
-<div class="content">
-<pre class="rouge highlight"><code data-lang="shell"><span class="nv">MY_ENV_VAR</span><span class="o">=</span>1234 ./my_script.sh</code></pre>
-</div>
-</div>
-<div class="listingblock">
-<div class="title">zB</div>
-<div class="content">
-<pre class="rouge highlight"><code data-lang="shell"><span class="nv">PGPASSWORD</span><span class="o">=</span>app pg_dump <span class="nt">--username</span><span class="o">=</span>app db</code></pre>
-</div>
-</div>
-</div>
-</details>
-</div>
-<div class="sect2">
-<h3 id="_umgebungsvariable_setzen_foundation"><a class="anchor" href="#_umgebungsvariable_setzen_foundation"></a>4.5. Umgebungsvariable setzen <span class="badge foundation">Foundation</span></h3>
-<div class="ulist">
-<ul>
-<li>
-<p>Wie kann ich eine Umgebungsvariable für alle Aufrufe setzen?</p>
-</li>
-</ul>
-</div>
-<details>
-<summary class="title">Lösung</summary>
-<div class="content">
-<div class="ulist">
-<ul>
-<li>
-<p>Umgebungsvariablen gibt es sowohl für Linux, MacOS und auch für Windows.</p>
-</li>
-<li>
-<p>Environment - Variablen die nicht nur für den aktuellen Aufruf, sondern für alle Aufrufe gesetzt werden, ist bspw. die PATH-Variable, die angibt, wo nach ausführbaren Dateien gesucht wird.</p>
-</li>
-<li>
-<p>In Linux uns MacOS werden Umgebungsvariable wie folgt gesetzt:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="rouge highlight"><code data-lang="shell"><span class="nb">export </span><span class="nv">MY_ENV_VAR</span><span class="o">=</span>1234</code></pre>
-</div>
-</div>
-</li>
-<li>
-<p>In Windows ist das unterschiedlich je nach Shell. Falls das wen interessiert, soll er/sie sich das recherchieren.</p>
-<div class="imageblock">
-<div class="content">
-<img src="images/environment-variables-in-windows.png" alt="environment variables in windows">
-</div>
-<div class="title">Figure 1. In Windows kann man Umgebungsvariablen auch über die Systemsteuerung setzen:</div>
-</div>
-</li>
-<li>
-<p>In Linux uns MacOS werden Umgebungsvariable wie folgt verwendet:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="rouge highlight"><code data-lang="shell"><span class="nb">echo</span> <span class="nv">$MY_ENV_VAR</span></code></pre>
-</div>
-</div>
-</li>
-<li>
-<p>In Windows</p>
-<div class="listingblock">
-<div class="content">
-<pre class="rouge highlight"><code data-lang="powershell"><span class="n">echo</span><span class="w"> </span><span class="o">%</span><span class="nx">MY_ENV_VAR</span><span class="o">%</span></code></pre>
-</div>
-</div>
-</li>
-</ul>
-</div>
-</div>
-</details>
-</div>
-<div class="sect2">
-<h3 id="_prozess_mit_port_foundation"><a class="anchor" href="#_prozess_mit_port_foundation"></a>4.6. Prozess mit Port <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_prozess_mit_port_foundation"><a class="anchor" href="#_prozess_mit_port_foundation"></a>3.4.4. Prozess mit Port <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2554,8 +3620,8 @@ Port-Forwarding ist grundsätzlich eine sichere Methode, um auf Dienste zuzugrei
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_troubleshooting_netstat_nicht_gefunden_foundation"><a class="anchor" href="#_troubleshooting_netstat_nicht_gefunden_foundation"></a>4.7. Troubleshooting: <code>netstat</code> nicht gefunden <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_troubleshooting_netstat_nicht_gefunden_foundation"><a class="anchor" href="#_troubleshooting_netstat_nicht_gefunden_foundation"></a>3.4.5. Troubleshooting: <code>netstat</code> nicht gefunden <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2574,164 +3640,14 @@ Port-Forwarding ist grundsätzlich eine sichere Methode, um auf Dienste zuzugrei
 </div>
 </details>
 </div>
+</div>
 <div class="sect2">
-<h3 id="_was_ist_ein_reverse_proxy_foundation"><a class="anchor" href="#_was_ist_ein_reverse_proxy_foundation"></a>4.8. Was ist ein Reverse Proxy? <span class="badge foundation">Foundation</span></h3>
-<details>
-<summary class="title">Lösung</summary>
-<div class="content">
-<div class="imageblock">
-<div class="content">
-<img src="images/reverse-proxy.png" alt="reverse proxy">
-</div>
-</div>
+<h3 id="_asciidoctor"><a class="anchor" href="#_asciidoctor"></a>3.5. Asciidoctor</h3>
 <div class="paragraph">
-<p><a href="https://htl-leonding-college.github.io/quarkus-jar-gh-actions-demo/nginx-reverse-proxy.html" target="_blank" rel="noopener">Tutorial: nginx as Reverse Proxy</a></p>
+<p>Weitere Fragen mit Antworten im Curriculum (Englisch): <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/asciidoctor-basics/questions.html" target="_blank" rel="noopener">AsciiDoc</a></p>
 </div>
-<div class="paragraph">
-<p>Ein Reverse Proxy ist ein Server, der Anfragen aus dem Internet entgegennimmt und sie an interne Server weiterleitet. Er fungiert als „Schutzschild“ und „Verteiler“ vor deiner eigentlichen Infrastruktur.
-Die Kernfunktionen</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>Sicherheit: Die IP-Adressen deiner eigentlichen Server bleibt verborgen.</p>
-</li>
-<li>
-<p>Lastverteilung (Load Balancing): Er verteilt Anfragen auf mehrere Server, um Überlastung zu vermeiden.</p>
-</li>
-<li>
-<p>SSL-Terminierung: Er übernimmt die HTTPS-Verschlüsselung. Im internen Netzwerk können die Verbindungen unverschlüsselt sein, was die Leistung verbessert.</p>
-</li>
-<li>
-<p>Caching: Er speichert Kopien von Inhalten, um sie schneller auszuliefern.</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>Kurzunterschied: Ein normaler Proxy schützt den Nutzer, ein Reverse Proxy schützt den Server.</p>
-</div>
-</div>
-</details>
-</div>
-<div class="sect2">
-<h3 id="_den_status_für_nginx_anzeigen_lassen_foundation"><a class="anchor" href="#_den_status_für_nginx_anzeigen_lassen_foundation"></a>4.9. Den Status für nginx anzeigen lassen <span class="badge foundation">Foundation</span></h3>
-<details>
-<summary class="title">Lösung</summary>
-<div class="content">
-<div class="ulist">
-<ul>
-<li>
-<p>Zeigt den Status des nginx-Dienstes an, einschließlich Informationen über den Dienststatus, die letzten Protokolleinträge und ob der Dienst läuft oder gestoppt ist.</p>
-<div class="listingblock">
-<div class="content">
-<pre class="rouge highlight"><code data-lang="shell">systemctl status nginx</code></pre>
-</div>
-</div>
-<div class="listingblock">
-<div class="title">result</div>
-<div class="content">
-<pre>● nginx.service - A high performance web server and a reverse proxy server
-     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
-     Active: active (running) since Thu 2025-06-05 12:10:20 UTC; 17h ago
-       Docs: man:nginx(8)
-    Process: 316744 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
-    Process: 316783 ExecStart=/usr/sbin/nginx -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
-   Main PID: 316811 (nginx)
-      Tasks: 3 (limit: 4609)
-     Memory: 10.9M (peak: 21.9M)
-        CPU: 10.494s
-     CGroup: /system.slice/nginx.service
-             ├─316811 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
-             ├─316812 "nginx: worker process"
-             └─316813 "nginx: worker process"</pre>
-</div>
-</div>
-</li>
-<li>
-<p>Überprüft die Konfiguration von nginx und zeigt an, ob sie gültig ist.</p>
-<div class="listingblock">
-<div class="content">
-<pre class="rouge highlight"><code data-lang="shell">nginx <span class="nt">-t</span></code></pre>
-</div>
-</div>
-<div class="listingblock">
-<div class="title">result</div>
-<div class="content">
-<pre>nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
-nginx: configuration file /etc/nginx/nginx.conf test is successful</pre>
-</div>
-</div>
-</li>
-<li>
-<p><a href="https://linuxconfig.org/how-to-check-nginx-status-on-ubuntu" target="_blank" rel="noopener">How to check NGINX status on Ubuntu</a></p>
-</li>
-</ul>
-</div>
-</div>
-</details>
-</div>
-<div class="sect2">
-<h3 id="_wie_kann_man_tasks_unter_linux_zeitgesteuert_automatisieren_foundation"><a class="anchor" href="#_wie_kann_man_tasks_unter_linux_zeitgesteuert_automatisieren_foundation"></a>4.10. Wie kann man Tasks unter Linux zeitgesteuert automatisieren? <span class="badge foundation">Foundation</span></h3>
-<details>
-<summary class="title">Lösung</summary>
-<div class="content">
-<div class="ulist">
-<ul>
-<li>
-<p>Cronjobs sind zeitgesteuerte Aufgaben, die unter Linux und Unix-basierten Systemen verwendet werden, um Skripte oder Befehle zu bestimmten Zeiten oder in regelmäßigen Abständen automatisch auszuführen.</p>
-</li>
-</ul>
-</div>
-</div>
-</details>
-</div>
-<div class="sect2">
-<h3 id="_wie_kann_man_sich_die_derzeitigen_cronjobs_anzeigen_lassen_foundation"><a class="anchor" href="#_wie_kann_man_sich_die_derzeitigen_cronjobs_anzeigen_lassen_foundation"></a>4.11. Wie kann man sich die derzeitigen Cronjobs anzeigen lassen? <span class="badge foundation">Foundation</span></h3>
-<details>
-<summary class="title">Lösung</summary>
-<div class="content">
-<div class="ulist">
-<ul>
-<li>
-<p>Um die derzeitigen Cronjobs für den aktuellen Benutzer anzuzeigen, kann man den folgenden Befehl verwenden:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="rouge highlight"><code data-lang="shell">crontab <span class="nt">-l</span></code></pre>
-</div>
-</div>
-</li>
-</ul>
-</div>
-</div>
-</details>
-</div>
-<div class="sect2">
-<h3 id="_wie_kann_man_sich_die_derzeitigen_cronjobs_editieren_foundation"><a class="anchor" href="#_wie_kann_man_sich_die_derzeitigen_cronjobs_editieren_foundation"></a>4.12. Wie kann man sich die derzeitigen Cronjobs editieren? <span class="badge foundation">Foundation</span></h3>
-<details>
-<summary class="title">Lösung</summary>
-<div class="content">
-<div class="ulist">
-<ul>
-<li>
-<p>Um die derzeitigen Cronjobs für den aktuellen Benutzer zu ändern, kann man den folgenden Befehl verwenden:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="rouge highlight"><code data-lang="shell">crontab <span class="nt">-e</span></code></pre>
-</div>
-</div>
-</li>
-</ul>
-</div>
-</div>
-</details>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_asciidoctor"><a class="anchor" href="#_asciidoctor"></a>5. Asciidoctor</h2>
-<div class="sectionbody">
-<div class="sect2">
-<h3 id="_was_ist_asciidoctor_foundation"><a class="anchor" href="#_was_ist_asciidoctor_foundation"></a>5.1. Was ist Asciidoctor? <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_was_ist_asciidoctor_foundation"><a class="anchor" href="#_was_ist_asciidoctor_foundation"></a>3.5.1. Was ist Asciidoctor? <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2742,6 +3658,12 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful</pre>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
+<div class="paragraph">
+<p><strong>AsciiDoc</strong> ist eine Auszeichnungssprache: Text mit einfachen Zeichen für Überschriften, Listen und Code. <strong>Asciidoctor</strong> ist das Programm, das daraus HTML, PDF oder Folien erzeugt.</p>
+</div>
+<div class="paragraph">
+<p>Weil der Quelltext reiner Text ist, liegt die Dokumentation im selben git-Repository wie der Code, und Änderungen sind zeilenweise nachvollziehbar.</p>
+</div>
 <div class="ulist">
 <ul>
 <li>
@@ -2762,8 +3684,8 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful</pre>
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_präambel_preamble_foundation"><a class="anchor" href="#_präambel_preamble_foundation"></a>5.2. Präambel / Preamble <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_präambel_preamble_foundation"><a class="anchor" href="#_präambel_preamble_foundation"></a>3.5.2. Präambel / Preamble <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2796,7 +3718,7 @@ Thomas W. Stütz
 :docinfo: shared
 :toc:
 // https://fontawesome.com/v4.7.0/icons/
-icon:file-text-o[link=https://github.com/2324-4bhif-wmc/2324-4bhif-wmc-lecture-notes/main/asciidocs/{docname}.adoc] ‏ ‏ ‎
+icon:file-text-o[link=https://github.com/htl-leonding-college/fragenkatalog/blob/main/asciidocs/docs/{docname}.adoc] ‏ ‏ ‎
 icon:github-square[link=https://github.com/htl-leonding-college/fragenkatalog] ‏ ‏ ‎
 icon:home[link=http://edufs.edu.htl-leonding.ac.at/~t.stuetz/hugo/2021/01/lecture-notes/]
 
@@ -2806,8 +3728,8 @@ icon:home[link=http://edufs.edu.htl-leonding.ac.at/~t.stuetz/hugo/2021/01/lectur
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_admonitions_foundation"><a class="anchor" href="#_admonitions_foundation"></a>5.3. Admonitions <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_admonitions_foundation"><a class="anchor" href="#_admonitions_foundation"></a>3.5.3. Admonitions <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2867,8 +3789,8 @@ Damit die Icons angezeigt werden, muss man in der Präambel setzen:
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_callouts_foundation"><a class="anchor" href="#_callouts_foundation"></a>5.4. Callouts <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_callouts_foundation"><a class="anchor" href="#_callouts_foundation"></a>3.5.4. Callouts <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2941,8 +3863,8 @@ Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_callouts_und_kommentarzeichen_foundation"><a class="anchor" href="#_callouts_und_kommentarzeichen_foundation"></a>5.5. Callouts und Kommentarzeichen <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_callouts_und_kommentarzeichen_foundation"><a class="anchor" href="#_callouts_und_kommentarzeichen_foundation"></a>3.5.5. Callouts und Kommentarzeichen <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2991,8 +3913,8 @@ Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_adoc_in_github_environment_foundation"><a class="anchor" href="#_adoc_in_github_environment_foundation"></a>5.6. adoc in github-Environment <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_adoc_in_github_environment_foundation"><a class="anchor" href="#_adoc_in_github_environment_foundation"></a>3.5.6. adoc in github-Environment <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3017,8 +3939,8 @@ Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_nummerierung_vermeiden_foundation"><a class="anchor" href="#_nummerierung_vermeiden_foundation"></a>5.7. Nummerierung vermeiden <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_nummerierung_vermeiden_foundation"><a class="anchor" href="#_nummerierung_vermeiden_foundation"></a>3.5.7. Nummerierung vermeiden <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3038,8 +3960,8 @@ Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_nummerierung_der_überschriften_foundation"><a class="anchor" href="#_nummerierung_der_überschriften_foundation"></a>5.8. Nummerierung der Überschriften <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_nummerierung_der_überschriften_foundation"><a class="anchor" href="#_nummerierung_der_überschriften_foundation"></a>3.5.8. Nummerierung der Überschriften <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3058,8 +3980,8 @@ Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_links_in_neuen_tabs_öffnen_foundation"><a class="anchor" href="#_links_in_neuen_tabs_öffnen_foundation"></a>5.9. Links in neuen Tabs öffnen <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_links_in_neuen_tabs_öffnen_foundation"><a class="anchor" href="#_links_in_neuen_tabs_öffnen_foundation"></a>3.5.9. Links in neuen Tabs öffnen <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3081,8 +4003,8 @@ Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_keyboard_macro_foundation"><a class="anchor" href="#_keyboard_macro_foundation"></a>5.10. Keyboard-Macro <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_keyboard_macro_foundation"><a class="anchor" href="#_keyboard_macro_foundation"></a>3.5.10. Keyboard-Macro <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3112,8 +4034,8 @@ Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_seitenumbrüche_in_pdf_dokumenten_foundation"><a class="anchor" href="#_seitenumbrüche_in_pdf_dokumenten_foundation"></a>5.11. Seitenumbrüche in pdf-Dokumenten <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_seitenumbrüche_in_pdf_dokumenten_foundation"><a class="anchor" href="#_seitenumbrüche_in_pdf_dokumenten_foundation"></a>3.5.11. Seitenumbrüche in pdf-Dokumenten <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3132,8 +4054,8 @@ Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_tabellen_foundation"><a class="anchor" href="#_tabellen_foundation"></a>5.12. Tabellen <span class="badge foundation">Foundation</span></h3>
+<div class="sect3">
+<h4 id="_tabellen_foundation"><a class="anchor" href="#_tabellen_foundation"></a>3.5.12. Tabellen <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3241,8 +4163,8 @@ Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nicht korrekt d
 </div>
 </details>
 </div>
-<div class="sect2">
-<h3 id="_aufzählung_in_kleinbuchstaben_badge_foundationfoundation"><a class="anchor" href="#_aufzählung_in_kleinbuchstaben_badge_foundationfoundation"></a>5.13. Aufzählung in Kleinbuchstaben [.badge.foundation]#Foundation</h3>
+<div class="sect3">
+<h4 id="_aufzählung_in_kleinbuchstaben_badge_foundationfoundation"><a class="anchor" href="#_aufzählung_in_kleinbuchstaben_badge_foundationfoundation"></a>3.5.13. Aufzählung in Kleinbuchstaben <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3250,9 +4172,35 @@ Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nicht korrekt d
 </li>
 </ul>
 </div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="asciidoc">[loweralpha]
+. erster Punkt
+. zweiter Punkt</code></pre>
 </div>
-<div class="sect2">
-<h3 id="_wie_erstellt_man_zusammenklappbaren_text_badge_foundationfoundation"><a class="anchor" href="#_wie_erstellt_man_zusammenklappbaren_text_badge_foundationfoundation"></a>5.14. Wie erstellt man zusammenklappbaren Text? [.badge.foundation]#Foundation</h3>
+</div>
+<div class="olist loweralpha">
+<div class="title">result</div>
+<ol class="loweralpha" type="a">
+<li>
+<p>erster Punkt</p>
+</li>
+<li>
+<p>zweiter Punkt</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>In einer verschachtelten nummerierten Liste verwendet Asciidoctor auf der zweiten Ebene (<code>..</code>) von selbst Kleinbuchstaben.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="_wie_erstellt_man_zusammenklappbaren_text_badge_foundationfoundation"><a class="anchor" href="#_wie_erstellt_man_zusammenklappbaren_text_badge_foundationfoundation"></a>3.5.14. Wie erstellt man zusammenklappbaren Text? <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3278,50 +4226,358 @@ Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nicht korrekt d
 </details>
 </div>
 </div>
+<div class="sect2">
+<h3 id="_uml"><a class="anchor" href="#_uml"></a>3.6. UML</h3>
+<div class="paragraph">
+<p>Die Fragen zu UML stehen mit Antworten im Curriculum (Englisch):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-overview/questions.html" target="_blank" rel="noopener">Diagrammarten im Überblick</a></p>
+</li>
+<li>
+<p><a id="_class_diagrams"></a><a id="_object_diagrams"></a><a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-class-object/questions.html" target="_blank" rel="noopener">Klassen- und Objektdiagramm</a> <span class="badge matura">Matura 11</span></p>
+</li>
+<li>
+<p><a id="_activity_diagrams"></a><a id="_state_diagrams"></a><a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-activity-state/questions.html" target="_blank" rel="noopener">Aktivitäts- und Zustandsdiagramm</a> <span class="badge matura">Matura 13, 17</span></p>
+</li>
+<li>
+<p><a id="_deploymant_diagrams"></a><a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-architecture/questions.html" target="_blank" rel="noopener">Komponenten- und Verteilungsdiagramm</a> <span class="badge matura">Matura 15</span></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_agentisches_programmieren"><a class="anchor" href="#_agentisches_programmieren"></a>3.7. Agentisches Programmieren</h3>
+<div class="paragraph">
+<p><a href="agentic-programming.html">Zum Kapitel: Agentisches Programmieren</a></p>
+</div>
+<div class="paragraph">
+<p>Weitere Fragen mit Antworten im Curriculum (Englisch): <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-overview/questions.html" target="_blank" rel="noopener">Überblick</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-tutorial-local/questions.html" target="_blank" rel="noopener">Agent auf dem eigenen Rechner</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-tutorial-leocloud/questions.html" target="_blank" rel="noopener">Agent in der LeoCloud</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-tutorial-ralph-loop/questions.html" target="_blank" rel="noopener">Ralph Loop</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-tutorial-graph/questions.html" target="_blank" rel="noopener">Graph</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-result-verification/questions.html" target="_blank" rel="noopener">Ergebnisse prüfen</a></p>
+</div>
+</div>
+</div>
 </div>
 <div class="sect1">
-<h2 id="_uml"><a class="anchor" href="#_uml"></a>6. UML</h2>
+<h2 id="jahrgang-4"><a class="anchor" href="#jahrgang-4"></a>4. Wissen im 4. Jahrgang</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_class_diagrams"><a class="anchor" href="#_class_diagrams"></a>6.1. Class Diagrams</h3>
-
+<h3 id="_kubernetes"><a class="anchor" href="#_kubernetes"></a>4.1. Kubernetes: Details</h3>
+<div class="sect3">
+<h4 id="_was_bedeutet_der_begriff_ephemeral_advanced"><a class="anchor" href="#_was_bedeutet_der_begriff_ephemeral_advanced"></a>4.1.1. Was bedeutet der Begriff "ephemeral"? <span class="badge advanced">Advanced</span></h4>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p><em>Ephemeral</em> heißt kurzlebig: Etwas besteht nur, solange sein Pod besteht.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Pods</strong> selbst sind kurzlebig. Kubernetes ersetzt sie jederzeit, und der neue Pod hat einen anderen Namen und eine andere IP-Adresse.</p>
+</li>
+<li>
+<p><strong>Ephemeral Volumes</strong>, zB <code>emptyDir</code>, verschwinden mit dem Pod. Daten, die bleiben sollen, brauchen einen PersistentVolumeClaim.</p>
+</li>
+<li>
+<p><strong>Ephemeral Containers</strong> fügt man mit <code>kubectl debug</code> vorübergehend zu einem laufenden Pod hinzu, um einen Fehler zu suchen.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><a href="https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/" target="_blank" rel="noopener">Ephemeral Containers</a></p>
+</div>
+<div class="paragraph">
+<p><a href="https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/" target="_blank" rel="noopener">Ephemeral Volumes</a></p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="_was_versteht_man_unter_einem_sidecar_container_advanced"><a class="anchor" href="#_was_versteht_man_unter_einem_sidecar_container_advanced"></a>4.1.2. Was versteht man unter einem "sidecar container"? <span class="badge advanced">Advanced</span></h4>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>In einem Pod (der kleinsten Einheit in Kubernetes) können mehrere Container gleichzeitig laufen. Während der Hauptcontainer die eigentliche Anwendung beherbergt (z. B. eine Web-App), übernimmt der Sidecar-Container unterstützende Aufgaben.</p>
+</div>
+<div class="paragraph">
+<p>Beide teilen sich die gleichen Ressourcen, wie zum Beispiel das Netzwerk (localhost) und den Speicherplatz (Volumes).</p>
+</div>
+<div class="paragraph">
+<p>Typische Aufgaben eines Sidecars</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Logging &amp; Monitoring: Der Sidecar sammelt Log-Dateien der App und schickt sie an einen zentralen Server (z. B. Splunk oder Elasticsearch).</p>
+</li>
+<li>
+<p>Proxies &amp; Sicherheit: Ein Sidecar kann den Netzwerkverkehr verschlüsseln (TLS-Terminierung) oder als Botschafter für die Kommunikation mit anderen Diensten fungieren (Service Mesh).</p>
+</li>
+<li>
+<p>Konfigurations-Update: Der Sidecar beobachtet, ob sich Konfigurationsdateien ändern, und lädt sie für die Haupt-App neu.</p>
+</li>
+<li>
+<p>Daten-Synchronisation: Ein Sidecar könnte regelmäßig Daten aus einem Repository (wie GitHub) ziehen und in ein Verzeichnis legen, auf das die Web-App zugreift.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Warum trennt man das überhaupt? Weil man so die Hauptanwendung "sauber" hält und Funktionen hinzufügen kann, ohne den Code der App zu ändern.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="_was_ist_ein_init_container_advanced"><a class="anchor" href="#_was_ist_ein_init_container_advanced"></a>4.1.3. Was ist ein "init container"? <span class="badge advanced">Advanced</span></h4>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Ein Container, der in einem Pod <strong>vor</strong> den eigentlichen Containern läuft und fertig werden muss, bevor diese starten. Gibt es mehrere, laufen sie nacheinander. Schlägt einer fehl, startet Kubernetes ihn neu, und die Anwendung startet noch nicht.</p>
+</div>
+<div class="paragraph">
+<p>Typische Aufgaben: auf eine Datenbank warten, Dateien in ein Volume laden, das Datenbankschema anlegen.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="yaml"><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">v1</span>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">Pod</span>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">backend</span>
+<span class="na">spec</span><span class="pi">:</span>
+  <span class="na">initContainers</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">wait-for-db</span>
+      <span class="na">image</span><span class="pi">:</span> <span class="s">busybox:1.37</span>
+      <span class="na">command</span><span class="pi">:</span> <span class="pi">[</span><span class="s2">"</span><span class="s">sh"</span><span class="pi">,</span> <span class="s2">"</span><span class="s">-c"</span><span class="pi">,</span> <span class="s2">"</span><span class="s">until</span><span class="nv"> </span><span class="s">nc</span><span class="nv"> </span><span class="s">-z</span><span class="nv"> </span><span class="s">db</span><span class="nv"> </span><span class="s">5432;</span><span class="nv"> </span><span class="s">do</span><span class="nv"> </span><span class="s">sleep</span><span class="nv"> </span><span class="s">2;</span><span class="nv"> </span><span class="s">done"</span><span class="pi">]</span>
+  <span class="na">containers</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">backend</span>
+      <span class="na">image</span><span class="pi">:</span> <span class="s">my-backend:1.0</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Unterschied zum Sidecar: Der Init-Container ist fertig, bevor die Anwendung beginnt. Der Sidecar läuft neben ihr.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="_wie_funktioniert_ein_liveness_probe_und_ein_readiness_probe_advanced"><a class="anchor" href="#_wie_funktioniert_ein_liveness_probe_und_ein_readiness_probe_advanced"></a>4.1.4. Wie funktioniert ein "liveness probe" und ein "readiness probe"? <span class="badge advanced">Advanced</span></h4>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Beide sind Health-Checks, die das Kubelet auf Containern ausführt:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Liveness Probe:</strong> Prüft, ob der Container noch läuft. Schlägt dieser Check fehl, killt Kubernetes den Container und startet ihn (gemäß der Restart-Policy) neu. Er hilft bei Deadlocks oder wenn die Applikation "eingefroren" ist.</p>
+</li>
+<li>
+<p><strong>Readiness Probe:</strong> Prüft, ob der Container bereit ist, Traffic zu empfangen. Schlägt dieser Check fehl, wird der Pod aus den Endpoints des zugehörigen Services entfernt. Es wird kein Neustart erzwungen. Dies ist wichtig während der Startphase oder wenn eine Applikation temporär überlastet ist.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
 </div>
 <div class="sect2">
-<h3 id="_object_diagrams"><a class="anchor" href="#_object_diagrams"></a>6.2. Object Diagrams</h3>
-
+<h3 id="serverbetrieb"><a class="anchor" href="#serverbetrieb"></a>4.2. Server betreiben</h3>
+<div class="sect3">
+<h4 id="_was_ist_ein_reverse_proxy_foundation"><a class="anchor" href="#_was_ist_ein_reverse_proxy_foundation"></a>4.2.1. Was ist ein Reverse Proxy? <span class="badge foundation">Foundation</span></h4>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="imageblock">
+<div class="content">
+<img src="images/reverse-proxy.png" alt="reverse proxy">
 </div>
-<div class="sect2">
-<h3 id="_deploymant_diagrams"><a class="anchor" href="#_deploymant_diagrams"></a>6.3. Deploymant Diagrams</h3>
-
 </div>
-<div class="sect2">
-<h3 id="_activity_diagrams"><a class="anchor" href="#_activity_diagrams"></a>6.4. Activity Diagrams</h3>
-
+<div class="paragraph">
+<p><a href="https://htl-leonding-college.github.io/quarkus-jar-gh-actions-demo/nginx-reverse-proxy.html" target="_blank" rel="noopener">Tutorial: nginx as Reverse Proxy</a></p>
 </div>
-<div class="sect2">
-<h3 id="_state_diagrams"><a class="anchor" href="#_state_diagrams"></a>6.5. State Diagrams</h3>
-
+<div class="paragraph">
+<p>Ein Reverse Proxy ist ein Server, der Anfragen aus dem Internet entgegennimmt und sie an interne Server weiterleitet. Er fungiert als „Schutzschild“ und „Verteiler“ vor deiner eigentlichen Infrastruktur.
+Die Kernfunktionen</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Sicherheit: Die IP-Adressen deiner eigentlichen Server bleibt verborgen.</p>
+</li>
+<li>
+<p>Lastverteilung (Load Balancing): Er verteilt Anfragen auf mehrere Server, um Überlastung zu vermeiden.</p>
+</li>
+<li>
+<p>SSL-Terminierung: Er übernimmt die HTTPS-Verschlüsselung. Im internen Netzwerk können die Verbindungen unverschlüsselt sein, was die Leistung verbessert.</p>
+</li>
+<li>
+<p>Caching: Er speichert Kopien von Inhalten, um sie schneller auszuliefern.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Kurzunterschied: Ein normaler Proxy schützt den Nutzer, ein Reverse Proxy schützt den Server.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="_den_status_für_nginx_anzeigen_lassen_foundation"><a class="anchor" href="#_den_status_für_nginx_anzeigen_lassen_foundation"></a>4.2.2. Den Status für nginx anzeigen lassen <span class="badge foundation">Foundation</span></h4>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Zeigt den Status des nginx-Dienstes an, einschließlich Informationen über den Dienststatus, die letzten Protokolleinträge und ob der Dienst läuft oder gestoppt ist.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell">systemctl status nginx</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">result</div>
+<div class="content">
+<pre>● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2025-06-05 12:10:20 UTC; 17h ago
+       Docs: man:nginx(8)
+    Process: 316744 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+    Process: 316783 ExecStart=/usr/sbin/nginx -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+   Main PID: 316811 (nginx)
+      Tasks: 3 (limit: 4609)
+     Memory: 10.9M (peak: 21.9M)
+        CPU: 10.494s
+     CGroup: /system.slice/nginx.service
+             ├─316811 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+             ├─316812 "nginx: worker process"
+             └─316813 "nginx: worker process"</pre>
+</div>
+</div>
+</li>
+<li>
+<p>Überprüft die Konfiguration von nginx und zeigt an, ob sie gültig ist.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell">nginx <span class="nt">-t</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">result</div>
+<div class="content">
+<pre>nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful</pre>
+</div>
+</div>
+</li>
+<li>
+<p><a href="https://linuxconfig.org/how-to-check-nginx-status-on-ubuntu" target="_blank" rel="noopener">How to check NGINX status on Ubuntu</a></p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="_wie_kann_man_tasks_unter_linux_zeitgesteuert_automatisieren_foundation"><a class="anchor" href="#_wie_kann_man_tasks_unter_linux_zeitgesteuert_automatisieren_foundation"></a>4.2.3. Wie kann man Tasks unter Linux zeitgesteuert automatisieren? <span class="badge foundation">Foundation</span></h4>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Cronjobs sind zeitgesteuerte Aufgaben, die unter Linux und Unix-basierten Systemen verwendet werden, um Skripte oder Befehle zu bestimmten Zeiten oder in regelmäßigen Abständen automatisch auszuführen.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="_wie_kann_man_sich_die_derzeitigen_cronjobs_anzeigen_lassen_foundation"><a class="anchor" href="#_wie_kann_man_sich_die_derzeitigen_cronjobs_anzeigen_lassen_foundation"></a>4.2.4. Wie kann man sich die derzeitigen Cronjobs anzeigen lassen? <span class="badge foundation">Foundation</span></h4>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Um die derzeitigen Cronjobs für den aktuellen Benutzer anzuzeigen, kann man den folgenden Befehl verwenden:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell">crontab <span class="nt">-l</span></code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="_wie_kann_man_sich_die_derzeitigen_cronjobs_editieren_foundation"><a class="anchor" href="#_wie_kann_man_sich_die_derzeitigen_cronjobs_editieren_foundation"></a>4.2.5. Wie kann man sich die derzeitigen Cronjobs editieren? <span class="badge foundation">Foundation</span></h4>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Um die derzeitigen Cronjobs für den aktuellen Benutzer zu ändern, kann man den folgenden Befehl verwenden:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell">crontab <span class="nt">-e</span></code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_java"><a class="anchor" href="#_java"></a>7. Java</h2>
+<h2 id="jahrgang-5"><a class="anchor" href="#jahrgang-5"></a>5. Wissen im 5. Jahrgang</h2>
 <div class="sectionbody">
-<div class="sect2">
-<h3 id="_manifest_xml_foundation"><a class="anchor" href="#_manifest_xml_foundation"></a>7.1. manifest.xml <span class="badge foundation">Foundation</span></h3>
-
+<div class="paragraph">
+<p>Eigene Fragen für den 5. Jahrgang gibt es noch nicht. Die Schaltfläche „Matura“ oben zeigt alle
+Fragen aus den anderen Gruppen, die zu einer Maturafrage gehören. Welches Thema zu welcher Nummer
+gehört, steht im
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/catalogue.html" target="_blank" rel="noopener">Stoffkatalog</a>.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_quarkus_jakarta_ee"><a class="anchor" href="#_quarkus_jakarta_ee"></a>8. Quarkus (Jakarta EE)</h2>
+<h2 id="ausserhalb-von-syp"><a class="anchor" href="#ausserhalb-von-syp"></a>6. Außerhalb von SYP</h2>
 <div class="sectionbody">
-<div class="sect2">
-<h3 id="_was_ist_quarkus_advanced"><a class="anchor" href="#_was_ist_quarkus_advanced"></a>8.1. Was ist Quarkus? <span class="badge advanced">Advanced</span></h3>
-
+<div class="paragraph">
+<p>Fragen zum Programmieren.</p>
 </div>
 <div class="sect2">
-<h3 id="_jpa_lifecycle_einer_entity_advanced"><a class="anchor" href="#_jpa_lifecycle_einer_entity_advanced"></a>8.2. JPA - Lifecycle einer entity <span class="badge advanced">Advanced</span></h3>
+<h3 id="_java"><a class="anchor" href="#_java"></a>6.1. Java</h3>
+<div class="sect3">
+<h4 id="_manifest_xml_foundation"><a class="anchor" href="#_manifest_xml_foundation"></a>6.1.1. manifest.xml <span class="badge foundation">Foundation</span></h4>
+
+</div>
+</div>
+<div class="sect2">
+<h3 id="_quarkus_jakarta_ee"><a class="anchor" href="#_quarkus_jakarta_ee"></a>6.2. Quarkus (Jakarta EE)</h3>
+<div class="sect3">
+<h4 id="_was_ist_quarkus_advanced"><a class="anchor" href="#_was_ist_quarkus_advanced"></a>6.2.1. Was ist Quarkus? <span class="badge advanced">Advanced</span></h4>
+
+</div>
+<div class="sect3">
+<h4 id="_jpa_lifecycle_einer_entity_advanced"><a class="anchor" href="#_jpa_lifecycle_einer_entity_advanced"></a>6.2.2. JPA - Lifecycle einer entity <span class="badge advanced">Advanced</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -3353,121 +4609,12 @@ Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nicht korrekt d
 </div>
 </div>
 </div>
-<div class="sect1">
-<h2 id="_agentisches_programmieren"><a class="anchor" href="#_agentisches_programmieren"></a>9. Agentisches Programmieren</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p><a href="agentic-programming.html">Zum Kapitel: Agentisches Programmieren</a></p>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_github_classroom"><a class="anchor" href="#_github_classroom"></a>10. GitHub Classroom</h2>
-<div class="sectionbody">
-<div class="sect2">
-<h3 id="_wie_kann_man_ein_github_classroom_assignment_erstellen_foundation"><a class="anchor" href="#_wie_kann_man_ein_github_classroom_assignment_erstellen_foundation"></a>10.1. Wie kann man ein GitHub Classroom Assignment erstellen? <span class="badge foundation">Foundation</span></h3>
-<details open>
-<summary class="title">Lösung</summary>
-<div class="content">
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p>Erstellen eines Repositories auf GitHub, das als Vorlage für das Assignment dienen soll. In diesem Repo erstellt die Lehrkraft zB die Angabe für eine Leistungsfeststellung. Dabei ist zu beachten:</p>
-<div class="olist loweralpha">
-<ol class="loweralpha" type="a">
-<li>
-<p>Dieses Repo muss sich in der GitHub-Organisation befinden, in der die Assignments erstellt werden sollen. z.B. Organisation <code>2526-4ahitm-itp</code>, Repository-Name: <code>01-lab-keycloak</code></p>
-</li>
-<li>
-<p>Das Repository <code>01-lab-keycloak</code> muss ein Template-Repository sein.</p>
-</li>
-</ol>
-</div>
-</li>
-<li>
-<p>Anschließend wird ein neues Assignment in GitHub Classroom erstellt.
-Das Template-Repository <code>01-lab-keycloak</code> wird Vorlage ausgewählt.</p>
-</li>
-</ol>
-</div>
-<div class="imageblock">
-<div class="content">
-<img src="images/github-classroom-assignment.png" alt="github classroom assignment">
-</div>
-</div>
-</div>
-</details>
-</div>
-<div class="sect2">
-<h3 id="_wie_kann_man_in_ein_github_classroom_assignment_das_bereits_von_schülern_angenommen_wurde_änderungen_einpflegen_foundation"><a class="anchor" href="#_wie_kann_man_in_ein_github_classroom_assignment_das_bereits_von_schülern_angenommen_wurde_änderungen_einpflegen_foundation"></a>10.2. Wie kann man in ein GitHub Classroom Assignment, das bereits von Schülern angenommen wurde, Änderungen einpflegen? <span class="badge foundation">Foundation</span></h3>
-<details open>
-<summary class="title">Lösung</summary>
-<div class="content">
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p>Änderungen im Template-Repository vornehmen, zB <code>01-lab-keycloak</code></p>
-</li>
-<li>
-<p>Anschließend das vom Template-Repository abgeleitete Repository clonen, zB <code>2526-4ahitm-itp-01-lab-keycloak-01-lab-keycloak</code></p>
-</li>
-<li>
-<p>In diesem Repository wird das Template als "upstream" hinzugefügt:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="rouge highlight"><code data-lang="shell">git remote add template git@github.com:2526-4ahitm-itp/01-lab-keycloak.git</code></pre>
-</div>
-</div>
-</li>
-<li>
-<p>Nun können die Änderungen aus dem Template-Repository in das Original-Repo zB <code>2526-4ahitm-itp-01-lab-keycloak-01-lab-keycloak</code> geholt werden, von dem die Schüler das Assignment angenommen (fork) haben:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="rouge highlight"><code data-lang="shell">git fetch template
-git status
-git merge template/main  <span class="nt">--allow-unrelated-histories</span>
-git status
-git add <span class="nb">.</span>
-git commit <span class="nt">-m</span> <span class="s2">"fix instructions"</span>
-git push origin main</code></pre>
-</div>
-</div>
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
-Es muss <code>--allow-unrelated-histories</code> angegeben werden, da die Historie des Template-Repositories und des Original-Repositories nicht zusammengeführt werden kann, da sie unterschiedliche Wurzeln haben. Es handelt sich ja um zwei verschiedene Repositories, die nicht voneinander abgeleitet sind, sondern nur den gleichen Code enthalten.
-</td>
-</tr>
-</table>
-</div>
-</li>
-<li>
-<p>Erstellen von Pull-Requests für die Schüler-Repositories, damit die Schüler die Änderungen in ihre Repositories übernehmen können.</p>
-<div class="imageblock">
-<div class="content">
-<img src="images/github-classroom-sync-repos.png" alt="github classroom sync repos">
-</div>
-</div>
-</li>
-<li>
-<p>Jetzt könnnen die Schüler die Pull-Requests in ihren Repositories annehmen, um die Änderungen aus dem Template-Repository in ihre Repositories zu übernehmen.</p>
-</li>
-</ol>
-</div>
-</div>
-</details>
-</div>
-</div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
 Version 1.0.0<br>
-Last updated 2026-12-18 15:25:47 UTC
+Last updated 2026-12-19 20:26:18 UTC
 </div>
 </div>
 </body>

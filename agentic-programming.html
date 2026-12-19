@@ -578,6 +578,11 @@ pre.rouge .gs {
         color: #fff;
     }
 
+    .matura {
+        background-color: #6f42c1;
+        color: #fff;
+    }
+
     /*.buttons button {*/
     /*    margin: 0.5em;*/
     /*    padding: 0.3em 0.8em;*/
@@ -604,23 +609,79 @@ pre.rouge .gs {
         opacity: 0.8;
     }
 
+    .buttons button[aria-pressed="true"] {
+        background-color: #24292e;
+        color: #fff;
+    }
+
+    .filtered-out {
+        display: none;
+    }
+
 </style>
 <script>
-    function filterByLevel(level) {
-        //console.log('Filtering by level:', level);
-        const sections = document.querySelectorAll('.sect2, .sect3, .sect4');
+    // Aufbau der Seite: .sect1 = Gruppe, .sect2 = Thema, .sect3 = Frage.
+    // Eine Frage erkennt man am Kennzeichen in ihrer Überschrift (h4).
+    document.addEventListener('DOMContentLoaded', () => {
+        const buttons = [...document.querySelectorAll('.buttons button')];
+        if (buttons.length === 0) return;
+        const filter = {level: '', matura: false};
 
-        sections.forEach(section => {
-            const badge = section.querySelector('.foundation, .advanced');
-            if (level === '') {
-                section.style.display = 'block';
-            } else if (badge && badge.classList.contains(level)) {
-                section.style.display = 'block';
+        const show = (section, visible) => {
+            section.classList.toggle('filtered-out', !visible);
+            const heading = section.querySelector('h2, h3, h4');
+            const entry = heading && document.querySelector(`#toc a[href="#${CSS.escape(heading.id)}"]`);
+            if (entry) entry.parentElement.classList.toggle('filtered-out', !visible);
+        };
+
+        const matches = question => {
+            const heading = question.querySelector('h4');
+            return (filter.level === '' || heading.querySelector('.badge.' + filter.level) !== null)
+                && (!filter.matura || heading.querySelector('.badge.matura') !== null);
+        };
+
+        const apply = () => {
+            const active = filter.level !== '' || filter.matura;
+            document.querySelectorAll('.sect2').forEach(topic => {
+                const questions = topic.querySelectorAll('.sect3');
+                // Themen, die nur aus Links bestehen, können trotzdem zur Matura gehören.
+                let visible = !active || (questions.length === 0 && filter.level === ''
+                    && topic.querySelector('.badge.matura') !== null);
+                questions.forEach(question => {
+                    const match = matches(question);
+                    show(question, match);
+                    visible = visible || match;
+                });
+                show(topic, visible);
+            });
+            buttons.forEach(button => {
+                const pressed = 'matura' in button.dataset
+                    ? filter.matura
+                    : button.dataset.level === filter.level;
+                button.setAttribute('aria-pressed', String(pressed));
+            });
+        };
+
+        buttons.forEach(button => button.addEventListener('click', () => {
+            if ('matura' in button.dataset) {
+                filter.matura = !filter.matura;
             } else {
-                section.style.display = 'none';
+                filter.level = button.dataset.level;
+            }
+            apply();
+        }));
+
+        // Ein Link auf eine ausgeblendete Frage hebt den Filter auf.
+        window.addEventListener('hashchange', () => {
+            const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (target && target.closest('.filtered-out')) {
+                filter.level = '';
+                filter.matura = false;
+                apply();
+                target.scrollIntoView();
             }
         });
-    }
+    });
 </script>
 </head>
 <body class="article toc2 toc-left">
@@ -644,31 +705,85 @@ pre.rouge .gs {
 </li>
 <li><a href="#_installation_von_claude_code">2. Installation von Claude Code</a>
 <ul class="sectlevel2">
-<li><a href="#_macos_mit_homebrew">2.1. macOS (mit Homebrew)</a></li>
-<li><a href="#_linux">2.2. Linux</a></li>
-<li><a href="#_windows">2.3. Windows</a></li>
+<li><a href="#_macos_mit_homebrew">2.1. macOS (mit Homebrew)</a>
+<ul class="sectlevel3">
+<li><a href="#_variante_1_native_installer_empfohlen">2.1.1. Variante 1: Native Installer (empfohlen)</a></li>
+<li><a href="#_variante_2_homebrew_cask">2.1.2. Variante 2: Homebrew Cask</a></li>
+<li><a href="#_variante_3_npm_falls_node_js_bevorzugt_wird">2.1.3. Variante 3: npm (falls Node.js bevorzugt wird)</a></li>
+</ul>
+</li>
+<li><a href="#_linux">2.2. Linux</a>
+<ul class="sectlevel3">
+<li><a href="#_variante_1_native_installer_empfohlen_2">2.2.1. Variante 1: Native Installer (empfohlen)</a></li>
+<li><a href="#_variante_2_homebrew_falls_installiert">2.2.2. Variante 2: Homebrew (falls installiert)</a></li>
+<li><a href="#_variante_3_npm">2.2.3. Variante 3: npm</a></li>
+</ul>
+</li>
+<li><a href="#_windows">2.3. Windows</a>
+<ul class="sectlevel3">
+<li><a href="#_variante_1_powershell_native_installer">2.3.1. Variante 1: PowerShell (Native Installer)</a></li>
+<li><a href="#_variante_2_cmd">2.3.2. Variante 2: CMD</a></li>
+<li><a href="#_variante_3_wsl_windows_subsystem_for_linux">2.3.3. Variante 3: WSL (Windows Subsystem for Linux)</a></li>
+<li><a href="#_variante_4_git_bash">2.3.4. Variante 4: Git Bash</a></li>
+</ul>
+</li>
 <li><a href="#_authentifizierung">2.4. Authentifizierung</a></li>
 </ul>
 </li>
 <li><a href="#_der_strukturierte_workflow">3. Der strukturierte Workflow</a>
 <ul class="sectlevel2">
-<li><a href="#_schritt_1_story_erstellen">3.1. Schritt 1: Story erstellen</a></li>
-<li><a href="#_schritt_2_claude_code_starten_und_fragen_beantworten">3.2. Schritt 2: Claude Code starten und Fragen beantworten</a></li>
-<li><a href="#_schritt_3_fsd_adoc_generieren_lassen">3.3. Schritt 3: FSD.adoc generieren lassen</a></li>
-<li><a href="#_schritt_4_agents_adoc_generieren_lassen">3.4. Schritt 4: AGENTS.adoc generieren lassen</a></li>
+<li><a href="#_schritt_1_story_erstellen">3.1. Schritt 1: Story erstellen</a>
+<ul class="sectlevel3">
+<li><a href="#_verzeichnisstruktur_anlegen">3.1.1. Verzeichnisstruktur anlegen</a></li>
+<li><a href="#_story_adoc_erstellen">3.1.2. story.adoc erstellen</a></li>
+<li><a href="#_beispiel_bestellsystem">3.1.3. Beispiel: Bestellsystem</a></li>
+</ul>
+</li>
+<li><a href="#_schritt_2_claude_code_starten_und_fragen_beantworten">3.2. Schritt 2: Claude Code starten und Fragen beantworten</a>
+<ul class="sectlevel3">
+<li><a href="#_initialer_prompt">3.2.1. Initialer Prompt</a></li>
+<li><a href="#_typische_fragen_von_claude">3.2.2. Typische Fragen von Claude</a></li>
+</ul>
+</li>
+<li><a href="#_schritt_3_fsd_adoc_generieren_lassen">3.3. Schritt 3: FSD.adoc generieren lassen</a>
+<ul class="sectlevel3">
+<li><a href="#_erwartete_struktur_der_fsd_adoc">3.3.1. Erwartete Struktur der fsd.adoc</a></li>
+</ul>
+</li>
+<li><a href="#_schritt_4_agents_adoc_generieren_lassen">3.4. Schritt 4: AGENTS.adoc generieren lassen</a>
+<ul class="sectlevel3">
+<li><a href="#_erwartete_struktur_der_agents_adoc">3.4.1. Erwartete Struktur der agents.adoc</a></li>
+</ul>
+</li>
 <li><a href="#_schritt_5_claude_md_als_einstiegspunkt_erstellen">3.5. Schritt 5: CLAUDE.md als Einstiegspunkt erstellen</a></li>
-<li><a href="#_schritt_6_implementierung_starten">3.6. Schritt 6: Implementierung starten</a></li>
+<li><a href="#_schritt_6_implementierung_starten">3.6. Schritt 6: Implementierung starten</a>
+<ul class="sectlevel3">
+<li><a href="#_beispiel_prompts_für_die_implementierung">3.6.1. Beispiel-Prompts für die Implementierung</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li><a href="#_best_practices">4. Best Practices</a>
 <ul class="sectlevel2">
 <li><a href="#_modellauswahl">4.1. Modellauswahl</a></li>
 <li><a href="#_sprache_beim_prompten">4.2. Sprache beim Prompten</a></li>
-<li><a href="#_plan_mode">4.3. Plan Mode</a></li>
+<li><a href="#_plan_mode">4.3. Plan Mode</a>
+<ul class="sectlevel3">
+<li><a href="#_aktivierung">4.3.1. Aktivierung</a></li>
+<li><a href="#_vorteile">4.3.2. Vorteile</a></li>
+<li><a href="#_zusammenspiel_mit_unserem_workflow">4.3.3. Zusammenspiel mit unserem Workflow</a></li>
+</ul>
+</li>
 <li><a href="#_kontext_management">4.4. Kontext-Management</a></li>
 <li><a href="#_thinking_modi">4.5. Thinking-Modi</a></li>
 <li><a href="#_subagents_für_spezialisierte_aufgaben">4.6. Subagents für spezialisierte Aufgaben</a></li>
-<li><a href="#_chat_protokollierung_mit_chats_adoc">4.7. Chat-Protokollierung mit chats.adoc</a></li>
+<li><a href="#_chat_protokollierung_mit_chats_adoc">4.7. Chat-Protokollierung mit chats.adoc</a>
+<ul class="sectlevel3">
+<li><a href="#_workflow">4.7.1. Workflow</a></li>
+<li><a href="#_wichtig_selbsterklärende_prompts">4.7.2. Wichtig: Selbsterklärende Prompts</a></li>
+<li><a href="#_vorlage_chats_adoc">4.7.3. Vorlage: chats.adoc</a></li>
+</ul>
+</li>
 <li><a href="#_dateien_trennen_statt_verschmelzen">4.8. Dateien trennen statt verschmelzen</a></li>
 </ul>
 </li>
@@ -2697,7 +2812,7 @@ Claudes Antworten werden <strong>nicht</strong> protokolliert – sie können be
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-18 15:25:47 UTC
+Last updated 2026-12-19 20:26:18 UTC
 </div>
 </div>
 </body>

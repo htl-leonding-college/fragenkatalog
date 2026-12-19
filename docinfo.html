@@ -27,6 +27,11 @@
         color: #fff;
     }
 
+    .matura {
+        background-color: #6f42c1;
+        color: #fff;
+    }
+
     /*.buttons button {*/
     /*    margin: 0.5em;*/
     /*    padding: 0.3em 0.8em;*/
@@ -53,21 +58,77 @@
         opacity: 0.8;
     }
 
+    .buttons button[aria-pressed="true"] {
+        background-color: #24292e;
+        color: #fff;
+    }
+
+    .filtered-out {
+        display: none;
+    }
+
 </style>
 <script>
-    function filterByLevel(level) {
-        //console.log('Filtering by level:', level);
-        const sections = document.querySelectorAll('.sect2, .sect3, .sect4');
+    // Aufbau der Seite: .sect1 = Gruppe, .sect2 = Thema, .sect3 = Frage.
+    // Eine Frage erkennt man am Kennzeichen in ihrer Überschrift (h4).
+    document.addEventListener('DOMContentLoaded', () => {
+        const buttons = [...document.querySelectorAll('.buttons button')];
+        if (buttons.length === 0) return;
+        const filter = {level: '', matura: false};
 
-        sections.forEach(section => {
-            const badge = section.querySelector('.foundation, .advanced');
-            if (level === '') {
-                section.style.display = 'block';
-            } else if (badge && badge.classList.contains(level)) {
-                section.style.display = 'block';
+        const show = (section, visible) => {
+            section.classList.toggle('filtered-out', !visible);
+            const heading = section.querySelector('h2, h3, h4');
+            const entry = heading && document.querySelector(`#toc a[href="#${CSS.escape(heading.id)}"]`);
+            if (entry) entry.parentElement.classList.toggle('filtered-out', !visible);
+        };
+
+        const matches = question => {
+            const heading = question.querySelector('h4');
+            return (filter.level === '' || heading.querySelector('.badge.' + filter.level) !== null)
+                && (!filter.matura || heading.querySelector('.badge.matura') !== null);
+        };
+
+        const apply = () => {
+            const active = filter.level !== '' || filter.matura;
+            document.querySelectorAll('.sect2').forEach(topic => {
+                const questions = topic.querySelectorAll('.sect3');
+                // Themen, die nur aus Links bestehen, können trotzdem zur Matura gehören.
+                let visible = !active || (questions.length === 0 && filter.level === ''
+                    && topic.querySelector('.badge.matura') !== null);
+                questions.forEach(question => {
+                    const match = matches(question);
+                    show(question, match);
+                    visible = visible || match;
+                });
+                show(topic, visible);
+            });
+            buttons.forEach(button => {
+                const pressed = 'matura' in button.dataset
+                    ? filter.matura
+                    : button.dataset.level === filter.level;
+                button.setAttribute('aria-pressed', String(pressed));
+            });
+        };
+
+        buttons.forEach(button => button.addEventListener('click', () => {
+            if ('matura' in button.dataset) {
+                filter.matura = !filter.matura;
             } else {
-                section.style.display = 'none';
+                filter.level = button.dataset.level;
+            }
+            apply();
+        }));
+
+        // Ein Link auf eine ausgeblendete Frage hebt den Filter auf.
+        window.addEventListener('hashchange', () => {
+            const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (target && target.closest('.filtered-out')) {
+                filter.level = '';
+                filter.matura = false;
+                apply();
+                target.scrollIntoView();
             }
         });
-    }
+    });
 </script>

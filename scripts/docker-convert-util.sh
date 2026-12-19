@@ -58,7 +58,7 @@ convertFilesToHTML() {
       -a docinfo=shared \
       -a imagesdir=images \
       -a toc=left \
-      -a toclevels=2 \
+      -a toclevels=2@ \
       -a sectanchors=true \
       -a sectnums=true \
       -a favicon=themes/favicon.png \
