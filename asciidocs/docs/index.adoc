@@ -57,6 +57,10 @@ Die Fragen sind danach geordnet, wann man die Antwort zum ersten Mal braucht.
   https://htl-leonding-college.github.io/curriculum-syp3/questions/index.html[Curriculum des 3. Jahrgangs^].
   Sie sind auf Englisch.
 
+NOTE: Das HTL-Quiz in SYP stellt genau die Fragen aus diesem Katalog und aus dem Curriculum, auf
+Englisch und nur zu Themen, die im Unterricht schon behandelt wurden. Wer diese Fragen beantworten kann,
+kann das Quiz bestehen.
+
 [#voraussetzungen]
 == Voraussetzungen
 
@@ -427,18 +431,13 @@ echo $env:MY_ENV_VAR  #<.>
 [#jahrgang-3]
 == Wissen im 3. Jahrgang
 
-Fragen zu Projektmanagement, Vorgehensmodellen und Spec-Driven Development gibt es nur
-im https://htl-leonding-college.github.io/curriculum-syp3/questions/index.html[Curriculum^]
-(Englisch).
-
 [#_git]
 === Git
 
 Weitere Fragen mit Antworten im Curriculum (Englisch): https://htl-leonding-college.github.io/curriculum-syp3/modules/git-basics/questions.html[Repository, Commit, History^] · 
 https://htl-leonding-college.github.io/curriculum-syp3/modules/git-branching/questions.html[Branching und Merging^] · 
 https://htl-leonding-college.github.io/curriculum-syp3/modules/git-pull-requests/questions.html[Pull Requests und Review^] · 
-https://htl-leonding-college.github.io/curriculum-syp3/modules/git-conflicts-remotes/questions.html[Konflikte und Remotes^] · 
-https://htl-leonding-college.github.io/curriculum-syp3/modules/gh-actions-pages/questions.html[GitHub Actions und Pages^]
+https://htl-leonding-college.github.io/curriculum-syp3/modules/git-conflicts-remotes/questions.html[Konflikte und Remotes^]
 
 [#_git_architektur_und_kommandos_foundation]
 ==== git Architektur und Kommandos [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
@@ -845,6 +844,317 @@ https://youtu.be/8lGpZkjnkt4?si=YiNkn7HuJjY6L-Rz[GitHub Pull Request in 100 Seco
 [%collapsible]
 ====
 - GitHub Pages ist ein Dienst von GitHub, mit dem man statische Webseiten direkt aus einem Repository kostenlos veröffentlichen und hosten kann.
+====
+
+[#git-staging-area]
+==== Staging Area [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
+
+* Erklären Sie den Begriff _Staging Area_ im Zusammenhang mit `git commit`.
+
+.Lösung
+[%collapsible]
+====
+Die Staging Area enthält die Änderungen, die in den nächsten Commit kommen. Mit `git add` wählt man sie aus. So kann man zB zwei von fünf geänderten Dateien als eine zusammengehörige Änderung committen.
+====
+
+[#git-snapshot]
+==== Snapshot [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
+
+* Erklären Sie den Begriff _Snapshot_ im Zusammenhang mit einem git-Commit.
+
+.Lösung
+[%collapsible]
+====
+Ein Commit ist ein Snapshot (Momentaufnahme): Er hält den *vollständigen Zustand* aller versionierten Dateien zu diesem Zeitpunkt fest, nicht nur die Unterschiede. Deshalb kann man später zu diesem Zustand zurückkehren.
+====
+
+[#git-remote-repository]
+==== Remote Repository [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
+
+* Erklären Sie den Begriff _Remote Repository_ im Zusammenhang mit der Arbeit im Team.
+
+.Lösung
+[%collapsible]
+====
+Eine Kopie des Repositories auf einem Server (zB GitHub), meist `origin` genannt. Dort trifft sich das Team: Commits werden mit `push`, `fetch` und `pull` ausgetauscht. Auch das Remote Repository enthält die vollständige History.
+====
+
+[#git-datei-loeschen]
+==== Eine Datei löschen und committen [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
+
+* Sie löschen eine Datei mit `rm notes.txt` und führen sofort `git commit -m "docs: remove notes"` aus. Warum ist die Datei im neuen Stand des Repositories noch vorhanden (oder warum schlägt der Commit fehl)? Was hat gefehlt?
+
+.Lösung
+[%collapsible]
+====
+`rm` ändert nur den Working Tree. Das Löschen ist eine Änderung, die man wie jede andere vor dem Commit in die Staging Area aufnehmen muss:
+
+* `git add notes.txt` nimmt das Löschen in die Staging Area auf,
+* oder man verwendet von Anfang an `git rm notes.txt`; das löscht die Datei und nimmt das Löschen gleich auf.
+====
+
+[#git-ein-grosser-commit]
+==== Ein einziger großer Commit [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
+
+* Warum ist ein einziger riesiger Commit am Ende des Abends ein Problem? Nennen Sie zwei Gründe.
+
+.Lösung
+[%collapsible]
+====
+Zum Beispiel:
+
+* Die History sagt nichts über die einzelnen Änderungen aus.
+* Ein Fehler lässt sich nicht auf eine kleine Änderung zurückführen.
+* Es gibt keinen passenden Typ und keine passende Commit Message, weil der Commit `feat`, `fix` und `chore` zugleich ist.
+* Er ist schwer zu prüfen und schwer zurückzunehmen.
+====
+
+[#git-erzeugtes-html]
+==== Erzeugtes HTML committen? [.badge.advanced]#Advanced# [.badge.matura]#Matura 28#
+
+* Ihr Projektteam möchte die erzeugten HTML-Seiten gemeinsam mit den AsciiDoc-Dateien committen, „damit sie alle sofort lesen können“. Nennen Sie zwei Gründe dagegen und schlagen Sie eine bessere Lösung vor.
+
+.Lösung
+[%collapsible]
+====
+Erzeugte Dateien committet man nicht:
+
+* Es gibt dann *zwei Wahrheiten*, die auseinanderlaufen: Das HTML veraltet.
+* Jeder Build erzeugt riesige Diffs, die niemand liest.
+
+Besser: nur die Quelle committen, den Ausgabeordner in `.gitignore` eintragen und das HTML lokal oder in einer Pipeline erzeugen.
+====
+
+[#git-head]
+==== HEAD [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
+
+* Erklären Sie den Begriff _HEAD_ im Zusammenhang mit git-Branches.
+
+.Lösung
+[%collapsible]
+====
+`HEAD` ist der Zeiger auf das, woran man gerade arbeitet. Normalerweise zeigt er auf einen Branch und dieser auf einen Commit; ein neuer Commit schiebt daher diesen Branch weiter. Zeigt `HEAD` direkt auf einen Commit, spricht man von einem _detached HEAD_.
+====
+
+[#git-fast-forward]
+==== Fast-Forward [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
+
+* Erklären Sie den Begriff _Fast-Forward_ im Zusammenhang mit `git merge`.
+
+.Lösung
+[%collapsible]
+====
+Ein Fast-Forward-Merge ist möglich, wenn sich der Zielbranch nicht bewegt hat, seit der andere Branch begonnen wurde: git schiebt nur den Zeiger des Zielbranches auf den neuesten Commit vor. Es entsteht kein Merge-Commit.
+====
+
+[#git-unerreichbarer-commit]
+==== Unerreichbarer Commit [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
+
+* Erklären Sie den Begriff _unreachable commit_ im Zusammenhang mit einem _detached HEAD_ oder einem gelöschten Branch.
+
+.Lösung
+[%collapsible]
+====
+Ein Commit, der im Repository (`.git`) noch vorhanden ist, auf den aber kein Branch, kein Tag und kein `HEAD` zeigt, weder direkt noch über spätere Commits. In `git log` scheint er nicht mehr auf. Mit `git reflog` findet man ihn noch; nach einiger Zeit entfernt ihn die Garbage Collection.
+====
+
+[#git-wechseln-mit-aenderungen]
+==== Branch wechseln mit offenen Änderungen [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
+
+* Sie haben Änderungen im Working Tree, die noch nicht committet sind, und führen `git switch main` aus. Was kann passieren, und was sollten Sie vor dem Wechsel tun?
+
+.Lösung
+[%collapsible]
+====
+Der Wechsel bringt den Working Tree auf den Stand des anderen Branches:
+
+* Würden dabei offene Änderungen überschrieben, *verweigert* git den Wechsel.
+* Sonst werden die Änderungen auf den anderen Branch *mitgenommen*, was meist nicht beabsichtigt ist.
+
+Vor dem Wechsel die Änderungen committen oder mit `git stash` beiseitelegen.
+====
+
+[#git-merge-richtung]
+==== In welche Richtung wird gemergt? [.badge.advanced]#Advanced# [.badge.matura]#Matura 28#
+
+* Jemand aus Ihrem Team ist auf dem Branch `feature/login`, führt `git merge main` aus und wundert sich, dass `main` das Login noch immer nicht enthält. Erklären Sie, was passiert ist, und schreiben Sie die Befehle auf, die das Feature nach `main` bringen. Welche Art von Merge ist der letzte Merge, und warum?
+
+.Lösung
+[%collapsible]
+====
+`git merge main` hat `main` *in* `feature/login` gemergt. Einen Merge führt man immer auf dem Branch aus, der die Änderungen bekommen soll; `main` selbst hat sich nicht geändert. Richtig:
+
+[source,shell]
+----
+git switch main
+git merge feature/login
+----
+
+Weil `feature/login` bereits alles aus `main` enthält, ist dieser Merge ein *Fast-Forward*, solange sich `main` inzwischen nicht bewegt hat.
+====
+
+[#git-kurzlebige-branches]
+==== Kurzlebige Branches [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
+
+* Warum sollen Branches in einem Teamprojekt nur wenige Tage und nicht mehrere Wochen leben?
+
+.Lösung
+[%collapsible]
+====
+Je länger ein Branch lebt, desto weiter entfernen sich `main` und der Branch voneinander. Konflikte sammeln sich unbemerkt an und kommen beim Mergen alle auf einmal, meist kurz vor einem Termin. Ein kurzlebiger Branch hat kaum Konflikte und ist leichter zu prüfen.
+====
+
+[#git-upstream]
+==== Upstream [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
+
+* Erklären Sie den Begriff _upstream_ im Zusammenhang mit einem geforkten Repository.
+
+.Lösung
+[%collapsible]
+====
+Der Name des Remotes, das auf das *Original-Repository* zeigt, von dem der Fork stammt. Man liest nur davon (`git fetch upstream`), um neue Änderungen zu holen.
+====
+
+[#git-approval]
+==== Approval [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
+
+* Erklären Sie den Begriff _Approval_ im Zusammenhang mit einem Pull Request.
+
+.Lösung
+[%collapsible]
+====
+Die prüfende Person bestätigt, dass die Änderung gemergt werden darf. Damit sagt sie auch, dass sie die Änderung gelesen und verstanden hat. Niemand soll also freigeben, ohne gelesen zu haben.
+====
+
+[#git-fork-aktualisieren]
+==== Einen Fork aktualisieren [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
+
+* Sie haben vor drei Wochen ein Repository geforkt. Warum ist Ihr Fork veraltet, und wie bringen Sie seinen Branch `main` auf den aktuellen Stand?
+
+.Lösung
+[%collapsible]
+====
+Ein Fork aktualisiert sich nicht von selbst. Man holt die Änderungen des Originals:
+
+[source,shell]
+----
+git fetch upstream
+git switch main
+git merge upstream/main
+git push
+----
+
+Alternativ `gh repo sync` oder die Schaltfläche _Sync fork_ auf GitHub.
+====
+
+[#git-fork-nicht-auf-main]
+==== Nicht auf `main` des Forks arbeiten [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
+
+* Warum sollen Sie nicht direkt auf dem Branch `main` Ihres eigenen Forks arbeiten?
+
+.Lösung
+[%collapsible]
+====
+Der Pull Request würde dann jeden Commit enthalten, den man dort je gemacht hat, und der Fork lässt sich nicht mehr sauber mit dem Original abgleichen. Für jede Änderung verwendet man einen eigenen Branch.
+====
+
+[#git-kein-force-push-im-review]
+==== Kein Force-Push während des Reviews [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
+
+* Zu Ihrem Pull Request gibt es einen Review-Kommentar. Warum sollen Sie zusätzliche Commits pushen und nicht einen umgeschriebenen Branch mit _force push_?
+
+.Lösung
+[%collapsible]
+====
+Nach einem Force-Push ist nicht mehr zu sehen, was sich seit dem Kommentar geändert hat. Mit zusätzlichen Commits bleiben die Änderungen seit dem Review sichtbar.
+====
+
+[#entwicklungsumgebung]
+=== Entwicklungsumgebung und Automatisierung
+
+Weitere Fragen mit Antworten im Curriculum (Englisch): https://htl-leonding-college.github.io/curriculum-syp3/modules/learning-environment-setup/questions.html[Arbeitsumgebung einrichten^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/gh-actions-pages/questions.html[GitHub Actions und Pages^]
+
+[#gleiche-umgebung]
+==== Dieselbe Umgebung für alle [.badge.foundation]#Foundation#
+
+* Nennen Sie zwei Vorteile für eine Klasse, wenn alle mit derselben Umgebung arbeiten.
+
+.Lösung
+[%collapsible]
+====
+Zum Beispiel:
+
+* Anleitungen funktionieren bei allen.
+* Fehler sind leichter zu finden.
+* „Bei mir funktioniert es“ gibt es nicht mehr.
+* Die Ergebnisse sind gleich.
+====
+
+[#ci-trigger]
+==== Trigger [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Trigger_ im Zusammenhang mit einem GitHub-Actions-Workflow.
+
+.Lösung
+[%collapsible]
+====
+Das Ereignis, das den Workflow startet, zB ein Push auf `main` oder ein Pull Request. Es wird unter `on:` festgelegt.
+====
+
+[#ci-runner]
+==== Runner [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Runner_ im Zusammenhang mit GitHub Actions.
+
+.Lösung
+[%collapsible]
+====
+Der Rechner, auf dem der Workflow läuft, zB `ubuntu-latest`. Er ist eine frische, neutrale Umgebung und sieht nur, was committet ist.
+====
+
+[#ci-artefakt]
+==== Artefakt [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Artefakt_ im Zusammenhang mit einer Build-Pipeline.
+
+.Lösung
+[%collapsible]
+====
+Das Ergebnis, das der Build erzeugt und weitergibt, zB die erzeugte Website. Das Deployment veröffentlicht dieses Artefakt.
+====
+
+[#ci-schritt-entfernen]
+==== Den fehlschlagenden Schritt entfernen? [.badge.foundation]#Foundation#
+
+* Um einen roten Build loszuwerden, entfernt jemand aus Ihrem Team den fehlschlagenden Schritt aus dem Workflow. Warum ist das keine gute Idee?
+
+.Lösung
+[%collapsible]
+====
+Die Pipeline meldet das Problem dann gar nicht mehr, und das ist schlimmer, als einen Fehler zu melden. Der Fehler ist noch da; beheben muss man seine Ursache.
+====
+
+[#ci-auch-bei-pull-requests]
+==== Workflow auch bei Pull Requests [.badge.foundation]#Foundation#
+
+* Warum soll der Workflow auch bei Pull Requests laufen und nicht nur auf `main`?
+
+.Lösung
+[%collapsible]
+====
+Sonst kann man eine Änderung nicht prüfen, bevor sie gemergt wird. Fehler fallen dann erst auf, wenn sie schon in `main` sind.
+====
+
+[#ci-kein-passwort]
+==== Kein Passwort im Workflow [.badge.foundation]#Foundation#
+
+* Warum dürfen Sie nie ein Passwort direkt in eine Workflow-Datei schreiben?
+
+.Lösung
+[%collapsible]
+====
+Die Workflow-Datei ist Teil des Repositories: Wer das Repository lesen kann, kann auch das Passwort lesen, und es bleibt in der History.
 ====
 
 [#_docker_und_docker_compose]
@@ -1419,6 +1729,108 @@ services:
 * `docker compose down` stoppt die Container und *löscht die Container* zusammen mit den zugehörigen Netzwerken. Benannte Volumes und damit die Daten bleiben erhalten; erst `docker compose down -v` löscht auch sie.
 ====
 
+[#docker-layer]
+==== Layer [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Layer_ im Zusammenhang mit Docker-Images und Containern.
+
+.Lösung
+[%collapsible]
+====
+Ein Image besteht aus übereinanderliegenden Schichten (Layers), die nur gelesen werden können; jeder Build-Schritt fügt eine hinzu. Ein Container legt eine dünne beschreibbare Schicht darüber. Änderungen im Container landen nur dort und gehen verloren, wenn der Container gelöscht wird. Die Schichten des Images ändern sich nie.
+====
+
+[#docker-immutable]
+==== Immutable [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _immutable_ im Zusammenhang mit Docker-Images. Warum ist diese Eigenschaft nützlich?
+
+.Lösung
+[%collapsible]
+====
+Ein Image ändert sich nach dem Bauen nicht mehr; Änderungen in einem laufenden Container fließen nicht ins Image zurück. Das ist nützlich, weil jeder Container aus demselben Image mit genau demselben Zustand startet: reproduzierbar, auf jedem Rechner und auch später.
+====
+
+[#docker-port-publishing]
+==== Port Publishing [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Port Publishing_ im Zusammenhang mit `docker run`.
+
+.Lösung
+[%collapsible]
+====
+Port Publishing (`-p host:container`) leitet einen Port des eigenen Rechners an einen Port im Container weiter. Damit ist der Dienst von außerhalb des Containers erreichbar: `-p 8080:80` macht Port 80 des Containers unter `localhost:8080` erreichbar. Container im selben Docker-Netzwerk brauchen das nicht, um einander zu erreichen.
+====
+
+[#docker-version-festlegen]
+==== Version des Images festlegen [.badge.foundation]#Foundation#
+
+* Warum legt man in diesem Unterricht immer die Version eines Images fest, zB `nginx:1.27`, und schreibt nicht `nginx` oder `nginx:latest`?
+
+.Lösung
+[%collapsible]
+====
+`nginx` bedeutet `nginx:latest`, und das ist, was zuletzt veröffentlicht wurde: ein bewegliches Ziel. Nächste Woche kann derselbe Befehl ein anderes Programm starten, und Builds sind nicht reproduzierbar. Mit einem festen Tag bekommt man auf jedem Rechner und auch später dasselbe Image.
+====
+
+[#docker-container-endet-sofort]
+==== Der Container beendet sich sofort [.badge.foundation]#Foundation#
+
+* Jemand aus Ihrer Klasse führt `docker run alpine:3.24 sh` aus und sagt, der Container funktioniere nicht, weil er sich sofort beendet. Erklären Sie, was passiert ist, und verbessern Sie den Befehl.
+
+.Lösung
+[%collapsible]
+====
+Ohne `-i` (Eingabe offen halten) und `-t` (Terminal) bekommt die Shell keine Eingabe und endet sofort. Damit stoppt auch der Container. Richtig:
+
+[source,shell]
+----
+docker run --rm -it alpine:3.24 sh  #<.>
+----
+<.> `--rm` ist optional und löscht den Container danach
+====
+
+[#docker-container-netzwerk]
+==== Container erreichen einander über ihren Namen [.badge.advanced]#Advanced#
+
+* Ein Webserver-Container `web` (`nginx:1.27`, Port 80) muss einen Cache-Container `cache` (`redis:7-alpine`, Port 6379) über dessen Namen erreichen. Nur der Webserver soll vom Browser aus erreichbar sein, und zwar auf Port 8080 Ihres Rechners. Schreiben Sie die Docker-Befehle auf und erklären Sie, warum der Cache kein `-p` braucht.
+
+.Lösung
+[%collapsible]
+====
+[source,shell]
+----
+docker network create booking-net
+docker run -d --name cache --network booking-net redis:7-alpine
+docker run -d --name web --network booking-net -p 8080:80 nginx:1.27
+----
+
+* Container im selben Netzwerk erreichen einander direkt über ihre Ports. In einem selbst angelegten Netzwerk finden sie einander über den Containernamen; das Standardnetzwerk `bridge` löst keine Namen auf.
+* `-p` veröffentlicht einen Port nur auf dem eigenen Rechner. Das braucht man nur für das, was ein Mensch oder ein anderer Rechner erreichen muss.
+====
+
+[#docker-base-image]
+==== Base Image [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Base Image_ im Zusammenhang mit einem Dockerfile.
+
+.Lösung
+[%collapsible]
+====
+Das Image, auf dem das eigene Image aufbaut. Es steht in der Anweisung `FROM`, zB eine Java-Laufzeitumgebung.
+====
+
+[#docker-expose]
+==== `EXPOSE` macht keinen Port erreichbar [.badge.foundation]#Foundation#
+
+* Ihr Dockerfile enthält `EXPOSE 8080`, aber der Browser auf Ihrem Rechner erreicht die Anwendung nicht. Warum?
+
+.Lösung
+[%collapsible]
+====
+`EXPOSE` dokumentiert den Port nur. Veröffentlicht wird er erst mit `-p 8080:8080` bei `docker run`.
+====
+
 [#kubernetes-grundlagen]
 === Kubernetes: Grundlagen
 
@@ -1975,15 +2387,571 @@ In einer verschachtelten nummerierten Liste verwendet Asciidoctor auf der zweite
 
 ====
 
+[#asciidoctor-liste-als-text]
+==== Eine Liste erscheint als Text [.badge.foundation]#Foundation#
+
+* Ihre Liste steht direkt unter einem Absatz und erscheint im HTML als normaler Text mit Sternchen (`*`). Was ist der wahrscheinlichste Fehler?
+
+.Lösung
+[%collapsible]
+====
+Vor der Liste fehlt die Leerzeile. Ohne sie gehören die Zeilen der Liste noch zum Absatz darüber, und die Liste beginnt nicht.
+====
+
+[#asciidoctor-eingerueckter-absatz]
+==== Ein Absatz erscheint in Schreibmaschinenschrift [.badge.foundation]#Foundation#
+
+* Ein normaler Absatz Ihres Dokuments erscheint im HTML in Schreibmaschinenschrift (Monospace). Was ist passiert, und wie beheben Sie es?
+
+.Lösung
+[%collapsible]
+====
+Die Zeile ist versehentlich eingerückt. AsciiDoc liest eingerückten Text als _Literal Block_. Die Leerzeichen am Zeilenanfang entfernen.
+====
+
 [#_uml]
 === UML
 
-Die Fragen zu UML stehen mit Antworten im Curriculum (Englisch):
+Weitere Fragen mit Antworten im Curriculum (Englisch):
 
 * https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-overview/questions.html[Diagrammarten im Überblick^]
 * [[_class_diagrams]][[_object_diagrams]]https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-class-object/questions.html[Klassen- und Objektdiagramm^] [.badge.matura]#Matura 11#
 * [[_activity_diagrams]][[_state_diagrams]]https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-activity-state/questions.html[Aktivitäts- und Zustandsdiagramm^] [.badge.matura]#Matura 13, 17#
 * [[_deploymant_diagrams]]https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-architecture/questions.html[Komponenten- und Verteilungsdiagramm^] [.badge.matura]#Matura 15#
+
+[#uml-multiplizitaet]
+==== Multiplizität [.badge.foundation]#Foundation# [.badge.matura]#Matura 11#
+
+* Erklären Sie den Begriff _Multiplizität_ im Zusammenhang mit einer Assoziation im Klassendiagramm. Wo steht sie, und was bedeutet `0..1`?
+
+.Lösung
+[%collapsible]
+====
+Die Multiplizität gibt an, wie viele Objekte einer Klasse mit einem Objekt der anderen Klasse verbunden sein können. Sie steht am Ende der Assoziation und wird von der gegenüberliegenden Klasse aus gelesen. `0..1` bedeutet keines oder genau eines (optional).
+====
+
+[#uml-leserichtung]
+==== Leserichtung [.badge.foundation]#Foundation# [.badge.matura]#Matura 11#
+
+* Erklären Sie den Begriff _Leserichtung_ im Zusammenhang mit dem Namen einer Assoziation im Klassendiagramm.
+
+.Lösung
+[%collapsible]
+====
+Der Name einer Assoziation ist ein Ausdruck mit einem Verb. Eine kleine Pfeilspitze (`>` oder `<`) daneben zeigt, in welche Richtung man ihn liest: „Lab supervised by > Teacher“ liest man als „lab supervised by teacher“. Sie hilft nur beim Lesen und schränkt die Navigation nicht ein.
+====
+
+[#uml-zwischentabelle]
+==== Zwischentabelle [.badge.foundation]#Foundation# [.badge.matura]#Matura 11#
+
+* Erklären Sie den Begriff _Zwischentabelle_ (_junction table_) im Zusammenhang mit einer Assoziationsklasse in einem Domain Object Model.
+
+.Lösung
+[%collapsible]
+====
+Die Zwischentabelle ist jene Tabelle in der Datenbank, die eine n:m-Beziehung umsetzt: Sie enthält die Schlüssel beider Seiten und die Daten der Beziehung. Im Domain Object Model (DOM) entspricht ihr eine Assoziationsklasse, zB `Loan` zwischen `Pupil` und `Device` mit den Datumsangaben. Das DOM zeigt die Beziehung ohne Schlüssel.
+====
+
+[#uml-keine-fremdschluessel]
+==== IDs als Attribute [.badge.foundation]#Foundation# [.badge.matura]#Matura 11#
+
+* In einem Domain Object Model hat die Klasse `Loan` die Attribute `pupilId : Long` und `deviceId : Long`. Was ist daran falsch, und wie modelliert man es stattdessen?
+
+.Lösung
+[%collapsible]
+====
+Das sind Fremdschlüssel, also ein technisches Detail der Datenbank. Ein Domain Object Model enthält keine IDs und keine Fremdschlüssel. Die Verbindung zeigt man als Assoziationen zwischen `Loan` und `Pupil` sowie zwischen `Loan` und `Device`, oder mit `Loan` als Assoziationsklasse zwischen `Pupil` und `Device`.
+====
+
+[#uml-modellfehler-finden]
+==== Modellierungsfehler finden [.badge.advanced]#Advanced# [.badge.matura]#Matura 11#
+
+* Das folgende Domain Object Model enthält drei Modellierungsfehler. Benennen Sie jeden Fehler und schreiben Sie das verbesserte Modell in PlantUML auf.
++
+[source,plantuml]
+----
+class Lab {
+  name : String
+}
+class Device {
+  inventoryNo : String
+  returnDate : Date
+}
+class Pupil {
+  firstName : String
+  deviceId : Long
+}
+Lab *-- Device
+Pupil -- Device
+----
++
+Fakten: Geräte können in ein anderes Labor übersiedeln. Eine Schülerin oder ein Schüler leiht im Lauf der Zeit viele Geräte aus, und ein Gerät wird von vielen ausgeliehen; jede Ausleihe hat ein Beginn- und ein Rückgabedatum.
+
+.Lösung
+[%collapsible]
+====
+. `Lab *-- Device` ist eine Komposition, aber Geräte überleben das Labor, sie übersiedeln. Richtig ist eine Aggregation (`o--`) oder eine einfache Assoziation.
+. `returnDate` in `Device`: Daten der n:m-Beziehung gehören in eine Assoziationsklasse `Loan`.
+. `deviceId` in `Pupil` ist ein Fremdschlüssel. Er entfällt, die Assoziation ersetzt ihn.
+
+Außerdem fehlen die Multiplizitäten an den Assoziationen. Verbessert:
+
+[source,plantuml]
+----
+class Lab {
+  name : String
+}
+class Device {
+  inventoryNo : String
+}
+class Pupil {
+  firstName : String
+}
+class Loan {
+  from : Date
+  until : Date [0..1]
+}
+Lab "0..1" o-- "*" Device
+Pupil "*" -- "*" Device
+(Pupil, Device) .. Loan
+----
+
+[plantuml,uml-modellfehler-loesung,svg]
+----
+hide circle
+hide empty members
+class Lab {
+  name : String
+}
+class Device {
+  inventoryNo : String
+}
+class Pupil {
+  firstName : String
+}
+class Loan {
+  from : Date
+  until : Date [0..1]
+}
+Lab "0..1" o-- "*" Device
+Pupil "*" -- "*" Device
+(Pupil, Device) .. Loan
+----
+====
+
+[#uml-bibliothek]
+==== Domain Object Model: Bibliothek [.badge.advanced]#Advanced# [.badge.matura]#Matura 11#
+
+* Modellieren Sie den folgenden Sachverhalt als Domain Object Model in PlantUML:
++
+Eine Bibliothek bietet Bücher an (Titel, ISBN, Jahr). Zu jedem Buch besitzt sie ein oder mehrere Exemplare, jedes mit einer Inventarnummer und einem Zustand, der entweder _ok_, _beschädigt_ oder _verloren_ ist. Mitglieder (Name, Mitgliedsnummer) leihen Exemplare aus; zu jeder Ausleihe speichert die Bibliothek das Ausleihdatum und, sobald das Exemplar zurück ist, das Rückgabedatum. Wird ein Buch aus dem Katalog entfernt, werden auch seine Exemplare entfernt.
+
+.Lösung
+[%collapsible]
+====
+[source,plantuml]
+----
+class Book {
+  title : String
+  isbn : String
+  year : Integer
+}
+class Copy {
+  inventoryNo : String
+  condition : Condition
+}
+enum Condition {
+  OK
+  DAMAGED
+  LOST
+}
+class Member {
+  name : String
+  memberNo : String
+}
+class Loan {
+  loanDate : Date
+  returnDate : Date [0..1]
+}
+Book "1" *-- "1..*" Copy
+Member "*" -- "*" Copy
+(Member, Copy) .. Loan
+----
+
+[plantuml,uml-bibliothek-loesung,svg]
+----
+hide circle
+hide empty members
+class Book {
+  title : String
+  isbn : String
+  year : Integer
+}
+class Copy {
+  inventoryNo : String
+  condition : Condition
+}
+enum Condition {
+  OK
+  DAMAGED
+  LOST
+}
+class Member {
+  name : String
+  memberNo : String
+}
+class Loan {
+  loanDate : Date
+  returnDate : Date [0..1]
+}
+Book "1" *-- "1..*" Copy
+Member "*" -- "*" Copy
+(Member, Copy) .. Loan
+----
+
+* Klassen mit typisierten Attributen, ohne IDs, Fremdschlüssel und Operationen
+* Enumeration für den Zustand
+* Komposition zwischen `Book` und `Copy`, weil die Exemplare mit dem Buch entfernt werden
+* n:m-Beziehung zwischen `Member` und `Copy` mit der Assoziationsklasse `Loan`; das Rückgabedatum ist optional
+====
+
+[#projekte-planen]
+=== Projekte planen
+
+Weitere Fragen mit Antworten im Curriculum (Englisch): https://htl-leonding-college.github.io/curriculum-syp3/modules/governance-project-basics/questions.html[Grundlagen^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/governance-idea-generation/questions.html[Ideenfindung^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/governance-project-charter/questions.html[Projektauftrag^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/governance-stakeholders-goals/questions.html[Stakeholder und Ziele^]
+
+[#divergieren-konvergieren]
+==== Divergieren und Konvergieren [.badge.foundation]#Foundation#
+
+* Erklären Sie die Begriffe _Divergieren_ und _Konvergieren_ im Zusammenhang mit der Ideenfindung.
+
+.Lösung
+[%collapsible]
+====
+* *Divergieren*: möglichst viele Ideen sammeln, ohne sie zu beurteilen
+* *Konvergieren*: mit Kriterien die besten auswählen
+====
+
+[#brainstorming]
+==== Brainstorming [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Brainstorming_ im Zusammenhang mit Kreativitätstechniken und nennen Sie eine seiner Regeln.
+
+.Lösung
+[%collapsible]
+====
+Eine Gruppe spricht Ideen laut aus und baut sie durch Assoziation weiter aus. Regeln: keine Kritik, Menge vor Qualität, ungewöhnliche Ideen sind willkommen, auf Gesagtem aufbauen.
+====
+
+[#methode-635-ohne-lesen]
+==== 6-3-5 ohne Lesen [.badge.foundation]#Foundation#
+
+* In einer 6-3-5-Runde schreiben alle ihre eigenen drei Ideen auf, ohne das erhaltene Blatt zu lesen. Was geht dabei schief?
+
+.Lösung
+[%collapsible]
+====
+Der Schritt, auf den Ideen der anderen aufzubauen, fehlt. Sechs Personen schreiben dann jede für sich allein, und die Methode verliert ihren größten Vorteil.
+====
+
+[#projektumfang]
+==== Projektumfang (Scope) [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Projektumfang_ (_Scope_) im Zusammenhang mit einem Projekt.
+
+.Lösung
+[%collapsible]
+====
+Was im Projekt gebaut oder geliefert wird. In einem Schulprojekt ist der Umfang jene Rahmenbedingung, die man verkleinern kann, wenn die Zeit knapp wird.
+====
+
+[#ausgangssituation]
+==== Ausgangssituation [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Ausgangssituation_ im Zusammenhang mit einem Projektantrag.
+
+.Lösung
+[%collapsible]
+====
+Eine Beschreibung dessen, was es heute gibt und was daran unbefriedigend ist: wer das Problem hat und was es kostet. Sie nennt keine Lösung.
+====
+
+[#problem-das-niemand-hat]
+==== Ein Problem, das niemand hat [.badge.foundation]#Foundation#
+
+* Warum soll ein Projekt kein Problem lösen, das niemand hat? Wer soll von Ihrem Projekt einen Nutzen haben können?
+
+.Lösung
+[%collapsible]
+====
+Wenn es heute niemandem schlechter geht, braucht niemand das Ergebnis, und niemand kann beurteilen, ob es ein Erfolg war. Es muss eine konkrete Person oder Gruppe geben, die das Problem hat.
+====
+
+[#projekt-oder-nicht]
+==== Projekt oder kein Projekt? [.badge.advanced]#Advanced#
+
+* Entscheiden Sie für jeden Fall, ob es ein Projekt ist, und geben Sie den ausschlaggebenden Grund an:
+.. die Website der Schule zu einem neuen Anbieter übersiedeln
+.. wöchentliche Backups
+.. das 50-Jahr-Jubiläum der Schule organisieren
+.. einen Drucker reparieren
+
+.Lösung
+[%collapsible]
+====
+.. *Projekt*: einmalig, mit Termin und einem Ergebnis, das man abnehmen kann
+.. *kein Projekt*: wiederholt sich, kein Ende
+.. *Projekt*: einmalig, fixer Termin, muss organisiert werden
+.. *kein Projekt*: Routine, nicht komplex genug
+====
+
+[#machbarkeitsstudie]
+==== Machbarkeitsstudie [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Machbarkeitsstudie_ im Zusammenhang mit dem Start eines Projekts.
+
+.Lösung
+[%collapsible]
+====
+Der Teil der Vorstudie, der prüft, ob das Projekt durchführbar ist: technisch, wirtschaftlich, mit den vorhandenen Ressourcen und vertretbaren Risiken.
+====
+
+[#meilenstein]
+==== Meilenstein [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Meilenstein_ im Zusammenhang mit einem Projektauftrag.
+
+.Lösung
+[%collapsible]
+====
+Ein wichtiges Ergebnis mit einem Termin, das eine andere Person überprüfen kann.
+====
+
+[#arbeitspaket-verantwortung]
+==== Eine verantwortliche Person pro Arbeitspaket [.badge.foundation]#Foundation#
+
+* Warum hat jedes Arbeitspaket genau eine verantwortliche Person, auch wenn mehrere daran arbeiten?
+
+.Lösung
+[%collapsible]
+====
+Wenn alle verantwortlich sind, fühlt sich niemand verantwortlich. Steht ein Name dabei, ist klar, wer dafür sorgen muss, dass die Arbeit erledigt wird.
+====
+
+[#stakeholder-interessen]
+==== Stakeholder und ihre Interessen [.badge.foundation]#Foundation#
+
+* Warum ist eine Liste mit den Namen der Stakeholder ohne deren Interessen nicht nützlich?
+
+.Lösung
+[%collapsible]
+====
+Der Name sagt nicht, was die Person will und wie sie bei der Abnahme reagieren wird. Interessen sind verschieden und können einander widersprechen.
+====
+
+[#ueberpruefbares-ziel]
+==== Überprüfbares Ziel [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _überprüfbar_ im Zusammenhang mit Projektzielen.
+
+.Lösung
+[%collapsible]
+====
+Eine unbeteiligte Person kann feststellen, ob das Ziel erreicht wurde, ohne nachfragen zu müssen, was gemeint war.
+====
+
+[#komplementaere-ziele]
+==== Komplementäre Ziele [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _komplementäre Ziele_ im Zusammenhang mit einem Projektauftrag.
+
+.Lösung
+[%collapsible]
+====
+Zwei Ziele, die einander unterstützen: Erreicht man das eine, hilft das beim anderen. Ein sauberes Datenmodell hilft zB sowohl beim Export als auch beim Löschen von Daten.
+====
+
+[#anforderungen]
+=== Anforderungen und Spezifikationen
+
+Weitere Fragen mit Antworten im Curriculum (Englisch): https://htl-leonding-college.github.io/curriculum-syp3/modules/governance-requirements-elicitation/questions.html[Anforderungen erheben^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/sdd-why-specs/questions.html[Warum Spezifikationen?^]
+
+[#glossar]
+==== Glossar [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Glossar_ im Zusammenhang mit der Erhebung von Anforderungen.
+
+.Lösung
+[%collapsible]
+====
+Eine Liste der Fachbegriffe der Auftraggeber mit ihrer Bedeutung. Team und Auftraggeber verwenden dann dieselben Wörter für dieselben Dinge.
+====
+
+[#offene-frage]
+==== Offene Frage [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _offene Frage_ im Zusammenhang mit einem Interview und geben Sie ein Beispiel an.
+
+.Lösung
+[%collapsible]
+====
+Eine Frage, die man nicht mit Ja oder Nein beantworten kann, sodass die Person etwas erzählen muss. Beispiel: „Erzählen Sie mir, wie Sie das letzte Mal die Anwesenheit erfasst haben.“
+====
+
+[#fragebogen-als-erster-schritt]
+==== Fragebogen als erster Schritt? [.badge.foundation]#Foundation#
+
+* Warum ist ein Fragebogen meist ein schlechter erster Schritt, wenn man Anforderungen erhebt?
+
+.Lösung
+[%collapsible]
+====
+Man weiß noch nicht, welche Fragen wichtig sind, und stellt daher vielen Menschen die falschen. Nachfragen ist nicht möglich.
+====
+
+[#annahme-bestaetigen]
+==== Umgang mit Annahmen [.badge.foundation]#Foundation#
+
+* Ihr Team nimmt an, dass jedes Mitglied zu genau einer Trainingsgruppe gehört. Was machen Sie mit dieser Annahme, und warum?
+
+.Lösung
+[%collapsible]
+====
+Man schreibt sie mit ihrer Quelle auf und fragt die Auftraggeber. Eine aufgeschriebene Annahme ist in einem kurzen Gespräch berichtigt. Eine unausgesprochene fällt erst bei der Abnahme auf, wenn das Datenmodell schon darauf aufbaut.
+====
+
+[#szenario]
+==== Szenario [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Szenario_ im Zusammenhang mit einer Spezifikation.
+
+.Lösung
+[%collapsible]
+====
+Ein konkretes Beispiel zu einer Anforderung mit _WHEN_ (Situation) und _THEN_ (erwartetes Ergebnis), das man von außen beobachten kann.
+====
+
+[#spezifikation-vor-dem-code]
+==== Spezifikation vor dem Code [.badge.foundation]#Foundation#
+
+* Warum soll man eine Spezifikation vor dem Code schreiben und nicht danach?
+
+.Lösung
+[%collapsible]
+====
+Danach geschrieben, dokumentiert sie nur, was passiert ist. Davor geschrieben, entscheidet sie, was passieren soll, und der Agent oder das Team kann danach arbeiten.
+====
+
+[#vorgehensmodelle]
+=== Vorgehensmodelle
+
+Weitere Fragen mit Antworten im Curriculum (Englisch): https://htl-leonding-college.github.io/curriculum-syp3/modules/process-models-overview/questions.html[Überblick^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/process-waterfall/questions.html[Wasserfall und V-Modell^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/process-scrum/questions.html[Scrum^] · 
+https://htl-leonding-college.github.io/curriculum-syp3/modules/scrum-github-projects/questions.html[Scrum mit GitHub Projects^]
+
+[#vorgehensmodell]
+==== Vorgehensmodell [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Vorgehensmodell_ im Zusammenhang mit der Softwareentwicklung.
+
+.Lösung
+[%collapsible]
+====
+Es beschreibt, wie ein Team vom Ziel zum Ergebnis kommt: welche Schritte gemacht werden, in welcher Reihenfolge und wie oft. Beispiele: Wasserfall, Scrum.
+====
+
+[#agil-ohne-plan]
+==== Agil ohne Plan? [.badge.foundation]#Foundation#
+
+* „Agil bedeutet, ohne Plan zu arbeiten.“ Warum ist das falsch?
+
+.Lösung
+[%collapsible]
+====
+Agile Teams planen regelmäßig, in jedem Sprint; Scrum hat mehr Planungstermine als das Wasserfallmodell, nicht weniger. Der Plan entsteht in kleineren Schritten und wird angepasst.
+====
+
+[#wasserfall-zurueckgehen]
+==== Im Wasserfallmodell zurückgehen [.badge.foundation]#Foundation#
+
+* „Im Wasserfallmodell kann man nie zurückgehen.“ Stimmt das? Erklären Sie.
+
+.Lösung
+[%collapsible]
+====
+Nein. Zurückgehen ist erlaubt, aber immer nur um eine Phase, und es ist teuer.
+====
+
+[#abnahmetest]
+==== Abnahmetest [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Abnahmetest_ im Zusammenhang mit dem V-Modell.
+
+.Lösung
+[%collapsible]
+====
+Der letzte Test, gemeinsam mit den Auftraggebern. Er prüft, ob das System das Pflichtenheft und den tatsächlichen Bedarf der Auftraggeber erfüllt.
+====
+
+[#sprint]
+==== Sprint [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Sprint_ im Zusammenhang mit Scrum.
+
+.Lösung
+[%collapsible]
+====
+Ein Zeitraum fester Länge, in dem das Team ein Inkrement baut, also funktionierende Software.
+====
+
+[#product-backlog]
+==== Product Backlog [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Product Backlog_ im Zusammenhang mit Scrum.
+
+.Lösung
+[%collapsible]
+====
+Die geordnete Liste von allem, was im Produkt gebaut werden könnte, meist User Storys. Verantwortlich dafür ist der Product Owner.
+====
+
+[#akzeptanzkriterien-definition-of-done]
+==== Akzeptanzkriterien und Definition of Done [.badge.foundation]#Foundation#
+
+* Was ist der Unterschied zwischen Akzeptanzkriterien und der _Definition of Done_?
+
+.Lösung
+[%collapsible]
+====
+Akzeptanzkriterien gehören zu einer einzelnen User Story. Die _Definition of Done_ gilt für alle Storys.
+====
+
+[#sprintziel]
+==== Sprintziel [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Sprintziel_ im Zusammenhang mit der Sprintplanung.
+
+.Lösung
+[%collapsible]
+====
+Eine kurze Aussage darüber, was das Team im Sprint erreichen will. Sie hilft zu entscheiden, welche Issues in den Sprint gehören.
+====
+
+[#issue-nicht-von-hand-schliessen]
+==== Ein Issue nicht von Hand schließen [.badge.foundation]#Foundation#
+
+* Warum sollen Sie ein Issue nicht von Hand schließen, solange sein Pull Request noch offen ist?
+
+.Lösung
+[%collapsible]
+====
+Das Board zeigt dann _Done_, obwohl die Änderung noch nicht in `main` ist. Geschlossen wird das Issue durch das Mergen des Pull Requests.
+====
 
 [#_agentisches_programmieren]
 === Agentisches Programmieren
@@ -1996,6 +2964,39 @@ https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-tutorial-leocl
 https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-tutorial-ralph-loop/questions.html[Ralph Loop^] · 
 https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-tutorial-graph/questions.html[Graph^] · 
 https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-result-verification/questions.html[Ergebnisse prüfen^]
+
+[#ki-kontext]
+==== Kontext [.badge.foundation]#Foundation#
+
+* Erklären Sie den Begriff _Kontext_ im Zusammenhang mit der Arbeit mit einem KI-Agenten.
+
+.Lösung
+[%collapsible]
+====
+Alles, was der Agent für seine Antwort sieht: Anweisungen, Dateien, bisherige Nachrichten. Der Kontext ist begrenzt; wird er zu voll, werden die Antworten schlechter.
+====
+
+[#ki-zwei-agenten]
+==== Zwei Agenten im selben Verzeichnis [.badge.foundation]#Foundation#
+
+* Zwei KI-Agenten arbeiten gleichzeitig im selben Verzeichnis. Was kann schiefgehen, und wie vermeiden Sie es?
+
+.Lösung
+[%collapsible]
+====
+Sie überschreiben einander die Änderungen. Jeder Agent bekommt einen eigenen git-Worktree.
+====
+
+[#ki-schleife-abbruch]
+==== Schleife mit Prüfung und Abbruchbedingung [.badge.foundation]#Foundation#
+
+* Warum braucht eine Schleife, die einen KI-Agenten immer wieder aufruft, eine Prüfung und eine Abbruchbedingung?
+
+.Lösung
+[%collapsible]
+====
+Ohne Prüfung weiß niemand, ob das Ergebnis stimmt. Ohne Abbruchbedingung läuft die Schleife weiter und kostet Zeit und Geld.
+====
 
 [#jahrgang-4]
 == Wissen im 4. Jahrgang
