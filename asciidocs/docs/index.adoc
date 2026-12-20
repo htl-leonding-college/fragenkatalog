@@ -57,9 +57,9 @@ Die Fragen sind danach geordnet, wann man die Antwort zum ersten Mal braucht.
   https://htl-leonding-college.github.io/curriculum-syp3/questions/index.html[Curriculum des 3. Jahrgangs^].
   Sie sind auf Englisch.
 
-NOTE: Das HTL-Quiz in SYP stellt genau die Fragen aus diesem Katalog und aus dem Curriculum, auf
-Englisch und nur zu Themen, die im Unterricht schon behandelt wurden. Wer diese Fragen beantworten kann,
-kann das Quiz bestehen.
+NOTE: Das HTL-Quiz in SYP fragt den Stoff der Fragen aus diesem Katalog und aus dem Curriculum ab, auf
+Englisch und nur zu Themen, die im Unterricht schon behandelt wurden. Manche Fragen sind dort genauer
+oder mit einem Beispiel gestellt. Wer die Fragen hier und im Curriculum beantworten kann, kann das Quiz bestehen.
 
 [#voraussetzungen]
 == Voraussetzungen
