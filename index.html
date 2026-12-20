@@ -690,7 +690,7 @@ pre.rouge .gs {
 <div class="details">
 <span id="author" class="author">Thomas W. Stütz</span><br>
 <span id="revnumber">version 1.0.0,</span>
-<span id="revdate">2026-12-19</span>
+<span id="revdate">2026-12-20</span>
 <br><span id="revremark">Basiswissen für Programmieren und Projektentwicklung</span>
 </div>
 <div id="toc" class="toc2">
@@ -748,69 +748,162 @@ pre.rouge .gs {
 <li><a href="#_git_fork_foundation">3.1.20. git fork <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
 <li><a href="#_pull_request_foundation">3.1.21. Pull request <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
 <li><a href="#_gh_pages_foundation">3.1.22. gh-pages <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 29</span></a></li>
+<li><a href="#git-staging-area">3.1.23. Staging Area <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-snapshot">3.1.24. Snapshot <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-remote-repository">3.1.25. Remote Repository <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-datei-loeschen">3.1.26. Eine Datei löschen und committen <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-ein-grosser-commit">3.1.27. Ein einziger großer Commit <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-erzeugtes-html">3.1.28. Erzeugtes HTML committen? <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-head">3.1.29. HEAD <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-fast-forward">3.1.30. Fast-Forward <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-unerreichbarer-commit">3.1.31. Unerreichbarer Commit <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-wechseln-mit-aenderungen">3.1.32. Branch wechseln mit offenen Änderungen <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-merge-richtung">3.1.33. In welche Richtung wird gemergt? <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-kurzlebige-branches">3.1.34. Kurzlebige Branches <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-upstream">3.1.35. Upstream <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-approval">3.1.36. Approval <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-fork-aktualisieren">3.1.37. Einen Fork aktualisieren <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-fork-nicht-auf-main">3.1.38. Nicht auf <code>main</code> des Forks arbeiten <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-kein-force-push-im-review">3.1.39. Kein Force-Push während des Reviews <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
 </ul>
 </li>
-<li><a href="#_docker_und_docker_compose">3.2. Docker und Docker Compose</a>
+<li><a href="#entwicklungsumgebung">3.2. Entwicklungsumgebung und Automatisierung</a>
 <ul class="sectlevel3">
-<li><a href="#_auflisten_aller_container_foundation">3.2.1. Auflisten aller Container <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_auflisten_aller_images_foundation">3.2.2. Auflisten aller Images <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_container_starten_foundation">3.2.3. Container starten <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_container_stoppen_foundation">3.2.4. Container stoppen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_container_löschen_foundation">3.2.5. Container löschen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_volumes_löschen_foundation">3.2.6. Volumes löschen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_alle_docker_elemente_löschen_foundation">3.2.7. Alle Docker-Elemente löschen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_image_bauen_foundation">3.2.8. Image bauen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_copy_im_dockerfile_foundation">3.2.9. COPY im Dockerfile <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_image_nach_ghcr_io_pushen_foundation">3.2.10. Image nach ghcr.io pushen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_docker_exec_foundation">3.2.11. docker exec <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_starten_von_docker_compose_im_vordergrund_foundation">3.2.12. Starten von Docker Compose im Vordergrund <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_starten_von_docker_compose_im_hintergrund_foundation">3.2.13. Starten von Docker Compose im Hintergrund <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_stoppen_von_docker_compose_foundation">3.2.14. Stoppen von Docker Compose <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_beenden_von_docker_compose_foundation">3.2.15. Beenden von Docker Compose <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_anzeigen_der_logs_von_docker_compose_foundation">3.2.16. Anzeigen der Logs von Docker Compose <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_postgres_backup_eines_containers_foundation">3.2.17. postgres-Backup eines Containers <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_postgres_backup_in_container_wiederherstellen_foundation">3.2.18. postgres-Backup in Container wiederherstellen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_dockerignore_foundation">3.2.19. <code>.dockerignore</code> <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_umgebungsvariable_in_docker_compose_setzen_foundation">3.2.20. Umgebungsvariable in Docker-Compose setzen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_health_check_in_docker_compose_foundation">3.2.21. Health Check in Docker Compose <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_docker_compose_stop_vs_down_foundation">3.2.22. docker compose stop vs. down <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#gleiche-umgebung">3.2.1. Dieselbe Umgebung für alle <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#ci-trigger">3.2.2. Trigger <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#ci-runner">3.2.3. Runner <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#ci-artefakt">3.2.4. Artefakt <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#ci-schritt-entfernen">3.2.5. Den fehlschlagenden Schritt entfernen? <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#ci-auch-bei-pull-requests">3.2.6. Workflow auch bei Pull Requests <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#ci-kein-passwort">3.2.7. Kein Passwort im Workflow <span class="badge foundation">Foundation</span></a></li>
 </ul>
 </li>
-<li><a href="#kubernetes-grundlagen">3.3. Kubernetes: Grundlagen</a>
+<li><a href="#_docker_und_docker_compose">3.3. Docker und Docker Compose</a>
 <ul class="sectlevel3">
-<li><a href="#_imperativ_vs_deklarativ_advanced">3.3.1. Imperativ vs. deklarativ <span class="badge advanced">Advanced</span></a></li>
-<li><a href="#_was_versteht_man_unter_einem_kubernetes_manifest_advanced">3.3.2. Was versteht man unter einem "Kubernetes Manifest"? <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 15, 29</span></a></li>
+<li><a href="#_auflisten_aller_container_foundation">3.3.1. Auflisten aller Container <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_auflisten_aller_images_foundation">3.3.2. Auflisten aller Images <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_container_starten_foundation">3.3.3. Container starten <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_container_stoppen_foundation">3.3.4. Container stoppen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_container_löschen_foundation">3.3.5. Container löschen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_volumes_löschen_foundation">3.3.6. Volumes löschen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_alle_docker_elemente_löschen_foundation">3.3.7. Alle Docker-Elemente löschen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_image_bauen_foundation">3.3.8. Image bauen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_copy_im_dockerfile_foundation">3.3.9. COPY im Dockerfile <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_image_nach_ghcr_io_pushen_foundation">3.3.10. Image nach ghcr.io pushen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_docker_exec_foundation">3.3.11. docker exec <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_starten_von_docker_compose_im_vordergrund_foundation">3.3.12. Starten von Docker Compose im Vordergrund <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_starten_von_docker_compose_im_hintergrund_foundation">3.3.13. Starten von Docker Compose im Hintergrund <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_stoppen_von_docker_compose_foundation">3.3.14. Stoppen von Docker Compose <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_beenden_von_docker_compose_foundation">3.3.15. Beenden von Docker Compose <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_anzeigen_der_logs_von_docker_compose_foundation">3.3.16. Anzeigen der Logs von Docker Compose <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_postgres_backup_eines_containers_foundation">3.3.17. postgres-Backup eines Containers <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_postgres_backup_in_container_wiederherstellen_foundation">3.3.18. postgres-Backup in Container wiederherstellen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_dockerignore_foundation">3.3.19. <code>.dockerignore</code> <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_umgebungsvariable_in_docker_compose_setzen_foundation">3.3.20. Umgebungsvariable in Docker-Compose setzen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_health_check_in_docker_compose_foundation">3.3.21. Health Check in Docker Compose <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_docker_compose_stop_vs_down_foundation">3.3.22. docker compose stop vs. down <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#docker-layer">3.3.23. Layer <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#docker-immutable">3.3.24. Immutable <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#docker-port-publishing">3.3.25. Port Publishing <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#docker-version-festlegen">3.3.26. Version des Images festlegen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#docker-container-endet-sofort">3.3.27. Der Container beendet sich sofort <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#docker-container-netzwerk">3.3.28. Container erreichen einander über ihren Namen <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#docker-base-image">3.3.29. Base Image <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#docker-expose">3.3.30. <code>EXPOSE</code> macht keinen Port erreichbar <span class="badge foundation">Foundation</span></a></li>
 </ul>
 </li>
-<li><a href="#_shell_netzwerke">3.4. Netzwerk und Server</a>
+<li><a href="#kubernetes-grundlagen">3.4. Kubernetes: Grundlagen</a>
 <ul class="sectlevel3">
-<li><a href="#_was_ist_ein_domain_name_service_dns_foundation">3.4.1. Was ist das Domain Name System (DNS)? <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_kopieren_auf_einen_entfernten_server_foundation">3.4.2. Kopieren auf einen entfernten Server <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_port_forwarding_foundation">3.4.3. Port Forwarding <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_prozess_mit_port_foundation">3.4.4. Prozess mit Port <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_troubleshooting_netstat_nicht_gefunden_foundation">3.4.5. Troubleshooting: <code>netstat</code> nicht gefunden <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_imperativ_vs_deklarativ_advanced">3.4.1. Imperativ vs. deklarativ <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#_was_versteht_man_unter_einem_kubernetes_manifest_advanced">3.4.2. Was versteht man unter einem "Kubernetes Manifest"? <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 15, 29</span></a></li>
 </ul>
 </li>
-<li><a href="#_asciidoctor">3.5. Asciidoctor</a>
+<li><a href="#_shell_netzwerke">3.5. Netzwerk und Server</a>
 <ul class="sectlevel3">
-<li><a href="#_was_ist_asciidoctor_foundation">3.5.1. Was ist Asciidoctor? <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_präambel_preamble_foundation">3.5.2. Präambel / Preamble <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_admonitions_foundation">3.5.3. Admonitions <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_callouts_foundation">3.5.4. Callouts <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_callouts_und_kommentarzeichen_foundation">3.5.5. Callouts und Kommentarzeichen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_adoc_in_github_environment_foundation">3.5.6. adoc in github-Environment <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_nummerierung_vermeiden_foundation">3.5.7. Nummerierung vermeiden <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_nummerierung_der_überschriften_foundation">3.5.8. Nummerierung der Überschriften <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_links_in_neuen_tabs_öffnen_foundation">3.5.9. Links in neuen Tabs öffnen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_keyboard_macro_foundation">3.5.10. Keyboard-Macro <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_seitenumbrüche_in_pdf_dokumenten_foundation">3.5.11. Seitenumbrüche in pdf-Dokumenten <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_tabellen_foundation">3.5.12. Tabellen <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_aufzählung_in_kleinbuchstaben_badge_foundationfoundation">3.5.13. Aufzählung in Kleinbuchstaben <span class="badge foundation">Foundation</span></a></li>
-<li><a href="#_wie_erstellt_man_zusammenklappbaren_text_badge_foundationfoundation">3.5.14. Wie erstellt man zusammenklappbaren Text? <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_was_ist_ein_domain_name_service_dns_foundation">3.5.1. Was ist das Domain Name System (DNS)? <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_kopieren_auf_einen_entfernten_server_foundation">3.5.2. Kopieren auf einen entfernten Server <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_port_forwarding_foundation">3.5.3. Port Forwarding <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_prozess_mit_port_foundation">3.5.4. Prozess mit Port <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_troubleshooting_netstat_nicht_gefunden_foundation">3.5.5. Troubleshooting: <code>netstat</code> nicht gefunden <span class="badge foundation">Foundation</span></a></li>
 </ul>
 </li>
-<li><a href="#_uml">3.6. UML</a></li>
-<li><a href="#_agentisches_programmieren">3.7. Agentisches Programmieren</a></li>
+<li><a href="#_asciidoctor">3.6. Asciidoctor</a>
+<ul class="sectlevel3">
+<li><a href="#_was_ist_asciidoctor_foundation">3.6.1. Was ist Asciidoctor? <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_präambel_preamble_foundation">3.6.2. Präambel / Preamble <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_admonitions_foundation">3.6.3. Admonitions <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_callouts_foundation">3.6.4. Callouts <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_callouts_und_kommentarzeichen_foundation">3.6.5. Callouts und Kommentarzeichen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_adoc_in_github_environment_foundation">3.6.6. adoc in github-Environment <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_nummerierung_vermeiden_foundation">3.6.7. Nummerierung vermeiden <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_nummerierung_der_überschriften_foundation">3.6.8. Nummerierung der Überschriften <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_links_in_neuen_tabs_öffnen_foundation">3.6.9. Links in neuen Tabs öffnen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_keyboard_macro_foundation">3.6.10. Keyboard-Macro <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_seitenumbrüche_in_pdf_dokumenten_foundation">3.6.11. Seitenumbrüche in pdf-Dokumenten <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_tabellen_foundation">3.6.12. Tabellen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_aufzählung_in_kleinbuchstaben_badge_foundationfoundation">3.6.13. Aufzählung in Kleinbuchstaben <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#_wie_erstellt_man_zusammenklappbaren_text_badge_foundationfoundation">3.6.14. Wie erstellt man zusammenklappbaren Text? <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#asciidoctor-liste-als-text">3.6.15. Eine Liste erscheint als Text <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#asciidoctor-eingerueckter-absatz">3.6.16. Ein Absatz erscheint in Schreibmaschinenschrift <span class="badge foundation">Foundation</span></a></li>
+</ul>
+</li>
+<li><a href="#_uml">3.7. UML</a>
+<ul class="sectlevel3">
+<li><a href="#uml-multiplizitaet">3.7.1. Multiplizität <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></a></li>
+<li><a href="#uml-leserichtung">3.7.2. Leserichtung <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></a></li>
+<li><a href="#uml-zwischentabelle">3.7.3. Zwischentabelle <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></a></li>
+<li><a href="#uml-keine-fremdschluessel">3.7.4. IDs als Attribute <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></a></li>
+<li><a href="#uml-modellfehler-finden">3.7.5. Modellierungsfehler finden <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 11</span></a></li>
+<li><a href="#uml-bibliothek">3.7.6. Domain Object Model: Bibliothek <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 11</span></a></li>
+</ul>
+</li>
+<li><a href="#projekte-planen">3.8. Projekte planen</a>
+<ul class="sectlevel3">
+<li><a href="#divergieren-konvergieren">3.8.1. Divergieren und Konvergieren <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#brainstorming">3.8.2. Brainstorming <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#methode-635-ohne-lesen">3.8.3. 6-3-5 ohne Lesen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#projektumfang">3.8.4. Projektumfang (Scope) <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#ausgangssituation">3.8.5. Ausgangssituation <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#problem-das-niemand-hat">3.8.6. Ein Problem, das niemand hat <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#projekt-oder-nicht">3.8.7. Projekt oder kein Projekt? <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#machbarkeitsstudie">3.8.8. Machbarkeitsstudie <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#meilenstein">3.8.9. Meilenstein <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#arbeitspaket-verantwortung">3.8.10. Eine verantwortliche Person pro Arbeitspaket <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#stakeholder-interessen">3.8.11. Stakeholder und ihre Interessen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#ueberpruefbares-ziel">3.8.12. Überprüfbares Ziel <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#komplementaere-ziele">3.8.13. Komplementäre Ziele <span class="badge foundation">Foundation</span></a></li>
+</ul>
+</li>
+<li><a href="#anforderungen">3.9. Anforderungen und Spezifikationen</a>
+<ul class="sectlevel3">
+<li><a href="#glossar">3.9.1. Glossar <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#offene-frage">3.9.2. Offene Frage <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#fragebogen-als-erster-schritt">3.9.3. Fragebogen als erster Schritt? <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#annahme-bestaetigen">3.9.4. Umgang mit Annahmen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#szenario">3.9.5. Szenario <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#spezifikation-vor-dem-code">3.9.6. Spezifikation vor dem Code <span class="badge foundation">Foundation</span></a></li>
+</ul>
+</li>
+<li><a href="#vorgehensmodelle">3.10. Vorgehensmodelle</a>
+<ul class="sectlevel3">
+<li><a href="#vorgehensmodell">3.10.1. Vorgehensmodell <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#agil-ohne-plan">3.10.2. Agil ohne Plan? <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#wasserfall-zurueckgehen">3.10.3. Im Wasserfallmodell zurückgehen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#abnahmetest">3.10.4. Abnahmetest <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#sprint">3.10.5. Sprint <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#product-backlog">3.10.6. Product Backlog <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#akzeptanzkriterien-definition-of-done">3.10.7. Akzeptanzkriterien und Definition of Done <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#sprintziel">3.10.8. Sprintziel <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#issue-nicht-von-hand-schliessen">3.10.9. Ein Issue nicht von Hand schließen <span class="badge foundation">Foundation</span></a></li>
+</ul>
+</li>
+<li><a href="#_agentisches_programmieren">3.11. Agentisches Programmieren</a>
+<ul class="sectlevel3">
+<li><a href="#ki-kontext">3.11.1. Kontext <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#ki-zwei-agenten">3.11.2. Zwei Agenten im selben Verzeichnis <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#ki-schleife-abbruch">3.11.3. Schleife mit Prüfung und Abbruchbedingung <span class="badge foundation">Foundation</span></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li><a href="#jahrgang-4">4. Wissen im 4. Jahrgang</a>
@@ -920,6 +1013,20 @@ Frage innerhalb ihrer Gruppe ist.</p>
 Sie sind auf Englisch.</p>
 </li>
 </ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Das HTL-Quiz in SYP stellt genau die Fragen aus diesem Katalog und aus dem Curriculum, auf
+Englisch und nur zu Themen, die im Unterricht schon behandelt wurden. Wer diese Fragen beantworten kann,
+kann das Quiz bestehen.
+</td>
+</tr>
+</table>
 </div>
 </div>
 </div>
@@ -1619,19 +1726,13 @@ echo $env:MY_ENV_VAR  <i class="conum" data-value="2"></i><b>(2)</b></code></pre
 <div class="sect1">
 <h2 id="jahrgang-3"><a class="anchor" href="#jahrgang-3"></a>3. Wissen im 3. Jahrgang</h2>
 <div class="sectionbody">
-<div class="paragraph">
-<p>Fragen zu Projektmanagement, Vorgehensmodellen und Spec-Driven Development gibt es nur
-im <a href="https://htl-leonding-college.github.io/curriculum-syp3/questions/index.html" target="_blank" rel="noopener">Curriculum</a>
-(Englisch).</p>
-</div>
 <div class="sect2">
 <h3 id="_git"><a class="anchor" href="#_git"></a>3.1. Git</h3>
 <div class="paragraph">
 <p>Weitere Fragen mit Antworten im Curriculum (Englisch): <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/git-basics/questions.html" target="_blank" rel="noopener">Repository, Commit, History</a> ·
 <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/git-branching/questions.html" target="_blank" rel="noopener">Branching und Merging</a> ·
 <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/git-pull-requests/questions.html" target="_blank" rel="noopener">Pull Requests und Review</a> ·
-<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/git-conflicts-remotes/questions.html" target="_blank" rel="noopener">Konflikte und Remotes</a> ·
-<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/gh-actions-pages/questions.html" target="_blank" rel="noopener">GitHub Actions und Pages</a></p>
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/git-conflicts-remotes/questions.html" target="_blank" rel="noopener">Konflikte und Remotes</a></p>
 </div>
 <div class="sect3">
 <h4 id="_git_architektur_und_kommandos_foundation"><a class="anchor" href="#_git_architektur_und_kommandos_foundation"></a>3.1.1. git Architektur und Kommandos <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
@@ -2333,9 +2434,536 @@ ohne das Original zu verändern, zB um Änderungen auszuprobieren, Fehler zu beh
 </div>
 </details>
 </div>
+<div class="sect3">
+<h4 id="git-staging-area"><a class="anchor" href="#git-staging-area"></a>3.1.23. Staging Area <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Staging Area</em> im Zusammenhang mit <code>git commit</code>.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Die Staging Area enthält die Änderungen, die in den nächsten Commit kommen. Mit <code>git add</code> wählt man sie aus. So kann man zB zwei von fünf geänderten Dateien als eine zusammengehörige Änderung committen.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-snapshot"><a class="anchor" href="#git-snapshot"></a>3.1.24. Snapshot <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Snapshot</em> im Zusammenhang mit einem git-Commit.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Ein Commit ist ein Snapshot (Momentaufnahme): Er hält den <strong>vollständigen Zustand</strong> aller versionierten Dateien zu diesem Zeitpunkt fest, nicht nur die Unterschiede. Deshalb kann man später zu diesem Zustand zurückkehren.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-remote-repository"><a class="anchor" href="#git-remote-repository"></a>3.1.25. Remote Repository <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Remote Repository</em> im Zusammenhang mit der Arbeit im Team.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Eine Kopie des Repositories auf einem Server (zB GitHub), meist <code>origin</code> genannt. Dort trifft sich das Team: Commits werden mit <code>push</code>, <code>fetch</code> und <code>pull</code> ausgetauscht. Auch das Remote Repository enthält die vollständige History.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-datei-loeschen"><a class="anchor" href="#git-datei-loeschen"></a>3.1.26. Eine Datei löschen und committen <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Sie löschen eine Datei mit <code>rm notes.txt</code> und führen sofort <code>git commit -m "docs: remove notes"</code> aus. Warum ist die Datei im neuen Stand des Repositories noch vorhanden (oder warum schlägt der Commit fehl)? Was hat gefehlt?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p><code>rm</code> ändert nur den Working Tree. Das Löschen ist eine Änderung, die man wie jede andere vor dem Commit in die Staging Area aufnehmen muss:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>git add notes.txt</code> nimmt das Löschen in die Staging Area auf,</p>
+</li>
+<li>
+<p>oder man verwendet von Anfang an <code>git rm notes.txt</code>; das löscht die Datei und nimmt das Löschen gleich auf.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-ein-grosser-commit"><a class="anchor" href="#git-ein-grosser-commit"></a>3.1.27. Ein einziger großer Commit <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Warum ist ein einziger riesiger Commit am Ende des Abends ein Problem? Nennen Sie zwei Gründe.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Zum Beispiel:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Die History sagt nichts über die einzelnen Änderungen aus.</p>
+</li>
+<li>
+<p>Ein Fehler lässt sich nicht auf eine kleine Änderung zurückführen.</p>
+</li>
+<li>
+<p>Es gibt keinen passenden Typ und keine passende Commit Message, weil der Commit <code>feat</code>, <code>fix</code> und <code>chore</code> zugleich ist.</p>
+</li>
+<li>
+<p>Er ist schwer zu prüfen und schwer zurückzunehmen.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-erzeugtes-html"><a class="anchor" href="#git-erzeugtes-html"></a>3.1.28. Erzeugtes HTML committen? <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Ihr Projektteam möchte die erzeugten HTML-Seiten gemeinsam mit den AsciiDoc-Dateien committen, „damit sie alle sofort lesen können“. Nennen Sie zwei Gründe dagegen und schlagen Sie eine bessere Lösung vor.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Erzeugte Dateien committet man nicht:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Es gibt dann <strong>zwei Wahrheiten</strong>, die auseinanderlaufen: Das HTML veraltet.</p>
+</li>
+<li>
+<p>Jeder Build erzeugt riesige Diffs, die niemand liest.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Besser: nur die Quelle committen, den Ausgabeordner in <code>.gitignore</code> eintragen und das HTML lokal oder in einer Pipeline erzeugen.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-head"><a class="anchor" href="#git-head"></a>3.1.29. HEAD <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>HEAD</em> im Zusammenhang mit git-Branches.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p><code>HEAD</code> ist der Zeiger auf das, woran man gerade arbeitet. Normalerweise zeigt er auf einen Branch und dieser auf einen Commit; ein neuer Commit schiebt daher diesen Branch weiter. Zeigt <code>HEAD</code> direkt auf einen Commit, spricht man von einem <em>detached HEAD</em>.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-fast-forward"><a class="anchor" href="#git-fast-forward"></a>3.1.30. Fast-Forward <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Fast-Forward</em> im Zusammenhang mit <code>git merge</code>.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Ein Fast-Forward-Merge ist möglich, wenn sich der Zielbranch nicht bewegt hat, seit der andere Branch begonnen wurde: git schiebt nur den Zeiger des Zielbranches auf den neuesten Commit vor. Es entsteht kein Merge-Commit.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-unerreichbarer-commit"><a class="anchor" href="#git-unerreichbarer-commit"></a>3.1.31. Unerreichbarer Commit <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>unreachable commit</em> im Zusammenhang mit einem <em>detached HEAD</em> oder einem gelöschten Branch.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Ein Commit, der im Repository (<code>.git</code>) noch vorhanden ist, auf den aber kein Branch, kein Tag und kein <code>HEAD</code> zeigt, weder direkt noch über spätere Commits. In <code>git log</code> scheint er nicht mehr auf. Mit <code>git reflog</code> findet man ihn noch; nach einiger Zeit entfernt ihn die Garbage Collection.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-wechseln-mit-aenderungen"><a class="anchor" href="#git-wechseln-mit-aenderungen"></a>3.1.32. Branch wechseln mit offenen Änderungen <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Sie haben Änderungen im Working Tree, die noch nicht committet sind, und führen <code>git switch main</code> aus. Was kann passieren, und was sollten Sie vor dem Wechsel tun?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Der Wechsel bringt den Working Tree auf den Stand des anderen Branches:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Würden dabei offene Änderungen überschrieben, <strong>verweigert</strong> git den Wechsel.</p>
+</li>
+<li>
+<p>Sonst werden die Änderungen auf den anderen Branch <strong>mitgenommen</strong>, was meist nicht beabsichtigt ist.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Vor dem Wechsel die Änderungen committen oder mit <code>git stash</code> beiseitelegen.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-merge-richtung"><a class="anchor" href="#git-merge-richtung"></a>3.1.33. In welche Richtung wird gemergt? <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Jemand aus Ihrem Team ist auf dem Branch <code>feature/login</code>, führt <code>git merge main</code> aus und wundert sich, dass <code>main</code> das Login noch immer nicht enthält. Erklären Sie, was passiert ist, und schreiben Sie die Befehle auf, die das Feature nach <code>main</code> bringen. Welche Art von Merge ist der letzte Merge, und warum?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p><code>git merge main</code> hat <code>main</code> <strong>in</strong> <code>feature/login</code> gemergt. Einen Merge führt man immer auf dem Branch aus, der die Änderungen bekommen soll; <code>main</code> selbst hat sich nicht geändert. Richtig:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell">git switch main
+git merge feature/login</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Weil <code>feature/login</code> bereits alles aus <code>main</code> enthält, ist dieser Merge ein <strong>Fast-Forward</strong>, solange sich <code>main</code> inzwischen nicht bewegt hat.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-kurzlebige-branches"><a class="anchor" href="#git-kurzlebige-branches"></a>3.1.34. Kurzlebige Branches <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Warum sollen Branches in einem Teamprojekt nur wenige Tage und nicht mehrere Wochen leben?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Je länger ein Branch lebt, desto weiter entfernen sich <code>main</code> und der Branch voneinander. Konflikte sammeln sich unbemerkt an und kommen beim Mergen alle auf einmal, meist kurz vor einem Termin. Ein kurzlebiger Branch hat kaum Konflikte und ist leichter zu prüfen.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-upstream"><a class="anchor" href="#git-upstream"></a>3.1.35. Upstream <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>upstream</em> im Zusammenhang mit einem geforkten Repository.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Der Name des Remotes, das auf das <strong>Original-Repository</strong> zeigt, von dem der Fork stammt. Man liest nur davon (<code>git fetch upstream</code>), um neue Änderungen zu holen.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-approval"><a class="anchor" href="#git-approval"></a>3.1.36. Approval <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Approval</em> im Zusammenhang mit einem Pull Request.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Die prüfende Person bestätigt, dass die Änderung gemergt werden darf. Damit sagt sie auch, dass sie die Änderung gelesen und verstanden hat. Niemand soll also freigeben, ohne gelesen zu haben.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-fork-aktualisieren"><a class="anchor" href="#git-fork-aktualisieren"></a>3.1.37. Einen Fork aktualisieren <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Sie haben vor drei Wochen ein Repository geforkt. Warum ist Ihr Fork veraltet, und wie bringen Sie seinen Branch <code>main</code> auf den aktuellen Stand?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Ein Fork aktualisiert sich nicht von selbst. Man holt die Änderungen des Originals:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell">git fetch upstream
+git switch main
+git merge upstream/main
+git push</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Alternativ <code>gh repo sync</code> oder die Schaltfläche <em>Sync fork</em> auf GitHub.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-fork-nicht-auf-main"><a class="anchor" href="#git-fork-nicht-auf-main"></a>3.1.38. Nicht auf <code>main</code> des Forks arbeiten <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Warum sollen Sie nicht direkt auf dem Branch <code>main</code> Ihres eigenen Forks arbeiten?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Der Pull Request würde dann jeden Commit enthalten, den man dort je gemacht hat, und der Fork lässt sich nicht mehr sauber mit dem Original abgleichen. Für jede Änderung verwendet man einen eigenen Branch.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-kein-force-push-im-review"><a class="anchor" href="#git-kein-force-push-im-review"></a>3.1.39. Kein Force-Push während des Reviews <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Zu Ihrem Pull Request gibt es einen Review-Kommentar. Warum sollen Sie zusätzliche Commits pushen und nicht einen umgeschriebenen Branch mit <em>force push</em>?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Nach einem Force-Push ist nicht mehr zu sehen, was sich seit dem Kommentar geändert hat. Mit zusätzlichen Commits bleiben die Änderungen seit dem Review sichtbar.</p>
+</div>
+</div>
+</details>
+</div>
 </div>
 <div class="sect2">
-<h3 id="_docker_und_docker_compose"><a class="anchor" href="#_docker_und_docker_compose"></a>3.2. Docker und Docker Compose</h3>
+<h3 id="entwicklungsumgebung"><a class="anchor" href="#entwicklungsumgebung"></a>3.2. Entwicklungsumgebung und Automatisierung</h3>
+<div class="paragraph">
+<p>Weitere Fragen mit Antworten im Curriculum (Englisch): <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/learning-environment-setup/questions.html" target="_blank" rel="noopener">Arbeitsumgebung einrichten</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/gh-actions-pages/questions.html" target="_blank" rel="noopener">GitHub Actions und Pages</a></p>
+</div>
+<div class="sect3">
+<h4 id="gleiche-umgebung"><a class="anchor" href="#gleiche-umgebung"></a>3.2.1. Dieselbe Umgebung für alle <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Nennen Sie zwei Vorteile für eine Klasse, wenn alle mit derselben Umgebung arbeiten.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Zum Beispiel:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Anleitungen funktionieren bei allen.</p>
+</li>
+<li>
+<p>Fehler sind leichter zu finden.</p>
+</li>
+<li>
+<p>„Bei mir funktioniert es“ gibt es nicht mehr.</p>
+</li>
+<li>
+<p>Die Ergebnisse sind gleich.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="ci-trigger"><a class="anchor" href="#ci-trigger"></a>3.2.2. Trigger <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Trigger</em> im Zusammenhang mit einem GitHub-Actions-Workflow.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Das Ereignis, das den Workflow startet, zB ein Push auf <code>main</code> oder ein Pull Request. Es wird unter <code>on:</code> festgelegt.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="ci-runner"><a class="anchor" href="#ci-runner"></a>3.2.3. Runner <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Runner</em> im Zusammenhang mit GitHub Actions.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Der Rechner, auf dem der Workflow läuft, zB <code>ubuntu-latest</code>. Er ist eine frische, neutrale Umgebung und sieht nur, was committet ist.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="ci-artefakt"><a class="anchor" href="#ci-artefakt"></a>3.2.4. Artefakt <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Artefakt</em> im Zusammenhang mit einer Build-Pipeline.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Das Ergebnis, das der Build erzeugt und weitergibt, zB die erzeugte Website. Das Deployment veröffentlicht dieses Artefakt.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="ci-schritt-entfernen"><a class="anchor" href="#ci-schritt-entfernen"></a>3.2.5. Den fehlschlagenden Schritt entfernen? <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Um einen roten Build loszuwerden, entfernt jemand aus Ihrem Team den fehlschlagenden Schritt aus dem Workflow. Warum ist das keine gute Idee?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Die Pipeline meldet das Problem dann gar nicht mehr, und das ist schlimmer, als einen Fehler zu melden. Der Fehler ist noch da; beheben muss man seine Ursache.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="ci-auch-bei-pull-requests"><a class="anchor" href="#ci-auch-bei-pull-requests"></a>3.2.6. Workflow auch bei Pull Requests <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Warum soll der Workflow auch bei Pull Requests laufen und nicht nur auf <code>main</code>?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Sonst kann man eine Änderung nicht prüfen, bevor sie gemergt wird. Fehler fallen dann erst auf, wenn sie schon in <code>main</code> sind.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="ci-kein-passwort"><a class="anchor" href="#ci-kein-passwort"></a>3.2.7. Kein Passwort im Workflow <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Warum dürfen Sie nie ein Passwort direkt in eine Workflow-Datei schreiben?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Die Workflow-Datei ist Teil des Repositories: Wer das Repository lesen kann, kann auch das Passwort lesen, und es bleibt in der History.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_docker_und_docker_compose"><a class="anchor" href="#_docker_und_docker_compose"></a>3.3. Docker und Docker Compose</h3>
 <div class="paragraph">
 <p>Weitere Fragen mit Antworten im Curriculum (Englisch): <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-basics/questions.html" target="_blank" rel="noopener">Container</a> ·
 <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-images/questions.html" target="_blank" rel="noopener">Images</a> ·
@@ -2346,7 +2974,7 @@ ohne das Original zu verändern, zB um Änderungen auszuprobieren, Fehler zu beh
 <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/compose-networks-dependencies/questions.html" target="_blank" rel="noopener">Netzwerke und Abhängigkeiten</a></p>
 </div>
 <div class="sect3">
-<h4 id="_auflisten_aller_container_foundation"><a class="anchor" href="#_auflisten_aller_container_foundation"></a>3.2.1. Auflisten aller Container <span class="badge foundation">Foundation</span></h4>
+<h4 id="_auflisten_aller_container_foundation"><a class="anchor" href="#_auflisten_aller_container_foundation"></a>3.3.1. Auflisten aller Container <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -2372,7 +3000,7 @@ docker ps <span class="nt">-a</span> <i class="conum" data-value="2"></i><b>(2)<
 </details>
 </div>
 <div class="sect3">
-<h4 id="_auflisten_aller_images_foundation"><a class="anchor" href="#_auflisten_aller_images_foundation"></a>3.2.2. Auflisten aller Images <span class="badge foundation">Foundation</span></h4>
+<h4 id="_auflisten_aller_images_foundation"><a class="anchor" href="#_auflisten_aller_images_foundation"></a>3.3.2. Auflisten aller Images <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -2394,7 +3022,7 @@ docker ps <span class="nt">-a</span> <i class="conum" data-value="2"></i><b>(2)<
 </details>
 </div>
 <div class="sect3">
-<h4 id="_container_starten_foundation"><a class="anchor" href="#_container_starten_foundation"></a>3.2.3. Container starten <span class="badge foundation">Foundation</span></h4>
+<h4 id="_container_starten_foundation"><a class="anchor" href="#_container_starten_foundation"></a>3.3.3. Container starten <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -2420,7 +3048,7 @@ docker start container-name-or-id <i class="conum" data-value="2"></i><b>(2)</b>
 </details>
 </div>
 <div class="sect3">
-<h4 id="_container_stoppen_foundation"><a class="anchor" href="#_container_stoppen_foundation"></a>3.2.4. Container stoppen <span class="badge foundation">Foundation</span></h4>
+<h4 id="_container_stoppen_foundation"><a class="anchor" href="#_container_stoppen_foundation"></a>3.3.4. Container stoppen <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -2445,7 +3073,7 @@ docker start container-name-or-id <i class="conum" data-value="2"></i><b>(2)</b>
 </details>
 </div>
 <div class="sect3">
-<h4 id="_container_löschen_foundation"><a class="anchor" href="#_container_löschen_foundation"></a>3.2.5. Container löschen <span class="badge foundation">Foundation</span></h4>
+<h4 id="_container_löschen_foundation"><a class="anchor" href="#_container_löschen_foundation"></a>3.3.5. Container löschen <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -2490,7 +3118,7 @@ Man kann nur gestoppte Container löschen. Falls er noch läuft, bekommt man ein
 </details>
 </div>
 <div class="sect3">
-<h4 id="_volumes_löschen_foundation"><a class="anchor" href="#_volumes_löschen_foundation"></a>3.2.6. Volumes löschen <span class="badge foundation">Foundation</span></h4>
+<h4 id="_volumes_löschen_foundation"><a class="anchor" href="#_volumes_löschen_foundation"></a>3.3.6. Volumes löschen <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -2521,7 +3149,7 @@ Man muss zuerst den Container, mit dem das Volume verbunden ist, stoppen und lö
 </details>
 </div>
 <div class="sect3">
-<h4 id="_alle_docker_elemente_löschen_foundation"><a class="anchor" href="#_alle_docker_elemente_löschen_foundation"></a>3.2.7. Alle Docker-Elemente löschen <span class="badge foundation">Foundation</span></h4>
+<h4 id="_alle_docker_elemente_löschen_foundation"><a class="anchor" href="#_alle_docker_elemente_löschen_foundation"></a>3.3.7. Alle Docker-Elemente löschen <span class="badge foundation">Foundation</span></h4>
 <div class="paragraph">
 <p>Löschen von Containern, Images, Networks  und Volumes.</p>
 </div>
@@ -2558,7 +3186,7 @@ docker builder prune <span class="nt">--all</span> <span class="nt">--force</spa
 </details>
 </div>
 <div class="sect3">
-<h4 id="_image_bauen_foundation"><a class="anchor" href="#_image_bauen_foundation"></a>3.2.8. Image bauen <span class="badge foundation">Foundation</span></h4>
+<h4 id="_image_bauen_foundation"><a class="anchor" href="#_image_bauen_foundation"></a>3.3.8. Image bauen <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -2722,7 +3350,7 @@ RUN npm <span class="nb">install <i class="conum" data-value="4"></i><b>(4)</b>
 </details>
 </div>
 <div class="sect3">
-<h4 id="_copy_im_dockerfile_foundation"><a class="anchor" href="#_copy_im_dockerfile_foundation"></a>3.2.9. COPY im Dockerfile <span class="badge foundation">Foundation</span></h4>
+<h4 id="_copy_im_dockerfile_foundation"><a class="anchor" href="#_copy_im_dockerfile_foundation"></a>3.3.9. COPY im Dockerfile <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2759,7 +3387,7 @@ RUN npm <span class="nb">install <i class="conum" data-value="4"></i><b>(4)</b>
 </details>
 </div>
 <div class="sect3">
-<h4 id="_image_nach_ghcr_io_pushen_foundation"><a class="anchor" href="#_image_nach_ghcr_io_pushen_foundation"></a>3.2.10. Image nach ghcr.io pushen <span class="badge foundation">Foundation</span></h4>
+<h4 id="_image_nach_ghcr_io_pushen_foundation"><a class="anchor" href="#_image_nach_ghcr_io_pushen_foundation"></a>3.3.10. Image nach ghcr.io pushen <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2796,7 +3424,7 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </details>
 </div>
 <div class="sect3">
-<h4 id="_docker_exec_foundation"><a class="anchor" href="#_docker_exec_foundation"></a>3.2.11. docker exec <span class="badge foundation">Foundation</span></h4>
+<h4 id="_docker_exec_foundation"><a class="anchor" href="#_docker_exec_foundation"></a>3.3.11. docker exec <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2816,7 +3444,7 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </details>
 </div>
 <div class="sect3">
-<h4 id="_starten_von_docker_compose_im_vordergrund_foundation"><a class="anchor" href="#_starten_von_docker_compose_im_vordergrund_foundation"></a>3.2.12. Starten von Docker Compose im Vordergrund <span class="badge foundation">Foundation</span></h4>
+<h4 id="_starten_von_docker_compose_im_vordergrund_foundation"><a class="anchor" href="#_starten_von_docker_compose_im_vordergrund_foundation"></a>3.3.12. Starten von Docker Compose im Vordergrund <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -2829,7 +3457,7 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </details>
 </div>
 <div class="sect3">
-<h4 id="_starten_von_docker_compose_im_hintergrund_foundation"><a class="anchor" href="#_starten_von_docker_compose_im_hintergrund_foundation"></a>3.2.13. Starten von Docker Compose im Hintergrund <span class="badge foundation">Foundation</span></h4>
+<h4 id="_starten_von_docker_compose_im_hintergrund_foundation"><a class="anchor" href="#_starten_von_docker_compose_im_hintergrund_foundation"></a>3.3.13. Starten von Docker Compose im Hintergrund <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -2845,7 +3473,7 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </details>
 </div>
 <div class="sect3">
-<h4 id="_stoppen_von_docker_compose_foundation"><a class="anchor" href="#_stoppen_von_docker_compose_foundation"></a>3.2.14. Stoppen von Docker Compose <span class="badge foundation">Foundation</span></h4>
+<h4 id="_stoppen_von_docker_compose_foundation"><a class="anchor" href="#_stoppen_von_docker_compose_foundation"></a>3.3.14. Stoppen von Docker Compose <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -2872,7 +3500,7 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </details>
 </div>
 <div class="sect3">
-<h4 id="_beenden_von_docker_compose_foundation"><a class="anchor" href="#_beenden_von_docker_compose_foundation"></a>3.2.15. Beenden von Docker Compose <span class="badge foundation">Foundation</span></h4>
+<h4 id="_beenden_von_docker_compose_foundation"><a class="anchor" href="#_beenden_von_docker_compose_foundation"></a>3.3.15. Beenden von Docker Compose <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -2885,7 +3513,7 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </details>
 </div>
 <div class="sect3">
-<h4 id="_anzeigen_der_logs_von_docker_compose_foundation"><a class="anchor" href="#_anzeigen_der_logs_von_docker_compose_foundation"></a>3.2.16. Anzeigen der Logs von Docker Compose <span class="badge foundation">Foundation</span></h4>
+<h4 id="_anzeigen_der_logs_von_docker_compose_foundation"><a class="anchor" href="#_anzeigen_der_logs_von_docker_compose_foundation"></a>3.3.16. Anzeigen der Logs von Docker Compose <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -2912,7 +3540,7 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </details>
 </div>
 <div class="sect3">
-<h4 id="_postgres_backup_eines_containers_foundation"><a class="anchor" href="#_postgres_backup_eines_containers_foundation"></a>3.2.17. postgres-Backup eines Containers <span class="badge foundation">Foundation</span></h4>
+<h4 id="_postgres_backup_eines_containers_foundation"><a class="anchor" href="#_postgres_backup_eines_containers_foundation"></a>3.3.17. postgres-Backup eines Containers <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3022,7 +3650,7 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </details>
 </div>
 <div class="sect3">
-<h4 id="_postgres_backup_in_container_wiederherstellen_foundation"><a class="anchor" href="#_postgres_backup_in_container_wiederherstellen_foundation"></a>3.2.18. postgres-Backup in Container wiederherstellen <span class="badge foundation">Foundation</span></h4>
+<h4 id="_postgres_backup_in_container_wiederherstellen_foundation"><a class="anchor" href="#_postgres_backup_in_container_wiederherstellen_foundation"></a>3.3.18. postgres-Backup in Container wiederherstellen <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3149,7 +3777,7 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </details>
 </div>
 <div class="sect3">
-<h4 id="_dockerignore_foundation"><a class="anchor" href="#_dockerignore_foundation"></a>3.2.19. <code>.dockerignore</code> <span class="badge foundation">Foundation</span></h4>
+<h4 id="_dockerignore_foundation"><a class="anchor" href="#_dockerignore_foundation"></a>3.3.19. <code>.dockerignore</code> <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3206,7 +3834,7 @@ docker push ghcr.io/htl-leonding-college/my-image:latest</pre>
 </details>
 </div>
 <div class="sect3">
-<h4 id="_umgebungsvariable_in_docker_compose_setzen_foundation"><a class="anchor" href="#_umgebungsvariable_in_docker_compose_setzen_foundation"></a>3.2.20. Umgebungsvariable in Docker-Compose setzen <span class="badge foundation">Foundation</span></h4>
+<h4 id="_umgebungsvariable_in_docker_compose_setzen_foundation"><a class="anchor" href="#_umgebungsvariable_in_docker_compose_setzen_foundation"></a>3.3.20. Umgebungsvariable in Docker-Compose setzen <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3262,7 +3890,7 @@ Die Datei <code>.env</code> gehört in <code>.gitignore</code>, damit keine Pass
 </details>
 </div>
 <div class="sect3">
-<h4 id="_health_check_in_docker_compose_foundation"><a class="anchor" href="#_health_check_in_docker_compose_foundation"></a>3.2.21. Health Check in Docker Compose <span class="badge foundation">Foundation</span></h4>
+<h4 id="_health_check_in_docker_compose_foundation"><a class="anchor" href="#_health_check_in_docker_compose_foundation"></a>3.3.21. Health Check in Docker Compose <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3313,7 +3941,7 @@ Die Datei <code>.env</code> gehört in <code>.gitignore</code>, damit keine Pass
 </details>
 </div>
 <div class="sect3">
-<h4 id="_docker_compose_stop_vs_down_foundation"><a class="anchor" href="#_docker_compose_stop_vs_down_foundation"></a>3.2.22. docker compose stop vs. down <span class="badge foundation">Foundation</span></h4>
+<h4 id="_docker_compose_stop_vs_down_foundation"><a class="anchor" href="#_docker_compose_stop_vs_down_foundation"></a>3.3.22. docker compose stop vs. down <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3337,16 +3965,187 @@ Die Datei <code>.env</code> gehört in <code>.gitignore</code>, damit keine Pass
 </div>
 </details>
 </div>
+<div class="sect3">
+<h4 id="docker-layer"><a class="anchor" href="#docker-layer"></a>3.3.23. Layer <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Layer</em> im Zusammenhang mit Docker-Images und Containern.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Ein Image besteht aus übereinanderliegenden Schichten (Layers), die nur gelesen werden können; jeder Build-Schritt fügt eine hinzu. Ein Container legt eine dünne beschreibbare Schicht darüber. Änderungen im Container landen nur dort und gehen verloren, wenn der Container gelöscht wird. Die Schichten des Images ändern sich nie.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="docker-immutable"><a class="anchor" href="#docker-immutable"></a>3.3.24. Immutable <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>immutable</em> im Zusammenhang mit Docker-Images. Warum ist diese Eigenschaft nützlich?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Ein Image ändert sich nach dem Bauen nicht mehr; Änderungen in einem laufenden Container fließen nicht ins Image zurück. Das ist nützlich, weil jeder Container aus demselben Image mit genau demselben Zustand startet: reproduzierbar, auf jedem Rechner und auch später.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="docker-port-publishing"><a class="anchor" href="#docker-port-publishing"></a>3.3.25. Port Publishing <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Port Publishing</em> im Zusammenhang mit <code>docker run</code>.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Port Publishing (<code>-p host:container</code>) leitet einen Port des eigenen Rechners an einen Port im Container weiter. Damit ist der Dienst von außerhalb des Containers erreichbar: <code>-p 8080:80</code> macht Port 80 des Containers unter <code>localhost:8080</code> erreichbar. Container im selben Docker-Netzwerk brauchen das nicht, um einander zu erreichen.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="docker-version-festlegen"><a class="anchor" href="#docker-version-festlegen"></a>3.3.26. Version des Images festlegen <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Warum legt man in diesem Unterricht immer die Version eines Images fest, zB <code>nginx:1.27</code>, und schreibt nicht <code>nginx</code> oder <code>nginx:latest</code>?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p><code>nginx</code> bedeutet <code>nginx:latest</code>, und das ist, was zuletzt veröffentlicht wurde: ein bewegliches Ziel. Nächste Woche kann derselbe Befehl ein anderes Programm starten, und Builds sind nicht reproduzierbar. Mit einem festen Tag bekommt man auf jedem Rechner und auch später dasselbe Image.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="docker-container-endet-sofort"><a class="anchor" href="#docker-container-endet-sofort"></a>3.3.27. Der Container beendet sich sofort <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Jemand aus Ihrer Klasse führt <code>docker run alpine:3.24 sh</code> aus und sagt, der Container funktioniere nicht, weil er sich sofort beendet. Erklären Sie, was passiert ist, und verbessern Sie den Befehl.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Ohne <code>-i</code> (Eingabe offen halten) und <code>-t</code> (Terminal) bekommt die Shell keine Eingabe und endet sofort. Damit stoppt auch der Container. Richtig:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell">docker run <span class="nt">--rm</span> <span class="nt">-it</span> alpine:3.24 sh  <i class="conum" data-value="1"></i><b>(1)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td><code>--rm</code> ist optional und löscht den Container danach</td>
+</tr>
+</table>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="docker-container-netzwerk"><a class="anchor" href="#docker-container-netzwerk"></a>3.3.28. Container erreichen einander über ihren Namen <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Ein Webserver-Container <code>web</code> (<code>nginx:1.27</code>, Port 80) muss einen Cache-Container <code>cache</code> (<code>redis:7-alpine</code>, Port 6379) über dessen Namen erreichen. Nur der Webserver soll vom Browser aus erreichbar sein, und zwar auf Port 8080 Ihres Rechners. Schreiben Sie die Docker-Befehle auf und erklären Sie, warum der Cache kein <code>-p</code> braucht.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="shell">docker network create booking-net
+docker run <span class="nt">-d</span> <span class="nt">--name</span> cache <span class="nt">--network</span> booking-net redis:7-alpine
+docker run <span class="nt">-d</span> <span class="nt">--name</span> web <span class="nt">--network</span> booking-net <span class="nt">-p</span> 8080:80 nginx:1.27</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Container im selben Netzwerk erreichen einander direkt über ihre Ports. In einem selbst angelegten Netzwerk finden sie einander über den Containernamen; das Standardnetzwerk <code>bridge</code> löst keine Namen auf.</p>
+</li>
+<li>
+<p><code>-p</code> veröffentlicht einen Port nur auf dem eigenen Rechner. Das braucht man nur für das, was ein Mensch oder ein anderer Rechner erreichen muss.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="docker-base-image"><a class="anchor" href="#docker-base-image"></a>3.3.29. Base Image <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Base Image</em> im Zusammenhang mit einem Dockerfile.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Das Image, auf dem das eigene Image aufbaut. Es steht in der Anweisung <code>FROM</code>, zB eine Java-Laufzeitumgebung.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="docker-expose"><a class="anchor" href="#docker-expose"></a>3.3.30. <code>EXPOSE</code> macht keinen Port erreichbar <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Ihr Dockerfile enthält <code>EXPOSE 8080</code>, aber der Browser auf Ihrem Rechner erreicht die Anwendung nicht. Warum?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p><code>EXPOSE</code> dokumentiert den Port nur. Veröffentlicht wird er erst mit <code>-p 8080:8080</code> bei <code>docker run</code>.</p>
+</div>
+</div>
+</details>
+</div>
 </div>
 <div class="sect2">
-<h3 id="kubernetes-grundlagen"><a class="anchor" href="#kubernetes-grundlagen"></a>3.3. Kubernetes: Grundlagen</h3>
+<h3 id="kubernetes-grundlagen"><a class="anchor" href="#kubernetes-grundlagen"></a>3.4. Kubernetes: Grundlagen</h3>
 <div class="paragraph">
 <p>Weitere Fragen mit Antworten im Curriculum (Englisch): <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/minikube-basics/questions.html" target="_blank" rel="noopener">Cluster und Pods</a> ·
 <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/minikube-deploy/questions.html" target="_blank" rel="noopener">Deployment</a> ·
 <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/minikube-services/questions.html" target="_blank" rel="noopener">Services</a></p>
 </div>
 <div class="sect3">
-<h4 id="_imperativ_vs_deklarativ_advanced"><a class="anchor" href="#_imperativ_vs_deklarativ_advanced"></a>3.3.1. Imperativ vs. deklarativ <span class="badge advanced">Advanced</span></h4>
+<h4 id="_imperativ_vs_deklarativ_advanced"><a class="anchor" href="#_imperativ_vs_deklarativ_advanced"></a>3.4.1. Imperativ vs. deklarativ <span class="badge advanced">Advanced</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3375,7 +4174,7 @@ Kubernetes sorgt dann dafür, dass der tatsächliche Zustand dem gewünschten Zu
 </details>
 </div>
 <div class="sect3">
-<h4 id="_was_versteht_man_unter_einem_kubernetes_manifest_advanced"><a class="anchor" href="#_was_versteht_man_unter_einem_kubernetes_manifest_advanced"></a>3.3.2. Was versteht man unter einem "Kubernetes Manifest"? <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 15, 29</span></h4>
+<h4 id="_was_versteht_man_unter_einem_kubernetes_manifest_advanced"><a class="anchor" href="#_was_versteht_man_unter_einem_kubernetes_manifest_advanced"></a>3.4.2. Was versteht man unter einem "Kubernetes Manifest"? <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 15, 29</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -3431,12 +4230,12 @@ Kubernetes sorgt dann dafür, dass der tatsächliche Zustand dem gewünschten Zu
 </div>
 </div>
 <div class="sect2">
-<h3 id="_shell_netzwerke"><a class="anchor" href="#_shell_netzwerke"></a>3.4. Netzwerk und Server</h3>
+<h3 id="_shell_netzwerke"><a class="anchor" href="#_shell_netzwerke"></a>3.5. Netzwerk und Server</h3>
 <div class="paragraph">
 <p>Weitere Fragen mit Antworten im Curriculum (Englisch): <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/ssh-keys-and-sessions/questions.html" target="_blank" rel="noopener">SSH-Schlüssel und Sitzungen</a></p>
 </div>
 <div class="sect3">
-<h4 id="_was_ist_ein_domain_name_service_dns_foundation"><a class="anchor" href="#_was_ist_ein_domain_name_service_dns_foundation"></a>3.4.1. Was ist das Domain Name System (DNS)? <span class="badge foundation">Foundation</span></h4>
+<h4 id="_was_ist_ein_domain_name_service_dns_foundation"><a class="anchor" href="#_was_ist_ein_domain_name_service_dns_foundation"></a>3.5.1. Was ist das Domain Name System (DNS)? <span class="badge foundation">Foundation</span></h4>
 <details>
 <summary class="title">Lösung</summary>
 <div class="content">
@@ -3455,7 +4254,7 @@ Kubernetes sorgt dann dafür, dass der tatsächliche Zustand dem gewünschten Zu
 </details>
 </div>
 <div class="sect3">
-<h4 id="_kopieren_auf_einen_entfernten_server_foundation"><a class="anchor" href="#_kopieren_auf_einen_entfernten_server_foundation"></a>3.4.2. Kopieren auf einen entfernten Server <span class="badge foundation">Foundation</span></h4>
+<h4 id="_kopieren_auf_einen_entfernten_server_foundation"><a class="anchor" href="#_kopieren_auf_einen_entfernten_server_foundation"></a>3.5.2. Kopieren auf einen entfernten Server <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3493,7 +4292,7 @@ scp <span class="nt">-r</span> &lt;directory&gt; &lt;user&gt;@&lt;remote-server&
 </details>
 </div>
 <div class="sect3">
-<h4 id="_port_forwarding_foundation"><a class="anchor" href="#_port_forwarding_foundation"></a>3.4.3. Port Forwarding <span class="badge foundation">Foundation</span></h4>
+<h4 id="_port_forwarding_foundation"><a class="anchor" href="#_port_forwarding_foundation"></a>3.5.3. Port Forwarding <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3560,7 +4359,7 @@ Port-Forwarding ist grundsätzlich eine sichere Methode, um auf Dienste zuzugrei
 </details>
 </div>
 <div class="sect3">
-<h4 id="_prozess_mit_port_foundation"><a class="anchor" href="#_prozess_mit_port_foundation"></a>3.4.4. Prozess mit Port <span class="badge foundation">Foundation</span></h4>
+<h4 id="_prozess_mit_port_foundation"><a class="anchor" href="#_prozess_mit_port_foundation"></a>3.5.4. Prozess mit Port <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3621,7 +4420,7 @@ Port-Forwarding ist grundsätzlich eine sichere Methode, um auf Dienste zuzugrei
 </details>
 </div>
 <div class="sect3">
-<h4 id="_troubleshooting_netstat_nicht_gefunden_foundation"><a class="anchor" href="#_troubleshooting_netstat_nicht_gefunden_foundation"></a>3.4.5. Troubleshooting: <code>netstat</code> nicht gefunden <span class="badge foundation">Foundation</span></h4>
+<h4 id="_troubleshooting_netstat_nicht_gefunden_foundation"><a class="anchor" href="#_troubleshooting_netstat_nicht_gefunden_foundation"></a>3.5.5. Troubleshooting: <code>netstat</code> nicht gefunden <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3642,12 +4441,12 @@ Port-Forwarding ist grundsätzlich eine sichere Methode, um auf Dienste zuzugrei
 </div>
 </div>
 <div class="sect2">
-<h3 id="_asciidoctor"><a class="anchor" href="#_asciidoctor"></a>3.5. Asciidoctor</h3>
+<h3 id="_asciidoctor"><a class="anchor" href="#_asciidoctor"></a>3.6. Asciidoctor</h3>
 <div class="paragraph">
 <p>Weitere Fragen mit Antworten im Curriculum (Englisch): <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/asciidoctor-basics/questions.html" target="_blank" rel="noopener">AsciiDoc</a></p>
 </div>
 <div class="sect3">
-<h4 id="_was_ist_asciidoctor_foundation"><a class="anchor" href="#_was_ist_asciidoctor_foundation"></a>3.5.1. Was ist Asciidoctor? <span class="badge foundation">Foundation</span></h4>
+<h4 id="_was_ist_asciidoctor_foundation"><a class="anchor" href="#_was_ist_asciidoctor_foundation"></a>3.6.1. Was ist Asciidoctor? <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3685,7 +4484,7 @@ Port-Forwarding ist grundsätzlich eine sichere Methode, um auf Dienste zuzugrei
 </details>
 </div>
 <div class="sect3">
-<h4 id="_präambel_preamble_foundation"><a class="anchor" href="#_präambel_preamble_foundation"></a>3.5.2. Präambel / Preamble <span class="badge foundation">Foundation</span></h4>
+<h4 id="_präambel_preamble_foundation"><a class="anchor" href="#_präambel_preamble_foundation"></a>3.6.2. Präambel / Preamble <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3729,7 +4528,7 @@ icon:home[link=http://edufs.edu.htl-leonding.ac.at/~t.stuetz/hugo/2021/01/lectur
 </details>
 </div>
 <div class="sect3">
-<h4 id="_admonitions_foundation"><a class="anchor" href="#_admonitions_foundation"></a>3.5.3. Admonitions <span class="badge foundation">Foundation</span></h4>
+<h4 id="_admonitions_foundation"><a class="anchor" href="#_admonitions_foundation"></a>3.6.3. Admonitions <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3790,7 +4589,7 @@ Damit die Icons angezeigt werden, muss man in der Präambel setzen:
 </details>
 </div>
 <div class="sect3">
-<h4 id="_callouts_foundation"><a class="anchor" href="#_callouts_foundation"></a>3.5.4. Callouts <span class="badge foundation">Foundation</span></h4>
+<h4 id="_callouts_foundation"><a class="anchor" href="#_callouts_foundation"></a>3.6.4. Callouts <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3864,7 +4663,7 @@ Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 </details>
 </div>
 <div class="sect3">
-<h4 id="_callouts_und_kommentarzeichen_foundation"><a class="anchor" href="#_callouts_und_kommentarzeichen_foundation"></a>3.5.5. Callouts und Kommentarzeichen <span class="badge foundation">Foundation</span></h4>
+<h4 id="_callouts_und_kommentarzeichen_foundation"><a class="anchor" href="#_callouts_und_kommentarzeichen_foundation"></a>3.6.5. Callouts und Kommentarzeichen <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3914,7 +4713,7 @@ Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 </details>
 </div>
 <div class="sect3">
-<h4 id="_adoc_in_github_environment_foundation"><a class="anchor" href="#_adoc_in_github_environment_foundation"></a>3.5.6. adoc in github-Environment <span class="badge foundation">Foundation</span></h4>
+<h4 id="_adoc_in_github_environment_foundation"><a class="anchor" href="#_adoc_in_github_environment_foundation"></a>3.6.6. adoc in github-Environment <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3940,7 +4739,7 @@ Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 </details>
 </div>
 <div class="sect3">
-<h4 id="_nummerierung_vermeiden_foundation"><a class="anchor" href="#_nummerierung_vermeiden_foundation"></a>3.5.7. Nummerierung vermeiden <span class="badge foundation">Foundation</span></h4>
+<h4 id="_nummerierung_vermeiden_foundation"><a class="anchor" href="#_nummerierung_vermeiden_foundation"></a>3.6.7. Nummerierung vermeiden <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3961,7 +4760,7 @@ Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 </details>
 </div>
 <div class="sect3">
-<h4 id="_nummerierung_der_überschriften_foundation"><a class="anchor" href="#_nummerierung_der_überschriften_foundation"></a>3.5.8. Nummerierung der Überschriften <span class="badge foundation">Foundation</span></h4>
+<h4 id="_nummerierung_der_überschriften_foundation"><a class="anchor" href="#_nummerierung_der_überschriften_foundation"></a>3.6.8. Nummerierung der Überschriften <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -3981,7 +4780,7 @@ Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 </details>
 </div>
 <div class="sect3">
-<h4 id="_links_in_neuen_tabs_öffnen_foundation"><a class="anchor" href="#_links_in_neuen_tabs_öffnen_foundation"></a>3.5.9. Links in neuen Tabs öffnen <span class="badge foundation">Foundation</span></h4>
+<h4 id="_links_in_neuen_tabs_öffnen_foundation"><a class="anchor" href="#_links_in_neuen_tabs_öffnen_foundation"></a>3.6.9. Links in neuen Tabs öffnen <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -4004,7 +4803,7 @@ Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 </details>
 </div>
 <div class="sect3">
-<h4 id="_keyboard_macro_foundation"><a class="anchor" href="#_keyboard_macro_foundation"></a>3.5.10. Keyboard-Macro <span class="badge foundation">Foundation</span></h4>
+<h4 id="_keyboard_macro_foundation"><a class="anchor" href="#_keyboard_macro_foundation"></a>3.6.10. Keyboard-Macro <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -4035,7 +4834,7 @@ Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 </details>
 </div>
 <div class="sect3">
-<h4 id="_seitenumbrüche_in_pdf_dokumenten_foundation"><a class="anchor" href="#_seitenumbrüche_in_pdf_dokumenten_foundation"></a>3.5.11. Seitenumbrüche in pdf-Dokumenten <span class="badge foundation">Foundation</span></h4>
+<h4 id="_seitenumbrüche_in_pdf_dokumenten_foundation"><a class="anchor" href="#_seitenumbrüche_in_pdf_dokumenten_foundation"></a>3.6.11. Seitenumbrüche in pdf-Dokumenten <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -4055,7 +4854,7 @@ Verwende die Kommentarzeichen der jeweiligen Programmiersprache.
 </details>
 </div>
 <div class="sect3">
-<h4 id="_tabellen_foundation"><a class="anchor" href="#_tabellen_foundation"></a>3.5.12. Tabellen <span class="badge foundation">Foundation</span></h4>
+<h4 id="_tabellen_foundation"><a class="anchor" href="#_tabellen_foundation"></a>3.6.12. Tabellen <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -4164,7 +4963,7 @@ Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nicht korrekt d
 </details>
 </div>
 <div class="sect3">
-<h4 id="_aufzählung_in_kleinbuchstaben_badge_foundationfoundation"><a class="anchor" href="#_aufzählung_in_kleinbuchstaben_badge_foundationfoundation"></a>3.5.13. Aufzählung in Kleinbuchstaben <span class="badge foundation">Foundation</span></h4>
+<h4 id="_aufzählung_in_kleinbuchstaben_badge_foundationfoundation"><a class="anchor" href="#_aufzählung_in_kleinbuchstaben_badge_foundationfoundation"></a>3.6.13. Aufzählung in Kleinbuchstaben <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -4200,7 +4999,7 @@ Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nicht korrekt d
 </details>
 </div>
 <div class="sect3">
-<h4 id="_wie_erstellt_man_zusammenklappbaren_text_badge_foundationfoundation"><a class="anchor" href="#_wie_erstellt_man_zusammenklappbaren_text_badge_foundationfoundation"></a>3.5.14. Wie erstellt man zusammenklappbaren Text? <span class="badge foundation">Foundation</span></h4>
+<h4 id="_wie_erstellt_man_zusammenklappbaren_text_badge_foundationfoundation"><a class="anchor" href="#_wie_erstellt_man_zusammenklappbaren_text_badge_foundationfoundation"></a>3.6.14. Wie erstellt man zusammenklappbaren Text? <span class="badge foundation">Foundation</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -4225,11 +5024,47 @@ Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nicht korrekt d
 </div>
 </details>
 </div>
+<div class="sect3">
+<h4 id="asciidoctor-liste-als-text"><a class="anchor" href="#asciidoctor-liste-als-text"></a>3.6.15. Eine Liste erscheint als Text <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Ihre Liste steht direkt unter einem Absatz und erscheint im HTML als normaler Text mit Sternchen (<code>*</code>). Was ist der wahrscheinlichste Fehler?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Vor der Liste fehlt die Leerzeile. Ohne sie gehören die Zeilen der Liste noch zum Absatz darüber, und die Liste beginnt nicht.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="asciidoctor-eingerueckter-absatz"><a class="anchor" href="#asciidoctor-eingerueckter-absatz"></a>3.6.16. Ein Absatz erscheint in Schreibmaschinenschrift <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Ein normaler Absatz Ihres Dokuments erscheint im HTML in Schreibmaschinenschrift (Monospace). Was ist passiert, und wie beheben Sie es?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Die Zeile ist versehentlich eingerückt. AsciiDoc liest eingerückten Text als <em>Literal Block</em>. Die Leerzeichen am Zeilenanfang entfernen.</p>
+</div>
+</div>
+</details>
+</div>
 </div>
 <div class="sect2">
-<h3 id="_uml"><a class="anchor" href="#_uml"></a>3.6. UML</h3>
+<h3 id="_uml"><a class="anchor" href="#_uml"></a>3.7. UML</h3>
 <div class="paragraph">
-<p>Die Fragen zu UML stehen mit Antworten im Curriculum (Englisch):</p>
+<p>Weitere Fragen mit Antworten im Curriculum (Englisch):</p>
 </div>
 <div class="ulist">
 <ul>
@@ -4247,9 +5082,790 @@ Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nicht korrekt d
 </li>
 </ul>
 </div>
+<div class="sect3">
+<h4 id="uml-multiplizitaet"><a class="anchor" href="#uml-multiplizitaet"></a>3.7.1. Multiplizität <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Multiplizität</em> im Zusammenhang mit einer Assoziation im Klassendiagramm. Wo steht sie, und was bedeutet <code>0..1</code>?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Die Multiplizität gibt an, wie viele Objekte einer Klasse mit einem Objekt der anderen Klasse verbunden sein können. Sie steht am Ende der Assoziation und wird von der gegenüberliegenden Klasse aus gelesen. <code>0..1</code> bedeutet keines oder genau eines (optional).</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="uml-leserichtung"><a class="anchor" href="#uml-leserichtung"></a>3.7.2. Leserichtung <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Leserichtung</em> im Zusammenhang mit dem Namen einer Assoziation im Klassendiagramm.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Der Name einer Assoziation ist ein Ausdruck mit einem Verb. Eine kleine Pfeilspitze (<code>&gt;</code> oder <code>&lt;</code>) daneben zeigt, in welche Richtung man ihn liest: „Lab supervised by &gt; Teacher“ liest man als „lab supervised by teacher“. Sie hilft nur beim Lesen und schränkt die Navigation nicht ein.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="uml-zwischentabelle"><a class="anchor" href="#uml-zwischentabelle"></a>3.7.3. Zwischentabelle <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Zwischentabelle</em> (<em>junction table</em>) im Zusammenhang mit einer Assoziationsklasse in einem Domain Object Model.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Die Zwischentabelle ist jene Tabelle in der Datenbank, die eine n:m-Beziehung umsetzt: Sie enthält die Schlüssel beider Seiten und die Daten der Beziehung. Im Domain Object Model (DOM) entspricht ihr eine Assoziationsklasse, zB <code>Loan</code> zwischen <code>Pupil</code> und <code>Device</code> mit den Datumsangaben. Das DOM zeigt die Beziehung ohne Schlüssel.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="uml-keine-fremdschluessel"><a class="anchor" href="#uml-keine-fremdschluessel"></a>3.7.4. IDs als Attribute <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>In einem Domain Object Model hat die Klasse <code>Loan</code> die Attribute <code>pupilId : Long</code> und <code>deviceId : Long</code>. Was ist daran falsch, und wie modelliert man es stattdessen?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Das sind Fremdschlüssel, also ein technisches Detail der Datenbank. Ein Domain Object Model enthält keine IDs und keine Fremdschlüssel. Die Verbindung zeigt man als Assoziationen zwischen <code>Loan</code> und <code>Pupil</code> sowie zwischen <code>Loan</code> und <code>Device</code>, oder mit <code>Loan</code> als Assoziationsklasse zwischen <code>Pupil</code> und <code>Device</code>.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="uml-modellfehler-finden"><a class="anchor" href="#uml-modellfehler-finden"></a>3.7.5. Modellierungsfehler finden <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 11</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Das folgende Domain Object Model enthält drei Modellierungsfehler. Benennen Sie jeden Fehler und schreiben Sie das verbesserte Modell in PlantUML auf.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="plantuml">class Lab {
+  name : String
+}
+class Device {
+  inventoryNo : String
+  returnDate : Date
+}
+class Pupil {
+  firstName : String
+  deviceId : Long
+}
+Lab *-- Device
+Pupil -- Device</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Fakten: Geräte können in ein anderes Labor übersiedeln. Eine Schülerin oder ein Schüler leiht im Lauf der Zeit viele Geräte aus, und ein Gerät wird von vielen ausgeliehen; jede Ausleihe hat ein Beginn- und ein Rückgabedatum.</p>
+</div>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><code>Lab *-- Device</code> ist eine Komposition, aber Geräte überleben das Labor, sie übersiedeln. Richtig ist eine Aggregation (<code>o--</code>) oder eine einfache Assoziation.</p>
+</li>
+<li>
+<p><code>returnDate</code> in <code>Device</code>: Daten der n:m-Beziehung gehören in eine Assoziationsklasse <code>Loan</code>.</p>
+</li>
+<li>
+<p><code>deviceId</code> in <code>Pupil</code> ist ein Fremdschlüssel. Er entfällt, die Assoziation ersetzt ihn.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Außerdem fehlen die Multiplizitäten an den Assoziationen. Verbessert:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="plantuml">class Lab {
+  name : String
+}
+class Device {
+  inventoryNo : String
+}
+class Pupil {
+  firstName : String
+}
+class Loan {
+  from : Date
+  until : Date [0..1]
+}
+Lab "0..1" o-- "*" Device
+Pupil "*" -- "*" Device
+(Pupil, Device) .. Loan</code></pre>
+</div>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/uml-modellfehler-loesung.svg" alt="uml modellfehler loesung" width="319" height="302">
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="uml-bibliothek"><a class="anchor" href="#uml-bibliothek"></a>3.7.6. Domain Object Model: Bibliothek <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 11</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Modellieren Sie den folgenden Sachverhalt als Domain Object Model in PlantUML:</p>
+<div class="paragraph">
+<p>Eine Bibliothek bietet Bücher an (Titel, ISBN, Jahr). Zu jedem Buch besitzt sie ein oder mehrere Exemplare, jedes mit einer Inventarnummer und einem Zustand, der entweder <em>ok</em>, <em>beschädigt</em> oder <em>verloren</em> ist. Mitglieder (Name, Mitgliedsnummer) leihen Exemplare aus; zu jeder Ausleihe speichert die Bibliothek das Ausleihdatum und, sobald das Exemplar zurück ist, das Rückgabedatum. Wird ein Buch aus dem Katalog entfernt, werden auch seine Exemplare entfernt.</p>
+</div>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="plantuml">class Book {
+  title : String
+  isbn : String
+  year : Integer
+}
+class Copy {
+  inventoryNo : String
+  condition : Condition
+}
+enum Condition {
+  OK
+  DAMAGED
+  LOST
+}
+class Member {
+  name : String
+  memberNo : String
+}
+class Loan {
+  loanDate : Date
+  returnDate : Date [0..1]
+}
+Book "1" *-- "1..*" Copy
+Member "*" -- "*" Copy
+(Member, Copy) .. Loan</code></pre>
+</div>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/uml-bibliothek-loesung.svg" alt="uml bibliothek loesung" width="365" height="367">
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Klassen mit typisierten Attributen, ohne IDs, Fremdschlüssel und Operationen</p>
+</li>
+<li>
+<p>Enumeration für den Zustand</p>
+</li>
+<li>
+<p>Komposition zwischen <code>Book</code> und <code>Copy</code>, weil die Exemplare mit dem Buch entfernt werden</p>
+</li>
+<li>
+<p>n:m-Beziehung zwischen <code>Member</code> und <code>Copy</code> mit der Assoziationsklasse <code>Loan</code>; das Rückgabedatum ist optional</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
 </div>
 <div class="sect2">
-<h3 id="_agentisches_programmieren"><a class="anchor" href="#_agentisches_programmieren"></a>3.7. Agentisches Programmieren</h3>
+<h3 id="projekte-planen"><a class="anchor" href="#projekte-planen"></a>3.8. Projekte planen</h3>
+<div class="paragraph">
+<p>Weitere Fragen mit Antworten im Curriculum (Englisch): <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/governance-project-basics/questions.html" target="_blank" rel="noopener">Grundlagen</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/governance-idea-generation/questions.html" target="_blank" rel="noopener">Ideenfindung</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/governance-project-charter/questions.html" target="_blank" rel="noopener">Projektauftrag</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/governance-stakeholders-goals/questions.html" target="_blank" rel="noopener">Stakeholder und Ziele</a></p>
+</div>
+<div class="sect3">
+<h4 id="divergieren-konvergieren"><a class="anchor" href="#divergieren-konvergieren"></a>3.8.1. Divergieren und Konvergieren <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie die Begriffe <em>Divergieren</em> und <em>Konvergieren</em> im Zusammenhang mit der Ideenfindung.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Divergieren</strong>: möglichst viele Ideen sammeln, ohne sie zu beurteilen</p>
+</li>
+<li>
+<p><strong>Konvergieren</strong>: mit Kriterien die besten auswählen</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="brainstorming"><a class="anchor" href="#brainstorming"></a>3.8.2. Brainstorming <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Brainstorming</em> im Zusammenhang mit Kreativitätstechniken und nennen Sie eine seiner Regeln.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Eine Gruppe spricht Ideen laut aus und baut sie durch Assoziation weiter aus. Regeln: keine Kritik, Menge vor Qualität, ungewöhnliche Ideen sind willkommen, auf Gesagtem aufbauen.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="methode-635-ohne-lesen"><a class="anchor" href="#methode-635-ohne-lesen"></a>3.8.3. 6-3-5 ohne Lesen <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>In einer 6-3-5-Runde schreiben alle ihre eigenen drei Ideen auf, ohne das erhaltene Blatt zu lesen. Was geht dabei schief?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Der Schritt, auf den Ideen der anderen aufzubauen, fehlt. Sechs Personen schreiben dann jede für sich allein, und die Methode verliert ihren größten Vorteil.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="projektumfang"><a class="anchor" href="#projektumfang"></a>3.8.4. Projektumfang (Scope) <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Projektumfang</em> (<em>Scope</em>) im Zusammenhang mit einem Projekt.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Was im Projekt gebaut oder geliefert wird. In einem Schulprojekt ist der Umfang jene Rahmenbedingung, die man verkleinern kann, wenn die Zeit knapp wird.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="ausgangssituation"><a class="anchor" href="#ausgangssituation"></a>3.8.5. Ausgangssituation <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Ausgangssituation</em> im Zusammenhang mit einem Projektantrag.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Eine Beschreibung dessen, was es heute gibt und was daran unbefriedigend ist: wer das Problem hat und was es kostet. Sie nennt keine Lösung.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="problem-das-niemand-hat"><a class="anchor" href="#problem-das-niemand-hat"></a>3.8.6. Ein Problem, das niemand hat <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Warum soll ein Projekt kein Problem lösen, das niemand hat? Wer soll von Ihrem Projekt einen Nutzen haben können?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Wenn es heute niemandem schlechter geht, braucht niemand das Ergebnis, und niemand kann beurteilen, ob es ein Erfolg war. Es muss eine konkrete Person oder Gruppe geben, die das Problem hat.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="projekt-oder-nicht"><a class="anchor" href="#projekt-oder-nicht"></a>3.8.7. Projekt oder kein Projekt? <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Entscheiden Sie für jeden Fall, ob es ein Projekt ist, und geben Sie den ausschlaggebenden Grund an:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>die Website der Schule zu einem neuen Anbieter übersiedeln</p>
+</li>
+<li>
+<p>wöchentliche Backups</p>
+</li>
+<li>
+<p>das 50-Jahr-Jubiläum der Schule organisieren</p>
+</li>
+<li>
+<p>einen Drucker reparieren</p>
+</li>
+</ol>
+</div>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p><strong>Projekt</strong>: einmalig, mit Termin und einem Ergebnis, das man abnehmen kann</p>
+</li>
+<li>
+<p><strong>kein Projekt</strong>: wiederholt sich, kein Ende</p>
+</li>
+<li>
+<p><strong>Projekt</strong>: einmalig, fixer Termin, muss organisiert werden</p>
+</li>
+<li>
+<p><strong>kein Projekt</strong>: Routine, nicht komplex genug</p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="machbarkeitsstudie"><a class="anchor" href="#machbarkeitsstudie"></a>3.8.8. Machbarkeitsstudie <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Machbarkeitsstudie</em> im Zusammenhang mit dem Start eines Projekts.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Der Teil der Vorstudie, der prüft, ob das Projekt durchführbar ist: technisch, wirtschaftlich, mit den vorhandenen Ressourcen und vertretbaren Risiken.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="meilenstein"><a class="anchor" href="#meilenstein"></a>3.8.9. Meilenstein <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Meilenstein</em> im Zusammenhang mit einem Projektauftrag.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Ein wichtiges Ergebnis mit einem Termin, das eine andere Person überprüfen kann.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="arbeitspaket-verantwortung"><a class="anchor" href="#arbeitspaket-verantwortung"></a>3.8.10. Eine verantwortliche Person pro Arbeitspaket <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Warum hat jedes Arbeitspaket genau eine verantwortliche Person, auch wenn mehrere daran arbeiten?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Wenn alle verantwortlich sind, fühlt sich niemand verantwortlich. Steht ein Name dabei, ist klar, wer dafür sorgen muss, dass die Arbeit erledigt wird.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="stakeholder-interessen"><a class="anchor" href="#stakeholder-interessen"></a>3.8.11. Stakeholder und ihre Interessen <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Warum ist eine Liste mit den Namen der Stakeholder ohne deren Interessen nicht nützlich?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Der Name sagt nicht, was die Person will und wie sie bei der Abnahme reagieren wird. Interessen sind verschieden und können einander widersprechen.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="ueberpruefbares-ziel"><a class="anchor" href="#ueberpruefbares-ziel"></a>3.8.12. Überprüfbares Ziel <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>überprüfbar</em> im Zusammenhang mit Projektzielen.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Eine unbeteiligte Person kann feststellen, ob das Ziel erreicht wurde, ohne nachfragen zu müssen, was gemeint war.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="komplementaere-ziele"><a class="anchor" href="#komplementaere-ziele"></a>3.8.13. Komplementäre Ziele <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>komplementäre Ziele</em> im Zusammenhang mit einem Projektauftrag.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Zwei Ziele, die einander unterstützen: Erreicht man das eine, hilft das beim anderen. Ein sauberes Datenmodell hilft zB sowohl beim Export als auch beim Löschen von Daten.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect2">
+<h3 id="anforderungen"><a class="anchor" href="#anforderungen"></a>3.9. Anforderungen und Spezifikationen</h3>
+<div class="paragraph">
+<p>Weitere Fragen mit Antworten im Curriculum (Englisch): <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/governance-requirements-elicitation/questions.html" target="_blank" rel="noopener">Anforderungen erheben</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/sdd-why-specs/questions.html" target="_blank" rel="noopener">Warum Spezifikationen?</a></p>
+</div>
+<div class="sect3">
+<h4 id="glossar"><a class="anchor" href="#glossar"></a>3.9.1. Glossar <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Glossar</em> im Zusammenhang mit der Erhebung von Anforderungen.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Eine Liste der Fachbegriffe der Auftraggeber mit ihrer Bedeutung. Team und Auftraggeber verwenden dann dieselben Wörter für dieselben Dinge.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="offene-frage"><a class="anchor" href="#offene-frage"></a>3.9.2. Offene Frage <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>offene Frage</em> im Zusammenhang mit einem Interview und geben Sie ein Beispiel an.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Eine Frage, die man nicht mit Ja oder Nein beantworten kann, sodass die Person etwas erzählen muss. Beispiel: „Erzählen Sie mir, wie Sie das letzte Mal die Anwesenheit erfasst haben.“</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="fragebogen-als-erster-schritt"><a class="anchor" href="#fragebogen-als-erster-schritt"></a>3.9.3. Fragebogen als erster Schritt? <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Warum ist ein Fragebogen meist ein schlechter erster Schritt, wenn man Anforderungen erhebt?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Man weiß noch nicht, welche Fragen wichtig sind, und stellt daher vielen Menschen die falschen. Nachfragen ist nicht möglich.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="annahme-bestaetigen"><a class="anchor" href="#annahme-bestaetigen"></a>3.9.4. Umgang mit Annahmen <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Ihr Team nimmt an, dass jedes Mitglied zu genau einer Trainingsgruppe gehört. Was machen Sie mit dieser Annahme, und warum?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Man schreibt sie mit ihrer Quelle auf und fragt die Auftraggeber. Eine aufgeschriebene Annahme ist in einem kurzen Gespräch berichtigt. Eine unausgesprochene fällt erst bei der Abnahme auf, wenn das Datenmodell schon darauf aufbaut.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="szenario"><a class="anchor" href="#szenario"></a>3.9.5. Szenario <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Szenario</em> im Zusammenhang mit einer Spezifikation.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Ein konkretes Beispiel zu einer Anforderung mit <em>WHEN</em> (Situation) und <em>THEN</em> (erwartetes Ergebnis), das man von außen beobachten kann.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="spezifikation-vor-dem-code"><a class="anchor" href="#spezifikation-vor-dem-code"></a>3.9.6. Spezifikation vor dem Code <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Warum soll man eine Spezifikation vor dem Code schreiben und nicht danach?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Danach geschrieben, dokumentiert sie nur, was passiert ist. Davor geschrieben, entscheidet sie, was passieren soll, und der Agent oder das Team kann danach arbeiten.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect2">
+<h3 id="vorgehensmodelle"><a class="anchor" href="#vorgehensmodelle"></a>3.10. Vorgehensmodelle</h3>
+<div class="paragraph">
+<p>Weitere Fragen mit Antworten im Curriculum (Englisch): <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/process-models-overview/questions.html" target="_blank" rel="noopener">Überblick</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/process-waterfall/questions.html" target="_blank" rel="noopener">Wasserfall und V-Modell</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/process-scrum/questions.html" target="_blank" rel="noopener">Scrum</a> ·
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/scrum-github-projects/questions.html" target="_blank" rel="noopener">Scrum mit GitHub Projects</a></p>
+</div>
+<div class="sect3">
+<h4 id="vorgehensmodell"><a class="anchor" href="#vorgehensmodell"></a>3.10.1. Vorgehensmodell <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Vorgehensmodell</em> im Zusammenhang mit der Softwareentwicklung.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Es beschreibt, wie ein Team vom Ziel zum Ergebnis kommt: welche Schritte gemacht werden, in welcher Reihenfolge und wie oft. Beispiele: Wasserfall, Scrum.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="agil-ohne-plan"><a class="anchor" href="#agil-ohne-plan"></a>3.10.2. Agil ohne Plan? <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>„Agil bedeutet, ohne Plan zu arbeiten.“ Warum ist das falsch?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Agile Teams planen regelmäßig, in jedem Sprint; Scrum hat mehr Planungstermine als das Wasserfallmodell, nicht weniger. Der Plan entsteht in kleineren Schritten und wird angepasst.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="wasserfall-zurueckgehen"><a class="anchor" href="#wasserfall-zurueckgehen"></a>3.10.3. Im Wasserfallmodell zurückgehen <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>„Im Wasserfallmodell kann man nie zurückgehen.“ Stimmt das? Erklären Sie.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Nein. Zurückgehen ist erlaubt, aber immer nur um eine Phase, und es ist teuer.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="abnahmetest"><a class="anchor" href="#abnahmetest"></a>3.10.4. Abnahmetest <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Abnahmetest</em> im Zusammenhang mit dem V-Modell.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Der letzte Test, gemeinsam mit den Auftraggebern. Er prüft, ob das System das Pflichtenheft und den tatsächlichen Bedarf der Auftraggeber erfüllt.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="sprint"><a class="anchor" href="#sprint"></a>3.10.5. Sprint <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Sprint</em> im Zusammenhang mit Scrum.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Ein Zeitraum fester Länge, in dem das Team ein Inkrement baut, also funktionierende Software.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="product-backlog"><a class="anchor" href="#product-backlog"></a>3.10.6. Product Backlog <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Product Backlog</em> im Zusammenhang mit Scrum.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Die geordnete Liste von allem, was im Produkt gebaut werden könnte, meist User Storys. Verantwortlich dafür ist der Product Owner.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="akzeptanzkriterien-definition-of-done"><a class="anchor" href="#akzeptanzkriterien-definition-of-done"></a>3.10.7. Akzeptanzkriterien und Definition of Done <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Was ist der Unterschied zwischen Akzeptanzkriterien und der <em>Definition of Done</em>?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Akzeptanzkriterien gehören zu einer einzelnen User Story. Die <em>Definition of Done</em> gilt für alle Storys.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="sprintziel"><a class="anchor" href="#sprintziel"></a>3.10.8. Sprintziel <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Sprintziel</em> im Zusammenhang mit der Sprintplanung.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Eine kurze Aussage darüber, was das Team im Sprint erreichen will. Sie hilft zu entscheiden, welche Issues in den Sprint gehören.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="issue-nicht-von-hand-schliessen"><a class="anchor" href="#issue-nicht-von-hand-schliessen"></a>3.10.9. Ein Issue nicht von Hand schließen <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Warum sollen Sie ein Issue nicht von Hand schließen, solange sein Pull Request noch offen ist?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Das Board zeigt dann <em>Done</em>, obwohl die Änderung noch nicht in <code>main</code> ist. Geschlossen wird das Issue durch das Mergen des Pull Requests.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_agentisches_programmieren"><a class="anchor" href="#_agentisches_programmieren"></a>3.11. Agentisches Programmieren</h3>
 <div class="paragraph">
 <p><a href="agentic-programming.html">Zum Kapitel: Agentisches Programmieren</a></p>
 </div>
@@ -4260,6 +5876,60 @@ Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nicht korrekt d
 <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-tutorial-ralph-loop/questions.html" target="_blank" rel="noopener">Ralph Loop</a> ·
 <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-tutorial-graph/questions.html" target="_blank" rel="noopener">Graph</a> ·
 <a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/ai-result-verification/questions.html" target="_blank" rel="noopener">Ergebnisse prüfen</a></p>
+</div>
+<div class="sect3">
+<h4 id="ki-kontext"><a class="anchor" href="#ki-kontext"></a>3.11.1. Kontext <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Begriff <em>Kontext</em> im Zusammenhang mit der Arbeit mit einem KI-Agenten.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Alles, was der Agent für seine Antwort sieht: Anweisungen, Dateien, bisherige Nachrichten. Der Kontext ist begrenzt; wird er zu voll, werden die Antworten schlechter.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="ki-zwei-agenten"><a class="anchor" href="#ki-zwei-agenten"></a>3.11.2. Zwei Agenten im selben Verzeichnis <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Zwei KI-Agenten arbeiten gleichzeitig im selben Verzeichnis. Was kann schiefgehen, und wie vermeiden Sie es?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Sie überschreiben einander die Änderungen. Jeder Agent bekommt einen eigenen git-Worktree.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="ki-schleife-abbruch"><a class="anchor" href="#ki-schleife-abbruch"></a>3.11.3. Schleife mit Prüfung und Abbruchbedingung <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Warum braucht eine Schleife, die einen KI-Agenten immer wieder aufruft, eine Prüfung und eine Abbruchbedingung?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Ohne Prüfung weiß niemand, ob das Ergebnis stimmt. Ohne Abbruchbedingung läuft die Schleife weiter und kostet Zeit und Geld.</p>
+</div>
+</div>
+</details>
 </div>
 </div>
 </div>
@@ -4614,7 +6284,7 @@ gehört, steht im
 <div id="footer">
 <div id="footer-text">
 Version 1.0.0<br>
-Last updated 2026-12-19 20:26:18 UTC
+Last updated 2026-12-20 12:27:55 UTC
 </div>
 </div>
 </body>
