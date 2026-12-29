@@ -1151,7 +1151,7 @@ https://htl-leonding-college.github.io/curriculum-syp3/modules/gh-actions-pages/
 [#gleiche-umgebung]
 ==== Dieselbe Umgebung für alle [.badge.foundation]#Foundation#
 
-* Nennen Sie zwei Vorteile für eine Klasse, wenn alle mit derselben Umgebung arbeiten.
+* Nennen Sie zwei Vorteile für den Unterricht, wenn alle Schülerinnen und Schüler des Kurses mit derselben Umgebung (Betriebssystem und Werkzeuge) arbeiten.
 
 .Lösung
 [%collapsible]
@@ -3170,7 +3170,7 @@ Man weiß noch nicht, welche Fragen wichtig sind, und stellt daher vielen Mensch
 [#annahme-bestaetigen]
 ==== Umgang mit Annahmen [.badge.foundation]#Foundation#
 
-* Ihr Team nimmt an, dass jedes Mitglied zu genau einer Trainingsgruppe gehört. Was machen Sie mit dieser Annahme, und warum?
+* Sie sammeln die Anforderungen für die Trainings-App eines Sportvereins. Ihr Team nimmt an, dass jedes Mitglied zu genau einer Trainingsgruppe gehört; der Verein hat das nie gesagt. Was machen Sie mit dieser Annahme, und warum?
 
 .Lösung
 [%collapsible]
