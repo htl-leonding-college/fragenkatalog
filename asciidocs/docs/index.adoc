@@ -1069,6 +1069,79 @@ Der Pull Request würde dann jeden Commit enthalten, den man dort je gemacht hat
 Nach einem Force-Push ist nicht mehr zu sehen, was sich seit dem Kommentar geändert hat. Mit zusätzlichen Commits bleiben die Änderungen seit dem Review sichtbar.
 ====
 
+[#git-commit-message-verbessern]
+==== Eine Commit-Message verbessern [.badge.advanced]#Advanced# [.badge.matura]#Matura 28#
+
+* Die letzten Commit-Messages in Ihrem Team lauten `update` und `fix bug`. Erklären Sie, was eine Commit-Message brauchbar macht, und schreiben Sie eine gute Message für diese Änderung: Buchungen für Zeitfenster, die schon begonnen haben, werden jetzt abgelehnt.
+
+.Lösung
+[%collapsible]
+====
+Eine Commit-Message schreibt man für jemanden, der später die History liest. Sie steht im Imperativ, sagt, was sich ändert, ist kürzer als etwa 50 Zeichen und endet ohne Punkt. Die Form ist `type(scope): subject` (Conventional Commits). Das Warum steht im Body, auch die Task-ID gehört in die Message.
+
+----
+fix(booking): reject slots that already started
+----
+====
+
+[#git-passwort-committet]
+==== Ein Passwort wurde committet [.badge.advanced]#Advanced# [.badge.matura]#Matura 28#
+
+* Jemand aus Ihrem Team hat die Datei `.env` mit einem Datenbank-Passwort committet und gepusht und sie im nächsten Commit gelöscht. Ist das Problem damit gelöst? Was muss das Team jetzt tun, und wie hätte man es verhindert?
+
+.Lösung
+[%collapsible]
+====
+Nein. Der frühere Commit enthält die Datei noch, und wer Zugriff auf das Repository hat, kann sie mit `git show` lesen. Das Passwort gilt als bekannt und muss *geändert* werden. Um die Datei ganz zu entfernen, müsste man die History umschreiben.
+
+Verhindern: `.env` in die `.gitignore` eintragen und vor jedem Commit `git status` und `git diff --staged` ansehen.
+====
+
+[#git-befehle-mit-netzwerk]
+==== Welche git-Befehle brauchen das Netzwerk? [.badge.foundation]#Foundation# [.badge.matura]#Matura 28#
+
+* Welche git-Befehle brauchen eine Netzwerkverbindung? Nennen Sie mindestens drei. Was bedeutet das für einen Commit, den Sie noch nicht gepusht haben?
+
+.Lösung
+[%collapsible]
+====
+`push`, `fetch`, `pull` und `clone` gehen über das Netzwerk. `add`, `commit`, `log`, `diff`, `status`, `branch` und `merge` arbeiten nur lokal.
+
+Ein Commit ohne Push existiert nur auf dem eigenen Rechner: Die anderen sehen ihn nicht, und er ist keine Sicherung.
+====
+
+[#git-review-kommentar-verbessern]
+==== Einen Review-Kommentar verbessern [.badge.advanced]#Advanced# [.badge.matura]#Matura 28#
+
+* In einem Review steht „This is wrong.“ unter einer Methode, die durch die Anzahl der Teammitglieder dividiert. Erklären Sie, warum dieser Kommentar nicht hilft, schreiben Sie einen besseren, und nennen Sie eine weitere Gewohnheit guter Reviewer.
+
+.Lösung
+[%collapsible]
+====
+Der Kommentar ist nicht konkret: Man erfährt nicht, welcher Fall schiefgeht und was zu tun ist. Besser:
+
+----
+If `members` is empty, this divides by zero (line 42). Add a guard or return 0.
+----
+
+Weitere Gewohnheiten: die Änderung beurteilen und nicht die Person, dazuschreiben, was man geprüft hat, und nur freigeben, was man verstanden hat.
+====
+
+[#git-grosser-pull-request]
+==== Ein Pull Request mit 2000 Zeilen [.badge.advanced]#Advanced# [.badge.matura]#Matura 28#
+
+* Ein Pull Request enthält 2000 geänderte Zeilen: 1900 stammen vom Umbenennen einer Klasse, 100 ändern das Verhalten. Erklären Sie zwei Probleme und wie Sie die Arbeit aufteilen würden.
+
+.Lösung
+[%collapsible]
+====
+* Niemand liest 2000 Zeilen genau, die Freigabe ist daher nichts wert.
+* Die Änderung des Verhaltens versteckt sich zwischen den mechanischen Änderungen.
+* Das Review dauert lange. Inzwischen entfernt sich der Branch von `main`, und es entstehen Konflikte.
+
+Man teilt nach der Absicht auf: ein Pull Request für das Umbenennen, einer für das neue Verhalten.
+====
+
 [#entwicklungsumgebung]
 === Entwicklungsumgebung und Automatisierung
 
@@ -1155,6 +1228,33 @@ Sonst kann man eine Änderung nicht prüfen, bevor sie gemergt wird. Fehler fall
 [%collapsible]
 ====
 Die Workflow-Datei ist Teil des Repositories: Wer das Repository lesen kann, kann auch das Passwort lesen, und es bleibt in der History.
+====
+
+[#ci-gleiches-skript]
+==== Die Pipeline baut anders als der Laptop [.badge.advanced]#Advanced#
+
+* Ihre Pipeline wandelt die Dokumentation mit anderen Befehlen um als das Skript auf Ihrem Laptop. Welches Problem entsteht dadurch, wie lösen Sie es, und welchen weiteren Vorteil hat die Lösung?
+
+.Lösung
+[%collapsible]
+====
+Zwei Wege für den Build entwickeln sich auseinander. Eine grüne Pipeline sagt dann nicht mehr, dass der lokale Build funktioniert, und umgekehrt.
+
+Lösung: Die Pipeline ruft dasselbe Skript auf, zB `./local-convert.sh`. Weitere Vorteile: Fehler lassen sich lokal nachstellen, und das Skript ist die einzige Beschreibung des Builds.
+====
+
+[#ci-unterschiede-laptop-server]
+==== „Bei mir funktioniert es“ [.badge.foundation]#Foundation#
+
+* „Bei mir funktioniert es.“ Nennen Sie zwei Unterschiede zwischen Laptops und dem Build-Server, die zu diesem Problem führen können.
+
+.Lösung
+[%collapsible]
+====
+* Groß- und Kleinschreibung in Dateinamen: macOS unterscheidet sie normalerweise nicht, Linux schon
+* Prozessorarchitektur: arm64 und amd64
+* verschiedene Versionen der Werkzeuge
+* Dateien, die nie committet wurden
 ====
 
 [#_docker_und_docker_compose]
@@ -1831,6 +1931,90 @@ Das Image, auf dem das eigene Image aufbaut. Es steht in der Anweisung `FROM`, z
 `EXPOSE` dokumentiert den Port nur. Veröffentlicht wird er erst mit `-p 8080:8080` bei `docker run`.
 ====
 
+[#docker-nginx-starten-und-entfernen]
+==== nginx starten, ansehen und entfernen [.badge.advanced]#Advanced#
+
+* Schreiben Sie die Docker-Befehle für diese Schritte:
+.. `nginx` in der Version 1.27 im Hintergrund als Container `web` starten, erreichbar auf Port 8080 Ihres Rechners (nginx hört auf Port 80)
+.. die Logs von `web` anzeigen
+.. eine Shell in `web` öffnen
+.. `web` stoppen und löschen
+
+* Was bewirken die Optionen `-d` und `-p` im ersten Befehl?
+
+.Lösung
+[%collapsible]
+====
+[source,bash]
+----
+docker run -d --name web -p 8080:80 nginx:1.27
+docker container logs web
+docker container exec -it web sh
+docker container stop web && docker container rm web
+----
+
+* `-d` (detached): Der Container läuft im Hintergrund, das Terminal ist sofort wieder frei.
+* `-p 8080:80`: Port 8080 des Rechners führt zu Port 80 im Container. Der Port des Rechners steht zuerst.
+====
+
+[#docker-dockerfile-java]
+==== Dockerfile für eine Java-Anwendung [.badge.advanced]#Advanced#
+
+* Schreiben Sie ein Dockerfile für die Java-Anwendung `build/libs/booking.jar`, die auf Port 8080 hört. Sie soll nicht als `root` laufen.
+
+.Lösung
+[%collapsible]
+====
+[source,dockerfile]
+----
+FROM eclipse-temurin:25-jre-alpine
+WORKDIR /app
+COPY build/libs/booking.jar app.jar
+EXPOSE 8080
+USER 1000:1000
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+----
+
+Ein anderes Java-Image mit fester Version oder `CMD` statt `ENTRYPOINT` ist ebenfalls richtig.
+====
+
+[#docker-langsamer-build]
+==== Der Build dauert jedes Mal drei Minuten [.badge.advanced]#Advanced#
+
+* Nach jeder Änderung an einer Quelldatei dauert Ihr Docker-Build drei Minuten, weil alle Abhängigkeiten neu geladen werden. Erklären Sie, wie der Layer-Cache funktioniert, und wie Sie das Dockerfile ändern.
+
+.Lösung
+[%collapsible]
+====
+Jede Anweisung erzeugt einen Layer. Ändert sich die Eingabe eines Layers, werden er und alle folgenden neu gebaut.
+
+Deshalb ordnet man von selten zu häufig geändert: zuerst nur die Datei mit den Abhängigkeiten kopieren (zB `build.gradle`) und diese laden, erst danach den Quellcode kopieren und bauen.
+====
+
+[#docker-passwort-im-image]
+==== Ein Passwort im Image [.badge.advanced]#Advanced#
+
+* In einem Dockerfile wird eine Datei mit einem Passwort ins Image kopiert und in einer späteren Anweisung mit `rm` gelöscht. Warum ist das nicht sicher? Was muss mit dem Passwort geschehen, und wie kommt die Konfiguration richtig in den Container? Nennen Sie eine weitere Sicherheitsregel für Images.
+
+.Lösung
+[%collapsible]
+====
+Der frühere Layer enthält die Datei noch. Wer das Image hat, kann sie lesen. Das Passwort muss *geändert* werden. Konfiguration und Passwörter übergibt man erst beim Start des Containers.
+
+Weitere Regeln: Base Image mit fester Version, nicht als `root` laufen, Image klein halten.
+====
+
+[#docker-version-statt-latest]
+==== Ein Image nur als `latest` veröffentlichen? [.badge.foundation]#Foundation#
+
+* Warum soll man ein Image mit einer Version wie `0.3.0` veröffentlichen und nicht nur mit `latest`?
+
+.Lösung
+[%collapsible]
+====
+`latest` kann jeden Tag auf ein anderes Image zeigen. Mit einer Version wissen alle, welches Image läuft, und können genau dieses wieder verwenden.
+====
+
 [#kubernetes-grundlagen]
 === Kubernetes: Grundlagen
 
@@ -2409,6 +2593,21 @@ Vor der Liste fehlt die Leerzeile. Ohne sie gehören die Zeilen der Liste noch z
 Die Zeile ist versehentlich eingerückt. AsciiDoc liest eingerückten Text als _Literal Block_. Die Leerzeichen am Zeilenanfang entfernen.
 ====
 
+[#asciidoctor-diagramm-als-png]
+==== Ein Klassendiagramm als PNG [.badge.advanced]#Advanced#
+
+* Jemand aus Ihrem Team zeichnet ein Klassendiagramm mit einem Zeichenprogramm und fügt es als PNG in das Dokument ein. Erklären Sie zwei Nachteile gegenüber PlantUML, und nennen Sie einen Fall, in dem ein Bild richtig ist.
+
+.Lösung
+[%collapsible]
+====
+* Änderungen am PNG sieht man in keinem Diff, man kann sie daher nicht reviewen.
+* Die Quelle liegt nur auf einem Rechner, die anderen können das Diagramm nicht bearbeiten.
+* Das Bild veraltet. PlantUML wird mit dem Dokument neu erzeugt.
+
+Bilder sind richtig für Screenshots, Fotos und Freihandskizzen.
+====
+
 [#_uml]
 === UML
 
@@ -2774,6 +2973,161 @@ Eine unbeteiligte Person kann feststellen, ob das Ziel erreicht wurde, ohne nach
 Zwei Ziele, die einander unterstützen: Erreicht man das eine, hilft das beim anderen. Ein sauberes Datenmodell hilft zB sowohl beim Export als auch beim Löschen von Daten.
 ====
 
+[#kreativitaetstechnik-waehlen]
+==== Eine Kreativitätstechnik wählen [.badge.advanced]#Advanced#
+
+* Wählen Sie für jede Situation eine passende Kreativitätstechnik und begründen Sie kurz:
+.. eine Gruppe, in der nur zwei Personen reden
+.. Sie wollen allein ein unübersichtliches Thema ordnen
+.. Sie wollen alle Kombinationen einzelner Merkmale sehen
+.. Fachleute sollen eine künftige Entwicklung einschätzen
+
+.Lösung
+[%collapsible]
+====
+.. *6-3-5*: Alle schreiben, niemand kann sich zurücklehnen.
+.. *Mindmap*: Sie gliedert ein unklares Thema und funktioniert auch allein.
+.. *Morphologischer Kasten*: Er kombiniert die Merkmale systematisch.
+.. *Delphi-Methode*: Fachleute antworten anonym in mehreren Runden.
+====
+
+[#morphologischer-kasten]
+==== Einen morphologischen Kasten erstellen [.badge.advanced]#Advanced#
+
+* Erstellen Sie einen kleinen morphologischen Kasten für „Anwesenheit im Sportverein erfassen“ mit drei Merkmalen und je mindestens zwei Ausprägungen. Lesen Sie eine Lösung heraus, und geben Sie an, wie viele Kombinationen Ihr Kasten enthält.
+
+.Lösung
+[%collapsible]
+====
+[cols="1,1,1,1",options="header"]
+|===
+|Merkmal |A |B |C
+
+|Wer erfasst?
+|Trainer
+|Mitglied
+|
+
+|Womit?
+|Papier
+|Handy
+|Tablet
+
+|Wann?
+|vor dem Training
+|nach dem Training
+|
+|===
+
+Eine Lösung: Mitglied, Handy, vor dem Training. Anzahl der Kombinationen: 2 · 3 · 2 = 12. Die Merkmale müssen voneinander unabhängig sein.
+====
+
+[#bionik-und-delphi]
+==== Bionik und Delphi-Methode [.badge.advanced]#Advanced#
+
+* Erklären Sie, wie die Bionik (_biomimetics_) und die Delphi-Methode funktionieren, und nennen Sie ein Beispiel für Bionik.
+
+.Lösung
+[%collapsible]
+====
+*Bionik*: Man macht aus dem technischen Problem eine Frage nach einer Funktion, sucht in der Natur eine Antwort und überträgt das Prinzip, nicht die Form. Beispiel: Die Klette war das Vorbild für den Klettverschluss.
+
+*Delphi*: Fachleute beantworten eine Frage schriftlich und anonym. Sie bekommen eine Zusammenfassung mit den Begründungen und antworten noch einmal. So nähern sich die Einschätzungen an.
+====
+
+[#support-mails-projekt]
+==== Sind Support-Mails ein Projekt? [.badge.foundation]#Foundation#
+
+* Ist das Beantworten von Support-Mails ein Projekt? Begründen Sie mit zwei Merkmalen eines Projekts.
+
+.Lösung
+[%collapsible]
+====
+Nein. Ein Projekt ist einmalig, zeitlich begrenzt, hat eigene Ressourcen und ein Ziel und ist so komplex, dass man es organisieren muss. Support ist laufende Arbeit: Er wiederholt sich, hat kein Ende und kein einmaliges Ergebnis.
+====
+
+[#ausgangssituation-verbessern]
+==== Eine Ausgangssituation verbessern [.badge.advanced]#Advanced#
+
+* Ein Team schreibt als Ausgangssituation: „Es gibt noch keine App für den Sportverein. Wir bauen eine mit Spring Boot und React.“ Erklären Sie zwei Fehler, und schreiben Sie eine bessere Ausgangssituation in ein bis zwei Sätzen.
+
+.Lösung
+[%collapsible]
+====
+* Der Text beschreibt die Lösung und die Technologie statt der heutigen Lage.
+* Dass es keine App gibt, ist kein Problem. Man erfährt nicht, wer worunter leidet.
+
+Besser: „Der Verein führt die Anwesenheitsliste auf Papier. Die Trainer übertragen sie nach dem Training in eine Tabelle. Das dauert zwanzig Minuten pro Woche und wird oft vergessen.“
+====
+
+[#projekt-ist-im-april-zu-spaet]
+==== Das Projekt ist im April zu spät dran [.badge.advanced]#Advanced#
+
+* Es ist April, und Ihr Schulprojekt ist in Verzug. Nennen Sie die drei Größen, die ein Projekt begrenzen. Welche können Sie im Schuljahr ändern und warum? Was geschieht, wenn Sie keine davon ändern?
+
+.Lösung
+[%collapsible]
+====
+Umfang, Zeit und Ressourcen. Die Zeit ist durch das Schuljahr festgelegt, die Ressourcen durch das Team. Ändern lässt sich daher nur der *Umfang*.
+
+Behandelt man alle drei als fix, sinkt die Qualität, ohne dass es jemand entschieden hat.
+====
+
+[#projektauftrag-nachtraeglich-aendern]
+==== Den Projektauftrag an das Ergebnis anpassen [.badge.advanced]#Advanced#
+
+* Ihr Team erreicht nur die Hälfte der Ziele und ändert rasch den Projektauftrag, damit er zum Ergebnis passt. Was bedeutet _frozen_ bei einem Projektauftrag, was ist an diesem Vorgehen falsch, und wie macht man Änderungen richtig?
+
+.Lösung
+[%collapsible]
+====
+_Frozen_ heißt: Nach der Freigabe wird das Dokument nicht mehr geändert.
+
+Passt man die Ziele an das Ergebnis an, ist jedes Projekt automatisch erfolgreich. Der Maßstab fehlt, und niemand lernt etwas über das Schätzen. Änderungen macht man sichtbar und mit Datum in `openspec/changes/`.
+====
+
+[#ergebnisziel-prozessziel]
+==== Ergebnisziel und Prozessziel [.badge.advanced]#Advanced#
+
+* Erklären Sie den Unterschied zwischen einem Ergebnisziel (_result goal_) und einem Prozessziel (_process goal_) mit je einem Beispiel.
+
+.Lösung
+[%collapsible]
+====
+*Ergebnisziel*: was das Projekt für den Auftraggeber erreicht; geprüft bei der Abnahme. Beispiel: „Mitglieder melden sich online an statt im Büro.“
+
+*Prozessziel*: wie das Team arbeitet; geprüft während des Projekts. Beispiel: „Das Team trifft sich wöchentlich und hält seine Entscheidungen fest.“
+====
+
+[#ziel-operationalisieren]
+==== Ein Ziel operationalisieren [.badge.advanced]#Advanced#
+
+* Das Gesamtziel eines Projekts lautet: „Die Trainer brauchen weniger Zeit für die Verwaltung.“ Was bedeutet es, dieses Ziel zu _operationalisieren_? Schreiben Sie zwei überprüfbare Teilziele.
+
+.Lösung
+[%collapsible]
+====
+Man zerlegt das Ziel, bis sich jeder Teil prüfen lässt, also ein Kriterium und ein Ausmaß hat. Beispiele:
+
+* „Die Anwesenheit von 30 Mitgliedern ist in weniger als zwei Minuten erfasst.“
+* „Der Monatsbericht entsteht mit einem Klick.“
+====
+
+[#output-outcome-nutzen]
+==== Output, Outcome und Nutzen [.badge.advanced]#Advanced#
+
+* Ein Team entwickelt eine App, mit der Trainer die Anwesenheit erfassen. Nennen Sie Output, Outcome und Nutzen (_benefit_) dieses Projekts. Was davon kann man bei der Abnahme prüfen?
+
+.Lösung
+[%collapsible]
+====
+* *Output*: die App
+* *Outcome*: Die Trainer erfassen die Anwesenheit am Handy statt auf Papier.
+* *Nutzen*: zB zwei Stunden weniger Verwaltung pro Woche
+
+Bei der Abnahme prüft man den Output. Der Nutzen zeigt sich oft erst später.
+====
+
 [#anforderungen]
 === Anforderungen und Spezifikationen
 
@@ -2844,6 +3198,59 @@ Ein konkretes Beispiel zu einer Anforderung mit _WHEN_ (Situation) und _THEN_ (e
 [%collapsible]
 ====
 Danach geschrieben, dokumentiert sie nur, was passiert ist. Davor geschrieben, entscheidet sie, was passieren soll, und der Agent oder das Team kann danach arbeiten.
+====
+
+[#suggestivfrage-im-interview]
+==== Suggestivfrage im Interview [.badge.advanced]#Advanced#
+
+* Sie fragen eine Trainerin im Interview: „Sie brauchen eine Exportfunktion, oder?“ Was ist an dieser Frage falsch? Schreiben Sie eine bessere, und nennen Sie zwei Dinge, die Sie vor oder nach dem Interview tun, damit die Antworten brauchbar sind.
+
+.Lösung
+[%collapsible]
+====
+Es ist eine Suggestivfrage: Sie gibt die Antwort vor, und höfliche Menschen stimmen zu. Besser: „Was machen Sie nach dem Training mit der Liste?“
+
+Vorher: die Unterlagen lesen und sechs bis zehn Fragen vorbereiten. Nachher: das Protokoll am selben Tag schreiben und zur Bestätigung zurückschicken.
+====
+
+[#formulare-und-tabellen-auswerten]
+==== Formulare und Tabellen auswerten [.badge.advanced]#Advanced#
+
+* Ein Verein gibt Ihnen seine Papierformulare und Excel-Tabellen. Was erfahren Sie daraus, bevor Sie mit jemandem sprechen, wie verwenden Sie das Ergebnis, und was verraten die Dokumente nicht?
+
+.Lösung
+[%collapsible]
+====
+Man erfährt die Felder, Datentypen, Wertebereiche und Pflichtfelder, die Regeln in den Formeln und die Fachbegriffe.
+
+Aus den Feldern entsteht ein erstes Datenmodell, aus den Begriffen ein Glossar. Widersprüche werden zu Fragen für das Interview. Dokumente sagen nicht, *warum* etwas so gemacht wird, und zeigen keine Ausnahmen.
+====
+
+[#erhebungstechnik-waehlen]
+==== Eine Erhebungstechnik wählen [.badge.advanced]#Advanced#
+
+* Wählen Sie für jede Situation eine Technik und begründen Sie:
+.. Die Trainer sagen, die Liste auf Papier funktioniere gut. Drei von ihnen führen aber eine eigene Excel-Tabelle.
+.. Sie wollen wissen, wie viele der 400 Mitglieder online buchen würden.
+
+.Lösung
+[%collapsible]
+====
+.. *Beobachtung*: Was die Leute sagen und was sie tun, stimmt nicht überein.
+.. *Fragebogen*: Er liefert mit geschlossenen Fragen Zahlen von vielen Personen.
+====
+
+[#funktionale-anforderungen]
+==== Funktionale und nicht-funktionale Anforderungen [.badge.foundation]#Foundation#
+
+* Was ist der Unterschied zwischen funktionalen und nicht-funktionalen Anforderungen? Geben Sie je ein Beispiel an.
+
+.Lösung
+[%collapsible]
+====
+*Funktional*: was das System tut, zB „Mitglieder können eine Einheit buchen“.
+
+*Nicht-funktional*: wie gut es das tut, zB „Die Liste öffnet sich in weniger als einer Sekunde“.
 ====
 
 [#vorgehensmodelle]
@@ -2953,6 +3360,46 @@ Eine kurze Aussage darüber, was das Team im Sprint erreichen will. Sie hilft zu
 Das Board zeigt dann _Done_, obwohl die Änderung noch nicht in `main` ist. Geschlossen wird das Issue durch das Mergen des Pull Requests.
 ====
 
+[#v-modell-und-scrum-kombinieren]
+==== V-Modell und Scrum kombinieren [.badge.advanced]#Advanced#
+
+* Ein Projekt kombiniert das V-Modell mit Scrum. Wofür verwendet man welches der beiden, wer entscheidet auf welcher Ebene, und welchen Vorteil hat die Kombination?
+
+.Lösung
+[%collapsible]
+====
+*V-Modell*: Steuerung im Großen mit Projektauftrag, Spezifikation, Meilensteinen und Abnahme. Es entscheidet der Lenkungsausschuss (Auftraggeber und Betreuer).
+
+*Scrum*: Steuerung im Kleinen. Das Team arbeitet in Sprints und organisiert sich selbst.
+
+Vorteil: Der Auftraggeber bekommt Dokumente und Termine, und das Team muss nicht die ganze Umsetzung im Voraus planen.
+====
+
+[#story-points]
+==== Story Points [.badge.foundation]#Foundation#
+
+* Eine User Story ist mit 5 Story Points geschätzt. Sind das 5 Stunden? Erklären Sie, was Story Points aussagen.
+
+.Lösung
+[%collapsible]
+====
+Nein. Story Points sind ein relatives Maß: Sie vergleichen die Größe der Storys miteinander. Eine 5 ist etwa so viel Arbeit wie eine 2 und eine 3 zusammen.
+====
+
+[#user-story-bibliothek]
+==== User Story für eine Bibliothek [.badge.advanced]#Advanced#
+
+* Schreiben Sie eine User Story für eine Bibliothek nach der üblichen Vorlage, und ergänzen Sie zwei Akzeptanzkriterien.
+
+.Lösung
+[%collapsible]
+====
+„Als Schülerin möchte ich ein Buch reservieren, damit ich es in der Pause abholen kann.“
+
+* Ein bereits reserviertes Buch kann nicht noch einmal reserviert werden.
+* Nach der Reservierung sieht die Schülerin den Abholtermin.
+====
+
 [#_agentisches_programmieren]
 === Agentisches Programmieren
 
@@ -2996,6 +3443,17 @@ Sie überschreiben einander die Änderungen. Jeder Agent bekommt einen eigenen g
 [%collapsible]
 ====
 Ohne Prüfung weiß niemand, ob das Ergebnis stimmt. Ohne Abbruchbedingung läuft die Schleife weiter und kostet Zeit und Geld.
+====
+
+[#ki-kontext-leeren]
+==== Den Kontext leeren, ohne den Stand zu verlieren [.badge.foundation]#Foundation#
+
+* Ihre Sitzung mit einem KI-Agenten wird lang. Wie leeren Sie den Kontext, ohne den Stand Ihrer Arbeit zu verlieren?
+
+.Lösung
+[%collapsible]
+====
+Man lässt den Agenten einen _Continuation Prompt_ im Repository schreiben oder aktualisieren, leert den Kontext mit `/clear` und lässt den Agenten diese Datei lesen. Dann arbeitet man weiter.
 ====
 
 [#jahrgang-4]
