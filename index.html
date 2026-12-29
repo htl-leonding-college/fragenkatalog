@@ -690,7 +690,7 @@ pre.rouge .gs {
 <div class="details">
 <span id="author" class="author">Thomas W. Stütz</span><br>
 <span id="revnumber">version 1.0.0,</span>
-<span id="revdate">2026-12-20</span>
+<span id="revdate">2026-12-29</span>
 <br><span id="revremark">Basiswissen für Programmieren und Projektentwicklung</span>
 </div>
 <div id="toc" class="toc2">
@@ -765,6 +765,11 @@ pre.rouge .gs {
 <li><a href="#git-fork-aktualisieren">3.1.37. Einen Fork aktualisieren <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
 <li><a href="#git-fork-nicht-auf-main">3.1.38. Nicht auf <code>main</code> des Forks arbeiten <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
 <li><a href="#git-kein-force-push-im-review">3.1.39. Kein Force-Push während des Reviews <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-commit-message-verbessern">3.1.40. Eine Commit-Message verbessern <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-passwort-committet">3.1.41. Ein Passwort wurde committet <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-befehle-mit-netzwerk">3.1.42. Welche git-Befehle brauchen das Netzwerk? <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-review-kommentar-verbessern">3.1.43. Einen Review-Kommentar verbessern <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 28</span></a></li>
+<li><a href="#git-grosser-pull-request">3.1.44. Ein Pull Request mit 2000 Zeilen <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 28</span></a></li>
 </ul>
 </li>
 <li><a href="#entwicklungsumgebung">3.2. Entwicklungsumgebung und Automatisierung</a>
@@ -776,6 +781,8 @@ pre.rouge .gs {
 <li><a href="#ci-schritt-entfernen">3.2.5. Den fehlschlagenden Schritt entfernen? <span class="badge foundation">Foundation</span></a></li>
 <li><a href="#ci-auch-bei-pull-requests">3.2.6. Workflow auch bei Pull Requests <span class="badge foundation">Foundation</span></a></li>
 <li><a href="#ci-kein-passwort">3.2.7. Kein Passwort im Workflow <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#ci-gleiches-skript">3.2.8. Die Pipeline baut anders als der Laptop <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#ci-unterschiede-laptop-server">3.2.9. „Bei mir funktioniert es“ <span class="badge foundation">Foundation</span></a></li>
 </ul>
 </li>
 <li><a href="#_docker_und_docker_compose">3.3. Docker und Docker Compose</a>
@@ -810,6 +817,11 @@ pre.rouge .gs {
 <li><a href="#docker-container-netzwerk">3.3.28. Container erreichen einander über ihren Namen <span class="badge advanced">Advanced</span></a></li>
 <li><a href="#docker-base-image">3.3.29. Base Image <span class="badge foundation">Foundation</span></a></li>
 <li><a href="#docker-expose">3.3.30. <code>EXPOSE</code> macht keinen Port erreichbar <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#docker-nginx-starten-und-entfernen">3.3.31. nginx starten, ansehen und entfernen <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#docker-dockerfile-java">3.3.32. Dockerfile für eine Java-Anwendung <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#docker-langsamer-build">3.3.33. Der Build dauert jedes Mal drei Minuten <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#docker-passwort-im-image">3.3.34. Ein Passwort im Image <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#docker-version-statt-latest">3.3.35. Ein Image nur als <code>latest</code> veröffentlichen? <span class="badge foundation">Foundation</span></a></li>
 </ul>
 </li>
 <li><a href="#kubernetes-grundlagen">3.4. Kubernetes: Grundlagen</a>
@@ -845,6 +857,7 @@ pre.rouge .gs {
 <li><a href="#_wie_erstellt_man_zusammenklappbaren_text_badge_foundationfoundation">3.6.14. Wie erstellt man zusammenklappbaren Text? <span class="badge foundation">Foundation</span></a></li>
 <li><a href="#asciidoctor-liste-als-text">3.6.15. Eine Liste erscheint als Text <span class="badge foundation">Foundation</span></a></li>
 <li><a href="#asciidoctor-eingerueckter-absatz">3.6.16. Ein Absatz erscheint in Schreibmaschinenschrift <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#asciidoctor-diagramm-als-png">3.6.17. Ein Klassendiagramm als PNG <span class="badge advanced">Advanced</span></a></li>
 </ul>
 </li>
 <li><a href="#_uml">3.7. UML</a>
@@ -872,6 +885,16 @@ pre.rouge .gs {
 <li><a href="#stakeholder-interessen">3.8.11. Stakeholder und ihre Interessen <span class="badge foundation">Foundation</span></a></li>
 <li><a href="#ueberpruefbares-ziel">3.8.12. Überprüfbares Ziel <span class="badge foundation">Foundation</span></a></li>
 <li><a href="#komplementaere-ziele">3.8.13. Komplementäre Ziele <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#kreativitaetstechnik-waehlen">3.8.14. Eine Kreativitätstechnik wählen <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#morphologischer-kasten">3.8.15. Einen morphologischen Kasten erstellen <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#bionik-und-delphi">3.8.16. Bionik und Delphi-Methode <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#support-mails-projekt">3.8.17. Sind Support-Mails ein Projekt? <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#ausgangssituation-verbessern">3.8.18. Eine Ausgangssituation verbessern <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#projekt-ist-im-april-zu-spaet">3.8.19. Das Projekt ist im April zu spät dran <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#projektauftrag-nachtraeglich-aendern">3.8.20. Den Projektauftrag an das Ergebnis anpassen <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#ergebnisziel-prozessziel">3.8.21. Ergebnisziel und Prozessziel <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#ziel-operationalisieren">3.8.22. Ein Ziel operationalisieren <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#output-outcome-nutzen">3.8.23. Output, Outcome und Nutzen <span class="badge advanced">Advanced</span></a></li>
 </ul>
 </li>
 <li><a href="#anforderungen">3.9. Anforderungen und Spezifikationen</a>
@@ -882,6 +905,10 @@ pre.rouge .gs {
 <li><a href="#annahme-bestaetigen">3.9.4. Umgang mit Annahmen <span class="badge foundation">Foundation</span></a></li>
 <li><a href="#szenario">3.9.5. Szenario <span class="badge foundation">Foundation</span></a></li>
 <li><a href="#spezifikation-vor-dem-code">3.9.6. Spezifikation vor dem Code <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#suggestivfrage-im-interview">3.9.7. Suggestivfrage im Interview <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#formulare-und-tabellen-auswerten">3.9.8. Formulare und Tabellen auswerten <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#erhebungstechnik-waehlen">3.9.9. Eine Erhebungstechnik wählen <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#funktionale-anforderungen">3.9.10. Funktionale und nicht-funktionale Anforderungen <span class="badge foundation">Foundation</span></a></li>
 </ul>
 </li>
 <li><a href="#vorgehensmodelle">3.10. Vorgehensmodelle</a>
@@ -895,6 +922,9 @@ pre.rouge .gs {
 <li><a href="#akzeptanzkriterien-definition-of-done">3.10.7. Akzeptanzkriterien und Definition of Done <span class="badge foundation">Foundation</span></a></li>
 <li><a href="#sprintziel">3.10.8. Sprintziel <span class="badge foundation">Foundation</span></a></li>
 <li><a href="#issue-nicht-von-hand-schliessen">3.10.9. Ein Issue nicht von Hand schließen <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#v-modell-und-scrum-kombinieren">3.10.10. V-Modell und Scrum kombinieren <span class="badge advanced">Advanced</span></a></li>
+<li><a href="#story-points">3.10.11. Story Points <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#user-story-bibliothek">3.10.12. User Story für eine Bibliothek <span class="badge advanced">Advanced</span></a></li>
 </ul>
 </li>
 <li><a href="#_agentisches_programmieren">3.11. Agentisches Programmieren</a>
@@ -902,6 +932,7 @@ pre.rouge .gs {
 <li><a href="#ki-kontext">3.11.1. Kontext <span class="badge foundation">Foundation</span></a></li>
 <li><a href="#ki-zwei-agenten">3.11.2. Zwei Agenten im selben Verzeichnis <span class="badge foundation">Foundation</span></a></li>
 <li><a href="#ki-schleife-abbruch">3.11.3. Schleife mit Prüfung und Abbruchbedingung <span class="badge foundation">Foundation</span></a></li>
+<li><a href="#ki-kontext-leeren">3.11.4. Den Kontext leeren, ohne den Stand zu verlieren <span class="badge foundation">Foundation</span></a></li>
 </ul>
 </li>
 </ul>
@@ -2812,6 +2843,128 @@ git push</code></pre>
 </div>
 </details>
 </div>
+<div class="sect3">
+<h4 id="git-commit-message-verbessern"><a class="anchor" href="#git-commit-message-verbessern"></a>3.1.40. Eine Commit-Message verbessern <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Die letzten Commit-Messages in Ihrem Team lauten <code>update</code> und <code>fix bug</code>. Erklären Sie, was eine Commit-Message brauchbar macht, und schreiben Sie eine gute Message für diese Änderung: Buchungen für Zeitfenster, die schon begonnen haben, werden jetzt abgelehnt.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Eine Commit-Message schreibt man für jemanden, der später die History liest. Sie steht im Imperativ, sagt, was sich ändert, ist kürzer als etwa 50 Zeichen und endet ohne Punkt. Die Form ist <code>type(scope): subject</code> (Conventional Commits). Das Warum steht im Body, auch die Task-ID gehört in die Message.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>fix(booking): reject slots that already started</pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-passwort-committet"><a class="anchor" href="#git-passwort-committet"></a>3.1.41. Ein Passwort wurde committet <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Jemand aus Ihrem Team hat die Datei <code>.env</code> mit einem Datenbank-Passwort committet und gepusht und sie im nächsten Commit gelöscht. Ist das Problem damit gelöst? Was muss das Team jetzt tun, und wie hätte man es verhindert?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Nein. Der frühere Commit enthält die Datei noch, und wer Zugriff auf das Repository hat, kann sie mit <code>git show</code> lesen. Das Passwort gilt als bekannt und muss <strong>geändert</strong> werden. Um die Datei ganz zu entfernen, müsste man die History umschreiben.</p>
+</div>
+<div class="paragraph">
+<p>Verhindern: <code>.env</code> in die <code>.gitignore</code> eintragen und vor jedem Commit <code>git status</code> und <code>git diff --staged</code> ansehen.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-befehle-mit-netzwerk"><a class="anchor" href="#git-befehle-mit-netzwerk"></a>3.1.42. Welche git-Befehle brauchen das Netzwerk? <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Welche git-Befehle brauchen eine Netzwerkverbindung? Nennen Sie mindestens drei. Was bedeutet das für einen Commit, den Sie noch nicht gepusht haben?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p><code>push</code>, <code>fetch</code>, <code>pull</code> und <code>clone</code> gehen über das Netzwerk. <code>add</code>, <code>commit</code>, <code>log</code>, <code>diff</code>, <code>status</code>, <code>branch</code> und <code>merge</code> arbeiten nur lokal.</p>
+</div>
+<div class="paragraph">
+<p>Ein Commit ohne Push existiert nur auf dem eigenen Rechner: Die anderen sehen ihn nicht, und er ist keine Sicherung.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-review-kommentar-verbessern"><a class="anchor" href="#git-review-kommentar-verbessern"></a>3.1.43. Einen Review-Kommentar verbessern <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>In einem Review steht „This is wrong.“ unter einer Methode, die durch die Anzahl der Teammitglieder dividiert. Erklären Sie, warum dieser Kommentar nicht hilft, schreiben Sie einen besseren, und nennen Sie eine weitere Gewohnheit guter Reviewer.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Der Kommentar ist nicht konkret: Man erfährt nicht, welcher Fall schiefgeht und was zu tun ist. Besser:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>If `members` is empty, this divides by zero (line 42). Add a guard or return 0.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Weitere Gewohnheiten: die Änderung beurteilen und nicht die Person, dazuschreiben, was man geprüft hat, und nur freigeben, was man verstanden hat.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="git-grosser-pull-request"><a class="anchor" href="#git-grosser-pull-request"></a>3.1.44. Ein Pull Request mit 2000 Zeilen <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 28</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Ein Pull Request enthält 2000 geänderte Zeilen: 1900 stammen vom Umbenennen einer Klasse, 100 ändern das Verhalten. Erklären Sie zwei Probleme und wie Sie die Arbeit aufteilen würden.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Niemand liest 2000 Zeilen genau, die Freigabe ist daher nichts wert.</p>
+</li>
+<li>
+<p>Die Änderung des Verhaltens versteckt sich zwischen den mechanischen Änderungen.</p>
+</li>
+<li>
+<p>Das Review dauert lange. Inzwischen entfernt sich der Branch von <code>main</code>, und es entstehen Konflikte.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Man teilt nach der Absicht auf: ein Pull Request für das Umbenennen, einer für das neue Verhalten.</p>
+</div>
+</div>
+</details>
+</div>
 </div>
 <div class="sect2">
 <h3 id="entwicklungsumgebung"><a class="anchor" href="#entwicklungsumgebung"></a>3.2. Entwicklungsumgebung und Automatisierung</h3>
@@ -2957,6 +3110,58 @@ git push</code></pre>
 <div class="content">
 <div class="paragraph">
 <p>Die Workflow-Datei ist Teil des Repositories: Wer das Repository lesen kann, kann auch das Passwort lesen, und es bleibt in der History.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="ci-gleiches-skript"><a class="anchor" href="#ci-gleiches-skript"></a>3.2.8. Die Pipeline baut anders als der Laptop <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Ihre Pipeline wandelt die Dokumentation mit anderen Befehlen um als das Skript auf Ihrem Laptop. Welches Problem entsteht dadurch, wie lösen Sie es, und welchen weiteren Vorteil hat die Lösung?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Zwei Wege für den Build entwickeln sich auseinander. Eine grüne Pipeline sagt dann nicht mehr, dass der lokale Build funktioniert, und umgekehrt.</p>
+</div>
+<div class="paragraph">
+<p>Lösung: Die Pipeline ruft dasselbe Skript auf, zB <code>./local-convert.sh</code>. Weitere Vorteile: Fehler lassen sich lokal nachstellen, und das Skript ist die einzige Beschreibung des Builds.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="ci-unterschiede-laptop-server"><a class="anchor" href="#ci-unterschiede-laptop-server"></a>3.2.9. „Bei mir funktioniert es“ <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>„Bei mir funktioniert es.“ Nennen Sie zwei Unterschiede zwischen Laptops und dem Build-Server, die zu diesem Problem führen können.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Groß- und Kleinschreibung in Dateinamen: macOS unterscheidet sie normalerweise nicht, Linux schon</p>
+</li>
+<li>
+<p>Prozessorarchitektur: arm64 und amd64</p>
+</li>
+<li>
+<p>verschiedene Versionen der Werkzeuge</p>
+</li>
+<li>
+<p>Dateien, die nie committet wurden</p>
+</li>
+</ul>
 </div>
 </div>
 </details>
@@ -4136,6 +4341,146 @@ docker run <span class="nt">-d</span> <span class="nt">--name</span> web <span c
 </div>
 </details>
 </div>
+<div class="sect3">
+<h4 id="docker-nginx-starten-und-entfernen"><a class="anchor" href="#docker-nginx-starten-und-entfernen"></a>3.3.31. nginx starten, ansehen und entfernen <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Schreiben Sie die Docker-Befehle für diese Schritte:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p><code>nginx</code> in der Version 1.27 im Hintergrund als Container <code>web</code> starten, erreichbar auf Port 8080 Ihres Rechners (nginx hört auf Port 80)</p>
+</li>
+<li>
+<p>die Logs von <code>web</code> anzeigen</p>
+</li>
+<li>
+<p>eine Shell in <code>web</code> öffnen</p>
+</li>
+<li>
+<p><code>web</code> stoppen und löschen</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>Was bewirken die Optionen <code>-d</code> und <code>-p</code> im ersten Befehl?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="bash">docker run <span class="nt">-d</span> <span class="nt">--name</span> web <span class="nt">-p</span> 8080:80 nginx:1.27
+docker container logs web
+docker container <span class="nb">exec</span> <span class="nt">-it</span> web sh
+docker container stop web <span class="o">&amp;&amp;</span> docker container <span class="nb">rm </span>web</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>-d</code> (detached): Der Container läuft im Hintergrund, das Terminal ist sofort wieder frei.</p>
+</li>
+<li>
+<p><code>-p 8080:80</code>: Port 8080 des Rechners führt zu Port 80 im Container. Der Port des Rechners steht zuerst.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="docker-dockerfile-java"><a class="anchor" href="#docker-dockerfile-java"></a>3.3.32. Dockerfile für eine Java-Anwendung <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Schreiben Sie ein Dockerfile für die Java-Anwendung <code>build/libs/booking.jar</code>, die auf Port 8080 hört. Sie soll nicht als <code>root</code> laufen.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="dockerfile"><span class="k">FROM</span><span class="s"> eclipse-temurin:25-jre-alpine</span>
+<span class="k">WORKDIR</span><span class="s"> /app</span>
+<span class="k">COPY</span><span class="s"> build/libs/booking.jar app.jar</span>
+<span class="k">EXPOSE</span><span class="s"> 8080</span>
+<span class="k">USER</span><span class="s"> 1000:1000</span>
+<span class="k">ENTRYPOINT</span><span class="s"> ["java", "-jar", "/app/app.jar"]</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Ein anderes Java-Image mit fester Version oder <code>CMD</code> statt <code>ENTRYPOINT</code> ist ebenfalls richtig.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="docker-langsamer-build"><a class="anchor" href="#docker-langsamer-build"></a>3.3.33. Der Build dauert jedes Mal drei Minuten <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Nach jeder Änderung an einer Quelldatei dauert Ihr Docker-Build drei Minuten, weil alle Abhängigkeiten neu geladen werden. Erklären Sie, wie der Layer-Cache funktioniert, und wie Sie das Dockerfile ändern.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Jede Anweisung erzeugt einen Layer. Ändert sich die Eingabe eines Layers, werden er und alle folgenden neu gebaut.</p>
+</div>
+<div class="paragraph">
+<p>Deshalb ordnet man von selten zu häufig geändert: zuerst nur die Datei mit den Abhängigkeiten kopieren (zB <code>build.gradle</code>) und diese laden, erst danach den Quellcode kopieren und bauen.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="docker-passwort-im-image"><a class="anchor" href="#docker-passwort-im-image"></a>3.3.34. Ein Passwort im Image <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>In einem Dockerfile wird eine Datei mit einem Passwort ins Image kopiert und in einer späteren Anweisung mit <code>rm</code> gelöscht. Warum ist das nicht sicher? Was muss mit dem Passwort geschehen, und wie kommt die Konfiguration richtig in den Container? Nennen Sie eine weitere Sicherheitsregel für Images.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Der frühere Layer enthält die Datei noch. Wer das Image hat, kann sie lesen. Das Passwort muss <strong>geändert</strong> werden. Konfiguration und Passwörter übergibt man erst beim Start des Containers.</p>
+</div>
+<div class="paragraph">
+<p>Weitere Regeln: Base Image mit fester Version, nicht als <code>root</code> laufen, Image klein halten.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="docker-version-statt-latest"><a class="anchor" href="#docker-version-statt-latest"></a>3.3.35. Ein Image nur als <code>latest</code> veröffentlichen? <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Warum soll man ein Image mit einer Version wie <code>0.3.0</code> veröffentlichen und nicht nur mit <code>latest</code>?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p><code>latest</code> kann jeden Tag auf ein anderes Image zeigen. Mit einer Version wissen alle, welches Image läuft, und können genau dieses wieder verwenden.</p>
+</div>
+</div>
+</details>
+</div>
 </div>
 <div class="sect2">
 <h3 id="kubernetes-grundlagen"><a class="anchor" href="#kubernetes-grundlagen"></a>3.4. Kubernetes: Grundlagen</h3>
@@ -5060,6 +5405,37 @@ Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nicht korrekt d
 </div>
 </details>
 </div>
+<div class="sect3">
+<h4 id="asciidoctor-diagramm-als-png"><a class="anchor" href="#asciidoctor-diagramm-als-png"></a>3.6.17. Ein Klassendiagramm als PNG <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Jemand aus Ihrem Team zeichnet ein Klassendiagramm mit einem Zeichenprogramm und fügt es als PNG in das Dokument ein. Erklären Sie zwei Nachteile gegenüber PlantUML, und nennen Sie einen Fall, in dem ein Bild richtig ist.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Änderungen am PNG sieht man in keinem Diff, man kann sie daher nicht reviewen.</p>
+</li>
+<li>
+<p>Die Quelle liegt nur auf einem Rechner, die anderen können das Diagramm nicht bearbeiten.</p>
+</li>
+<li>
+<p>Das Bild veraltet. PlantUML wird mit dem Dokument neu erzeugt.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Bilder sind richtig für Screenshots, Fotos und Freihandskizzen.</p>
+</div>
+</div>
+</details>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_uml"><a class="anchor" href="#_uml"></a>3.7. UML</h3>
@@ -5577,6 +5953,296 @@ Member "*" -- "*" Copy
 </div>
 </details>
 </div>
+<div class="sect3">
+<h4 id="kreativitaetstechnik-waehlen"><a class="anchor" href="#kreativitaetstechnik-waehlen"></a>3.8.14. Eine Kreativitätstechnik wählen <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Wählen Sie für jede Situation eine passende Kreativitätstechnik und begründen Sie kurz:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>eine Gruppe, in der nur zwei Personen reden</p>
+</li>
+<li>
+<p>Sie wollen allein ein unübersichtliches Thema ordnen</p>
+</li>
+<li>
+<p>Sie wollen alle Kombinationen einzelner Merkmale sehen</p>
+</li>
+<li>
+<p>Fachleute sollen eine künftige Entwicklung einschätzen</p>
+</li>
+</ol>
+</div>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p><strong>6-3-5</strong>: Alle schreiben, niemand kann sich zurücklehnen.</p>
+</li>
+<li>
+<p><strong>Mindmap</strong>: Sie gliedert ein unklares Thema und funktioniert auch allein.</p>
+</li>
+<li>
+<p><strong>Morphologischer Kasten</strong>: Er kombiniert die Merkmale systematisch.</p>
+</li>
+<li>
+<p><strong>Delphi-Methode</strong>: Fachleute antworten anonym in mehreren Runden.</p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="morphologischer-kasten"><a class="anchor" href="#morphologischer-kasten"></a>3.8.15. Einen morphologischen Kasten erstellen <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erstellen Sie einen kleinen morphologischen Kasten für „Anwesenheit im Sportverein erfassen“ mit drei Merkmalen und je mindestens zwei Ausprägungen. Lesen Sie eine Lösung heraus, und geben Sie an, wie viele Kombinationen Ihr Kasten enthält.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Merkmal</th>
+<th class="tableblock halign-left valign-top">A</th>
+<th class="tableblock halign-left valign-top">B</th>
+<th class="tableblock halign-left valign-top">C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wer erfasst?</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Trainer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mitglied</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Womit?</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Papier</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Handy</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tablet</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wann?</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">vor dem Training</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nach dem Training</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Eine Lösung: Mitglied, Handy, vor dem Training. Anzahl der Kombinationen: 2 · 3 · 2 = 12. Die Merkmale müssen voneinander unabhängig sein.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="bionik-und-delphi"><a class="anchor" href="#bionik-und-delphi"></a>3.8.16. Bionik und Delphi-Methode <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie, wie die Bionik (<em>biomimetics</em>) und die Delphi-Methode funktionieren, und nennen Sie ein Beispiel für Bionik.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p><strong>Bionik</strong>: Man macht aus dem technischen Problem eine Frage nach einer Funktion, sucht in der Natur eine Antwort und überträgt das Prinzip, nicht die Form. Beispiel: Die Klette war das Vorbild für den Klettverschluss.</p>
+</div>
+<div class="paragraph">
+<p><strong>Delphi</strong>: Fachleute beantworten eine Frage schriftlich und anonym. Sie bekommen eine Zusammenfassung mit den Begründungen und antworten noch einmal. So nähern sich die Einschätzungen an.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="support-mails-projekt"><a class="anchor" href="#support-mails-projekt"></a>3.8.17. Sind Support-Mails ein Projekt? <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Ist das Beantworten von Support-Mails ein Projekt? Begründen Sie mit zwei Merkmalen eines Projekts.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Nein. Ein Projekt ist einmalig, zeitlich begrenzt, hat eigene Ressourcen und ein Ziel und ist so komplex, dass man es organisieren muss. Support ist laufende Arbeit: Er wiederholt sich, hat kein Ende und kein einmaliges Ergebnis.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="ausgangssituation-verbessern"><a class="anchor" href="#ausgangssituation-verbessern"></a>3.8.18. Eine Ausgangssituation verbessern <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Ein Team schreibt als Ausgangssituation: „Es gibt noch keine App für den Sportverein. Wir bauen eine mit Spring Boot und React.“ Erklären Sie zwei Fehler, und schreiben Sie eine bessere Ausgangssituation in ein bis zwei Sätzen.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Der Text beschreibt die Lösung und die Technologie statt der heutigen Lage.</p>
+</li>
+<li>
+<p>Dass es keine App gibt, ist kein Problem. Man erfährt nicht, wer worunter leidet.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Besser: „Der Verein führt die Anwesenheitsliste auf Papier. Die Trainer übertragen sie nach dem Training in eine Tabelle. Das dauert zwanzig Minuten pro Woche und wird oft vergessen.“</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="projekt-ist-im-april-zu-spaet"><a class="anchor" href="#projekt-ist-im-april-zu-spaet"></a>3.8.19. Das Projekt ist im April zu spät dran <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Es ist April, und Ihr Schulprojekt ist in Verzug. Nennen Sie die drei Größen, die ein Projekt begrenzen. Welche können Sie im Schuljahr ändern und warum? Was geschieht, wenn Sie keine davon ändern?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Umfang, Zeit und Ressourcen. Die Zeit ist durch das Schuljahr festgelegt, die Ressourcen durch das Team. Ändern lässt sich daher nur der <strong>Umfang</strong>.</p>
+</div>
+<div class="paragraph">
+<p>Behandelt man alle drei als fix, sinkt die Qualität, ohne dass es jemand entschieden hat.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="projektauftrag-nachtraeglich-aendern"><a class="anchor" href="#projektauftrag-nachtraeglich-aendern"></a>3.8.20. Den Projektauftrag an das Ergebnis anpassen <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Ihr Team erreicht nur die Hälfte der Ziele und ändert rasch den Projektauftrag, damit er zum Ergebnis passt. Was bedeutet <em>frozen</em> bei einem Projektauftrag, was ist an diesem Vorgehen falsch, und wie macht man Änderungen richtig?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p><em>Frozen</em> heißt: Nach der Freigabe wird das Dokument nicht mehr geändert.</p>
+</div>
+<div class="paragraph">
+<p>Passt man die Ziele an das Ergebnis an, ist jedes Projekt automatisch erfolgreich. Der Maßstab fehlt, und niemand lernt etwas über das Schätzen. Änderungen macht man sichtbar und mit Datum in <code>openspec/changes/</code>.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="ergebnisziel-prozessziel"><a class="anchor" href="#ergebnisziel-prozessziel"></a>3.8.21. Ergebnisziel und Prozessziel <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Erklären Sie den Unterschied zwischen einem Ergebnisziel (<em>result goal</em>) und einem Prozessziel (<em>process goal</em>) mit je einem Beispiel.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p><strong>Ergebnisziel</strong>: was das Projekt für den Auftraggeber erreicht; geprüft bei der Abnahme. Beispiel: „Mitglieder melden sich online an statt im Büro.“</p>
+</div>
+<div class="paragraph">
+<p><strong>Prozessziel</strong>: wie das Team arbeitet; geprüft während des Projekts. Beispiel: „Das Team trifft sich wöchentlich und hält seine Entscheidungen fest.“</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="ziel-operationalisieren"><a class="anchor" href="#ziel-operationalisieren"></a>3.8.22. Ein Ziel operationalisieren <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Das Gesamtziel eines Projekts lautet: „Die Trainer brauchen weniger Zeit für die Verwaltung.“ Was bedeutet es, dieses Ziel zu <em>operationalisieren</em>? Schreiben Sie zwei überprüfbare Teilziele.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Man zerlegt das Ziel, bis sich jeder Teil prüfen lässt, also ein Kriterium und ein Ausmaß hat. Beispiele:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>„Die Anwesenheit von 30 Mitgliedern ist in weniger als zwei Minuten erfasst.“</p>
+</li>
+<li>
+<p>„Der Monatsbericht entsteht mit einem Klick.“</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="output-outcome-nutzen"><a class="anchor" href="#output-outcome-nutzen"></a>3.8.23. Output, Outcome und Nutzen <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Ein Team entwickelt eine App, mit der Trainer die Anwesenheit erfassen. Nennen Sie Output, Outcome und Nutzen (<em>benefit</em>) dieses Projekts. Was davon kann man bei der Abnahme prüfen?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Output</strong>: die App</p>
+</li>
+<li>
+<p><strong>Outcome</strong>: Die Trainer erfassen die Anwesenheit am Handy statt auf Papier.</p>
+</li>
+<li>
+<p><strong>Nutzen</strong>: zB zwei Stunden weniger Verwaltung pro Woche</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Bei der Abnahme prüft man den Output. Der Nutzen zeigt sich oft erst später.</p>
+</div>
+</div>
+</details>
+</div>
 </div>
 <div class="sect2">
 <h3 id="anforderungen"><a class="anchor" href="#anforderungen"></a>3.9. Anforderungen und Spezifikationen</h3>
@@ -5688,6 +6354,104 @@ Member "*" -- "*" Copy
 <div class="content">
 <div class="paragraph">
 <p>Danach geschrieben, dokumentiert sie nur, was passiert ist. Davor geschrieben, entscheidet sie, was passieren soll, und der Agent oder das Team kann danach arbeiten.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="suggestivfrage-im-interview"><a class="anchor" href="#suggestivfrage-im-interview"></a>3.9.7. Suggestivfrage im Interview <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Sie fragen eine Trainerin im Interview: „Sie brauchen eine Exportfunktion, oder?“ Was ist an dieser Frage falsch? Schreiben Sie eine bessere, und nennen Sie zwei Dinge, die Sie vor oder nach dem Interview tun, damit die Antworten brauchbar sind.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Es ist eine Suggestivfrage: Sie gibt die Antwort vor, und höfliche Menschen stimmen zu. Besser: „Was machen Sie nach dem Training mit der Liste?“</p>
+</div>
+<div class="paragraph">
+<p>Vorher: die Unterlagen lesen und sechs bis zehn Fragen vorbereiten. Nachher: das Protokoll am selben Tag schreiben und zur Bestätigung zurückschicken.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="formulare-und-tabellen-auswerten"><a class="anchor" href="#formulare-und-tabellen-auswerten"></a>3.9.8. Formulare und Tabellen auswerten <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Ein Verein gibt Ihnen seine Papierformulare und Excel-Tabellen. Was erfahren Sie daraus, bevor Sie mit jemandem sprechen, wie verwenden Sie das Ergebnis, und was verraten die Dokumente nicht?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Man erfährt die Felder, Datentypen, Wertebereiche und Pflichtfelder, die Regeln in den Formeln und die Fachbegriffe.</p>
+</div>
+<div class="paragraph">
+<p>Aus den Feldern entsteht ein erstes Datenmodell, aus den Begriffen ein Glossar. Widersprüche werden zu Fragen für das Interview. Dokumente sagen nicht, <strong>warum</strong> etwas so gemacht wird, und zeigen keine Ausnahmen.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="erhebungstechnik-waehlen"><a class="anchor" href="#erhebungstechnik-waehlen"></a>3.9.9. Eine Erhebungstechnik wählen <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Wählen Sie für jede Situation eine Technik und begründen Sie:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Die Trainer sagen, die Liste auf Papier funktioniere gut. Drei von ihnen führen aber eine eigene Excel-Tabelle.</p>
+</li>
+<li>
+<p>Sie wollen wissen, wie viele der 400 Mitglieder online buchen würden.</p>
+</li>
+</ol>
+</div>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p><strong>Beobachtung</strong>: Was die Leute sagen und was sie tun, stimmt nicht überein.</p>
+</li>
+<li>
+<p><strong>Fragebogen</strong>: Er liefert mit geschlossenen Fragen Zahlen von vielen Personen.</p>
+</li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="funktionale-anforderungen"><a class="anchor" href="#funktionale-anforderungen"></a>3.9.10. Funktionale und nicht-funktionale Anforderungen <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Was ist der Unterschied zwischen funktionalen und nicht-funktionalen Anforderungen? Geben Sie je ein Beispiel an.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p><strong>Funktional</strong>: was das System tut, zB „Mitglieder können eine Einheit buchen“.</p>
+</div>
+<div class="paragraph">
+<p><strong>Nicht-funktional</strong>: wie gut es das tut, zB „Die Liste öffnet sich in weniger als einer Sekunde“.</p>
 </div>
 </div>
 </details>
@@ -5863,6 +6627,76 @@ Member "*" -- "*" Copy
 </div>
 </details>
 </div>
+<div class="sect3">
+<h4 id="v-modell-und-scrum-kombinieren"><a class="anchor" href="#v-modell-und-scrum-kombinieren"></a>3.10.10. V-Modell und Scrum kombinieren <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Ein Projekt kombiniert das V-Modell mit Scrum. Wofür verwendet man welches der beiden, wer entscheidet auf welcher Ebene, und welchen Vorteil hat die Kombination?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p><strong>V-Modell</strong>: Steuerung im Großen mit Projektauftrag, Spezifikation, Meilensteinen und Abnahme. Es entscheidet der Lenkungsausschuss (Auftraggeber und Betreuer).</p>
+</div>
+<div class="paragraph">
+<p><strong>Scrum</strong>: Steuerung im Kleinen. Das Team arbeitet in Sprints und organisiert sich selbst.</p>
+</div>
+<div class="paragraph">
+<p>Vorteil: Der Auftraggeber bekommt Dokumente und Termine, und das Team muss nicht die ganze Umsetzung im Voraus planen.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="story-points"><a class="anchor" href="#story-points"></a>3.10.11. Story Points <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Eine User Story ist mit 5 Story Points geschätzt. Sind das 5 Stunden? Erklären Sie, was Story Points aussagen.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Nein. Story Points sind ein relatives Maß: Sie vergleichen die Größe der Storys miteinander. Eine 5 ist etwa so viel Arbeit wie eine 2 und eine 3 zusammen.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="user-story-bibliothek"><a class="anchor" href="#user-story-bibliothek"></a>3.10.12. User Story für eine Bibliothek <span class="badge advanced">Advanced</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Schreiben Sie eine User Story für eine Bibliothek nach der üblichen Vorlage, und ergänzen Sie zwei Akzeptanzkriterien.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>„Als Schülerin möchte ich ein Buch reservieren, damit ich es in der Pause abholen kann.“</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Ein bereits reserviertes Buch kann nicht noch einmal reserviert werden.</p>
+</li>
+<li>
+<p>Nach der Reservierung sieht die Schülerin den Abholtermin.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_agentisches_programmieren"><a class="anchor" href="#_agentisches_programmieren"></a>3.11. Agentisches Programmieren</h3>
@@ -5927,6 +6761,24 @@ Member "*" -- "*" Copy
 <div class="content">
 <div class="paragraph">
 <p>Ohne Prüfung weiß niemand, ob das Ergebnis stimmt. Ohne Abbruchbedingung läuft die Schleife weiter und kostet Zeit und Geld.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="ki-kontext-leeren"><a class="anchor" href="#ki-kontext-leeren"></a>3.11.4. Den Kontext leeren, ohne den Stand zu verlieren <span class="badge foundation">Foundation</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Ihre Sitzung mit einem KI-Agenten wird lang. Wie leeren Sie den Kontext, ohne den Stand Ihrer Arbeit zu verlieren?</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Man lässt den Agenten einen <em>Continuation Prompt</em> im Repository schreiben oder aktualisieren, leert den Kontext mit <code>/clear</code> und lässt den Agenten diese Datei lesen. Dann arbeitet man weiter.</p>
 </div>
 </div>
 </details>
@@ -6284,7 +7136,7 @@ gehört, steht im
 <div id="footer">
 <div id="footer-text">
 Version 1.0.0<br>
-Last updated 2026-12-20 17:22:48 UTC
+Last updated 2026-12-29 12:14:50 UTC
 </div>
 </div>
 </body>
