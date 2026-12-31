@@ -690,7 +690,7 @@ pre.rouge .gs {
 <div class="details">
 <span id="author" class="author">Thomas W. Stütz</span><br>
 <span id="revnumber">version 1.0.0,</span>
-<span id="revdate">2026-12-29</span>
+<span id="revdate">2026-12-31</span>
 <br><span id="revremark">Basiswissen für Programmieren und Projektentwicklung</span>
 </div>
 <div id="toc" class="toc2">
@@ -862,12 +862,13 @@ pre.rouge .gs {
 </li>
 <li><a href="#_uml">3.7. UML</a>
 <ul class="sectlevel3">
-<li><a href="#uml-multiplizitaet">3.7.1. Multiplizität <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></a></li>
-<li><a href="#uml-leserichtung">3.7.2. Leserichtung <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></a></li>
-<li><a href="#uml-zwischentabelle">3.7.3. Zwischentabelle <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></a></li>
-<li><a href="#uml-keine-fremdschluessel">3.7.4. IDs als Attribute <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></a></li>
-<li><a href="#uml-modellfehler-finden">3.7.5. Modellierungsfehler finden <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 11</span></a></li>
-<li><a href="#uml-bibliothek">3.7.6. Domain Object Model: Bibliothek <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 11</span></a></li>
+<li><a href="#uml-klassen-objektdiagramm">3.7.1. Klassendiagramm und Objektdiagramm <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></a></li>
+<li><a href="#uml-multiplizitaet">3.7.2. Multiplizität <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></a></li>
+<li><a href="#uml-leserichtung">3.7.3. Leserichtung <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></a></li>
+<li><a href="#uml-zwischentabelle">3.7.4. Zwischentabelle <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></a></li>
+<li><a href="#uml-keine-fremdschluessel">3.7.5. IDs als Attribute <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></a></li>
+<li><a href="#uml-modellfehler-finden">3.7.6. Modellierungsfehler finden <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 11</span></a></li>
+<li><a href="#uml-bibliothek">3.7.7. Domain Object Model: Bibliothek <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 11</span></a></li>
 </ul>
 </li>
 <li><a href="#projekte-planen">3.8. Projekte planen</a>
@@ -5459,7 +5460,41 @@ Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nicht korrekt d
 </ul>
 </div>
 <div class="sect3">
-<h4 id="uml-multiplizitaet"><a class="anchor" href="#uml-multiplizitaet"></a>3.7.1. Multiplizität <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></h4>
+<h4 id="uml-klassen-objektdiagramm"><a class="anchor" href="#uml-klassen-objektdiagramm"></a>3.7.1. Klassendiagramm und Objektdiagramm <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Was ist der Unterschied zwischen einem Klassendiagramm und einem Objektdiagramm? Nennen Sie auch zwei Unterschiede in der Notation.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Lösung</summary>
+<div class="content">
+<div class="paragraph">
+<p>Das Klassendiagramm zeigt die Struktur, die immer gilt: Klassen, Attribute mit Typen und Assoziationen mit Multiplizitäten. Das Objektdiagramm ist eine Momentaufnahme: konkrete Objekte mit konkreten Werten zu einem bestimmten Zeitpunkt.</p>
+</div>
+<div class="paragraph">
+<p>Unterschiede in der Notation:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Objekte schreibt man <code>name : Klasse</code> und unterstreicht sie. Der Name kann fehlen. PlantUML unterstreicht nicht.</p>
+</li>
+<li>
+<p>Attribute haben Werte statt Typen, zB <code>inventoryNo = "OSC-07"</code>.</p>
+</li>
+<li>
+<p>Links, die Verbindungen zwischen Objekten, haben keine Multiplizitäten.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+<div class="sect3">
+<h4 id="uml-multiplizitaet"><a class="anchor" href="#uml-multiplizitaet"></a>3.7.2. Multiplizität <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -5477,7 +5512,7 @@ Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nicht korrekt d
 </details>
 </div>
 <div class="sect3">
-<h4 id="uml-leserichtung"><a class="anchor" href="#uml-leserichtung"></a>3.7.2. Leserichtung <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></h4>
+<h4 id="uml-leserichtung"><a class="anchor" href="#uml-leserichtung"></a>3.7.3. Leserichtung <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -5495,7 +5530,7 @@ Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nicht korrekt d
 </details>
 </div>
 <div class="sect3">
-<h4 id="uml-zwischentabelle"><a class="anchor" href="#uml-zwischentabelle"></a>3.7.3. Zwischentabelle <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></h4>
+<h4 id="uml-zwischentabelle"><a class="anchor" href="#uml-zwischentabelle"></a>3.7.4. Zwischentabelle <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -5513,7 +5548,7 @@ Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nicht korrekt d
 </details>
 </div>
 <div class="sect3">
-<h4 id="uml-keine-fremdschluessel"><a class="anchor" href="#uml-keine-fremdschluessel"></a>3.7.4. IDs als Attribute <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></h4>
+<h4 id="uml-keine-fremdschluessel"><a class="anchor" href="#uml-keine-fremdschluessel"></a>3.7.5. IDs als Attribute <span class="badge foundation">Foundation</span> <span class="badge matura">Matura 11</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -5531,7 +5566,7 @@ Ohne Leerzeilen zwischen den Zeilen der Tabelle wird die Tabelle nicht korrekt d
 </details>
 </div>
 <div class="sect3">
-<h4 id="uml-modellfehler-finden"><a class="anchor" href="#uml-modellfehler-finden"></a>3.7.5. Modellierungsfehler finden <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 11</span></h4>
+<h4 id="uml-modellfehler-finden"><a class="anchor" href="#uml-modellfehler-finden"></a>3.7.6. Modellierungsfehler finden <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 11</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -5607,7 +5642,7 @@ Pupil "*" -- "*" Device
 </details>
 </div>
 <div class="sect3">
-<h4 id="uml-bibliothek"><a class="anchor" href="#uml-bibliothek"></a>3.7.6. Domain Object Model: Bibliothek <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 11</span></h4>
+<h4 id="uml-bibliothek"><a class="anchor" href="#uml-bibliothek"></a>3.7.7. Domain Object Model: Bibliothek <span class="badge advanced">Advanced</span> <span class="badge matura">Matura 11</span></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -7136,7 +7171,7 @@ gehört, steht im
 <div id="footer">
 <div id="footer-text">
 Version 1.0.0<br>
-Last updated 2026-12-29 15:43:28 UTC
+Last updated 2026-12-31 08:29:33 UTC
 </div>
 </div>
 </body>
