@@ -2618,6 +2618,23 @@ Weitere Fragen mit Antworten im Curriculum (Englisch):
 * [[_activity_diagrams]][[_state_diagrams]]https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-activity-state/questions.html[Aktivitäts- und Zustandsdiagramm^] [.badge.matura]#Matura 13, 17#
 * [[_deploymant_diagrams]]https://htl-leonding-college.github.io/curriculum-syp3/modules/uml-architecture/questions.html[Komponenten- und Verteilungsdiagramm^] [.badge.matura]#Matura 15#
 
+[#uml-klassen-objektdiagramm]
+==== Klassendiagramm und Objektdiagramm [.badge.foundation]#Foundation# [.badge.matura]#Matura 11#
+
+* Was ist der Unterschied zwischen einem Klassendiagramm und einem Objektdiagramm? Nennen Sie auch zwei Unterschiede in der Notation.
+
+.Lösung
+[%collapsible]
+====
+Das Klassendiagramm zeigt die Struktur, die immer gilt: Klassen, Attribute mit Typen und Assoziationen mit Multiplizitäten. Das Objektdiagramm ist eine Momentaufnahme: konkrete Objekte mit konkreten Werten zu einem bestimmten Zeitpunkt.
+
+Unterschiede in der Notation:
+
+* Objekte schreibt man `name : Klasse` und unterstreicht sie. Der Name kann fehlen. PlantUML unterstreicht nicht.
+* Attribute haben Werte statt Typen, zB `inventoryNo = "OSC-07"`.
+* Links, die Verbindungen zwischen Objekten, haben keine Multiplizitäten.
+====
+
 [#uml-multiplizitaet]
 ==== Multiplizität [.badge.foundation]#Foundation# [.badge.matura]#Matura 11#
 
