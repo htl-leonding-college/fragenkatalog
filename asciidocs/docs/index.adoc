@@ -2628,6 +2628,8 @@ Weitere Fragen mit Antworten im Curriculum (Englisch):
 ====
 Das Klassendiagramm zeigt die Struktur, die immer gilt: Klassen, Attribute mit Typen und Assoziationen mit Multiplizitäten. Das Objektdiagramm ist eine Momentaufnahme: konkrete Objekte mit konkreten Werten zu einem bestimmten Zeitpunkt.
 
+Jede Klasse kommt im Klassendiagramm nur einmal vor. Im Objektdiagramm können mehrere Objekte derselben Klasse vorkommen, weil Objekte Instanzen der Klasse sind, zB `anna : Pupil` und `ben : Pupil`.
+
 Unterschiede in der Notation:
 
 * Objekte schreibt man `name : Klasse` und unterstreicht sie. Der Name kann fehlen. PlantUML unterstreicht nicht.
